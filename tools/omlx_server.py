@@ -120,8 +120,8 @@ def check_placement(row, shape, policy, log):
                           "enable_thinking": True, "moe_expert_offload_enabled": fraction < 1,
                           "moe_expert_offload_resident_fraction": fraction}.items():
         verify(key, expected, policy.get(key))
-    if row["ngram_ssd"] and not re.search(r"Qwen4-Exp PLE mode for .*: mmap$", log, re.M):
-        raise ValueError("Runtime did not confirm SSD-backed n-grams")
+    if row["ple_ssd"] and not re.search(r"Qwen4-Exp PLE mode for .*: mmap$", log, re.M):
+        raise ValueError("Runtime did not confirm the SSD-backed PLE table")
     if fraction < 1:
         layers = text["num_hidden_layers"]
         expected = f"moe expert offload: wrapped {layers} layers at {100*fraction:.1f}% residency"

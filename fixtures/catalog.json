@@ -10,7 +10,7 @@
     "kv_compression": false,
     "max_output_tokens": 65536,
     "mtp": false,
-    "ngram_placement": "ssd_when_applicable",
+    "ple_placement": "ssd_when_applicable",
     "passes": 3,
     "sudo": true,
     "temperature": 0.6,

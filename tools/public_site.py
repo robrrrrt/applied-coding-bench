@@ -104,12 +104,23 @@ def dump(path,value):
     path.write_text(json.dumps(value,indent=2,sort_keys=True)+'\n')
 
 
+LEGACY_KEYS={'ngram_placement':'ple_placement','ngrams':'ple'}
+
+
+def legacy_names(value):
+    """Rename keys written by earlier runs (n-gram wording) to the current PLE names."""
+    if isinstance(value,dict):return {LEGACY_KEYS.get(k,k):legacy_names(v) for k,v in value.items()}
+    if isinstance(value,list):return [legacy_names(v) for v in value]
+    return value
+
+
 def public_export(state):
     """Allowlist public fields; never export connection settings or transcripts."""
+    state=legacy_names(state)
     result={k:copy.deepcopy(state[k]) for k in ('schema','passes','internet_flag','fixtures') if k in state}
     result['models']=[]
     for m in state['models']:
-        row={k:copy.deepcopy(m[k]) for k in ('id','label','deployment','resident','experts','ngrams') if k in m}
+        row={k:copy.deepcopy(m[k]) for k in ('id','label','deployment','resident','experts','ple') if k in m}
         row['label']=label(m)
         result['models'].append(row)
     result['records']={}

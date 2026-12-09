@@ -19,7 +19,7 @@ Remote endpoints must use HTTPS and must not embed credentials in the URL.
 The `installed` and `omlx` backends must match one definition before a fixture runs:
 
 - **Server:** the `server_profile` in [environment.json](../environment/environment.json) (prefill priority `context`, chunked prefill, concurrent priority `decode`, decode fairness, aggressive memory guard with prefill guard, cache on, repetition penalty 1.0), with maximum concurrent requests equal to `--max-concurrent-requests`.
-- **Model:** context window, maximum output tokens, temperature, top-p and top-k from the fixture's policy; thinking on, with the budget set to `thinking_tokens` or disabled when the fixture has none; expert offload on only when `resident_fraction` is below 1, at that fraction; Qwen4 n-gram tables on SSD where supported; remote code trusted only for checkpoints listed in [checkpoints.json](../environment/checkpoints.json).
+- **Model:** context window, maximum output tokens, temperature, top-p and top-k from the fixture's policy; thinking on, with the budget set to `thinking_tokens` or disabled when the fixture has none; expert offload on only when `resident_fraction` is below 1, at that fraction; the PLE table on SSD for models that have one (see [PLE table](#ple-table)); remote code trusted only for checkpoints listed in [checkpoints.json](../environment/checkpoints.json).
 - **Everything else that changes answers or timing is off or unset,** including forced sampling, MTP, speculative decoding, draft models, KV compression, guided or constrained decoding, adapters, and extra chat-template or sampling overrides.
 
 A `resident_fraction` or fixture override only changes the corresponding values above.
@@ -45,6 +45,27 @@ The bench cannot observe the thinking budget inside a running app, so it counts 
 If the oMLX app is installed, `validate` refuses this backend and points you to `installed`: reusing the app's server keeps the run visible on its dashboard and avoids a second set of caches. Set `"separate_process": true` only if you need a separate server anyway.
 
 The bench reserves the service port, refuses to start if it is in use, and never stops another server. It runs oMLX with a private settings directory, so the app's own settings are untouched, and checks the started server against the definition above. `--configure` has no effect here. See [oMLX runtime](omlx-runtime.md) for the patched build.
+
+## PLE table
+
+Some Qwen models add per-layer embeddings (PLE): a large hashed n-gram embedding table that feeds extra token context into the model. oMLX calls the setting `qwen4_ple_ssd_offload`; the bench calls the fixture parameter `ple_placement`. They are the same table.
+
+| | |
+|---|---|
+| Fixture parameter | `ple_placement`, default and only value `ssd_when_applicable` |
+| oMLX setting | `qwen4_ple_ssd_offload`, set to `true` for every model whose oMLX listing reports it as supported; absent otherwise |
+| Effect | The table stays on disk and its rows are read through memory mapping as tokens need them, instead of being loaded into memory. Rows in the OS page cache are read from memory. This frees memory for the rest of the model and the prompt cache; its effect on speed has not been measured. |
+| Applied | On model load. The bench unloads the model before it changes the setting. |
+| Runtime override | oMLX switches the table to SSD on its own when loading it into memory would exceed the model-memory ceiling. |
+| Check | A managed server must log `PLE mode for …: mmap`, or the run stops. |
+
+PLE in the measured checkpoints:
+
+| Checkpoint | PLE | Table |
+|---|---|---|
+| Qwen 4 35B-A3B oQ5h (`qwen4_moe`) | Yes | 3-gram, base vocabulary 10M, 2048-wide, 8 heads per n-gram, 128 parts; 15.4 GB on disk |
+| Qwen 3.8 Flash Next REAP-288 oQ2h and MLX 4-bit (`qwen4_exp`) | Yes | 3-gram, base vocabulary 20M, 2560-wide, 8 heads per n-gram, 128 parts; 32.0 GB on disk (oQ2h) |
+| Qwen 3.6 35B-A3B, Qwen3-Coder 30B-A3B, GPT-OSS 20B | No | — |
 
 ## Concurrent requests
 

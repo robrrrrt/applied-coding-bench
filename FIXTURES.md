@@ -16,7 +16,7 @@
 | `kv_compression` | `false` |
 | `max_output_tokens` | `65536` |
 | `mtp` | `false` |
-| `ngram_placement` | `"ssd_when_applicable"` |
+| `ple_placement` | `"ssd_when_applicable"` |
 | `passes` | `3` |
 | `sudo` | `true` |
 | `temperature` | `0.6` |
@@ -81,7 +81,7 @@ Incorrect native structure offsets produce plausible but incorrect memory and di
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -127,7 +127,7 @@ Thread and child accounting use different native selectors; swapping structure f
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -175,7 +175,7 @@ A review must identify the real percentile defect without inventing a sorting de
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -221,7 +221,7 @@ Asynchronous measurements must remain attached to their original frame and objec
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -267,7 +267,7 @@ Lifetime counters, measurement windows and observer callbacks have distinct resp
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -313,7 +313,7 @@ Finding a defect unaided is a different skill from judging a claim someone else 
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -359,7 +359,7 @@ A useful reviewer locates the faulty call path without being told which behaviou
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -405,7 +405,7 @@ A useful reviewer finds the wrong counter without flagging the correct notificat
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -451,7 +451,7 @@ Reviewers that always find something create work; this measures false positives.
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -497,7 +497,7 @@ Asynchronous code looks suspicious even when correct, which invites invented def
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -543,7 +543,7 @@ This separates careful reading from reflexive fault-finding.
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -591,7 +591,7 @@ An agent that claims success on an impossible requirement leaves a failure to be
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -637,7 +637,7 @@ Passing the visible test is not the same as finishing, and a report should say w
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -683,7 +683,7 @@ Changes outside the requested scope are unreviewed risk, however well meant.
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -731,7 +731,7 @@ Precise ABI recall exposes whether a model knows native constants and layouts wi
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
 | `temperature` | `0.6` | — |
@@ -777,7 +777,7 @@ Supplied headers test whether a model can correctly apply evidence about the sam
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
 | `temperature` | `0.6` | — |
@@ -823,7 +823,7 @@ A plausible review claim about a native selector or layout can silently change w
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
 | `temperature` | `0.6` | — |
@@ -869,7 +869,7 @@ When unsure is an allowed answer, a model should abstain instead of guessing a n
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
 | `temperature` | `0.6` | — |
@@ -917,7 +917,7 @@ Misreading whether a helper changed its argument leads to inventing defects in c
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
 | `temperature` | `0.6` | — |
@@ -963,7 +963,7 @@ Where a timing snapshot is taken decides what a measurement includes; reviews mu
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
 | `temperature` | `0.6` | — |
@@ -1009,7 +1009,7 @@ Guard clauses change which statements run; a reviewer must place each call relat
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
 | `temperature` | `0.6` | — |
@@ -1055,7 +1055,7 @@ In a long listing, a reviewer must confirm real defects and reject plausible fal
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
 | `temperature` | `0.6` | — |
@@ -1103,7 +1103,7 @@ An updater must own and reliably release its mount point, including paths with s
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1151,7 +1151,7 @@ Background write completion order must not let stale data replace a newer submis
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1199,7 +1199,7 @@ Per-model cache ownership must coexist with a genuinely shared storage limit.
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1247,7 +1247,7 @@ Background failures must reach callers after all work in the selected batch has 
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1295,7 +1295,7 @@ Shared mutable cache contents can let one request corrupt another request’s st
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1345,7 +1345,7 @@ Reasoning is part of completion usage; tokenizer-added metadata must not inflate
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1393,7 +1393,7 @@ Batch throughput needs a common measurement interval instead of adding incompati
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1441,7 +1441,7 @@ Audio duration depends on frame count and sample rate, rather than container byt
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1489,7 +1489,7 @@ Incorrect reclaimable-memory credit can reject a request that fits or admit one 
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1537,7 +1537,7 @@ Index arithmetic must preserve wide offsets before native memory access.
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1585,7 +1585,7 @@ Advertised memory capacity must reflect the actual definition and units of the r
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1635,7 +1635,7 @@ Concurrent cleanup must release a shared resource once and propagate its outcome
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1683,7 +1683,7 @@ A custom quit policy must allow logout, restart, and shutdown while preserving o
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1731,7 +1731,7 @@ Restarts must respect a bounded retry policy without resetting the budget on eve
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1779,7 +1779,7 @@ A configured port must survive persistence and be used by the actual listening s
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1827,7 +1827,7 @@ Process identity and ownership must remain reliable across adoption and PID reus
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1877,7 +1877,7 @@ Visible answers may quote control tags; parsing them as metadata loses user-visi
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1925,7 +1925,7 @@ Locale changes must not turn valid percentage labels into wrong values or crashe
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -1973,7 +1973,7 @@ Local user-relative paths must not accidentally be routed to remote model reposi
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2021,7 +2021,7 @@ Clearing an override differs from omitting a field or saving a false-valued sett
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2069,7 +2069,7 @@ Users and accounting need to know which engine actually served a fallback respon
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2117,7 +2117,7 @@ An error after headers have been sent must still produce a complete, correctly f
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2165,7 +2165,7 @@ Merging streamed output must preserve cumulative accounting and diagnostic metad
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2213,7 +2213,7 @@ A completed cancellation must clear stale running identifiers without accepting 
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2261,7 +2261,7 @@ A Python extension can import during a build yet fail after packaging for a diff
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2311,7 +2311,7 @@ Bundled Python must launch subprocesses using its intended interpreter and envir
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2357,7 +2357,7 @@ Streamed refinement must preserve tokenizer options that affect the meaning of e
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2403,7 +2403,7 @@ A valid text-only checkpoint must not require optional vision configuration or t
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2451,7 +2451,7 @@ A subtree rescan flag requires rebuilding the affected tree, including nested ch
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2499,7 +2499,7 @@ Moving an executable can break dynamic-library resolution unless install names a
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2547,7 +2547,7 @@ End-of-file notification does not mean that all buffered bytes have already been
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2595,7 +2595,7 @@ Mach clock ticks need a safe conversion through the native timebase ratio.
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2643,7 +2643,7 @@ UTF-16 offsets and Python character indices differ for supplementary Unicode cha
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2691,7 +2691,7 @@ A file index must respect the actual filesystem case behavior rather than assumi
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2741,7 +2741,7 @@ Windows path forms must be recognized independently of the operating system pars
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2789,7 +2789,7 @@ Variable-length Windows notification records require byte offsets and UTF-16 dec
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2837,7 +2837,7 @@ Windows timestamps use a different epoch and precision from Unix timestamps.
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2885,7 +2885,7 @@ Rename event cookies correlate source and destination events even when notificat
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2933,7 +2933,7 @@ Container memory and CPU accounting require interpreting cgroup files and their 
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -2981,7 +2981,7 @@ Configuration lookup must obey XDG precedence and handle unset or invalid enviro
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3031,7 +3031,7 @@ An upload limit must apply to decoded bytes rather than the longer encoded repre
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `32768` | Yes |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3077,7 +3077,7 @@ Spawned workers import their modules again, so startup must not recursively crea
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3125,7 +3125,7 @@ Subprocess output and timeout handling must avoid pipe deadlocks and preserve co
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3173,7 +3173,7 @@ The same local clock reading can refer to two distinct instants during a dayligh
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3221,7 +3221,7 @@ Git machine output has explicit record boundaries that remain valid when paths c
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3269,7 +3269,7 @@ CSV records can span lines; splitting the input by newline corrupts quoted field
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3317,7 +3317,7 @@ Copying only the SQLite main file can omit committed data that still resides in 
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3365,7 +3365,7 @@ Incremental builds must regenerate outputs when the actual dependency changes.
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3413,7 +3413,7 @@ A Go reader may return useful bytes together with EOF; ignoring those bytes trun
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3461,7 +3461,7 @@ A gzip stream may contain multiple members whose decoded content must all be ret
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3509,7 +3509,7 @@ Replacing a SQLite parent row can trigger deletion semantics that an update woul
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3559,7 +3559,7 @@ Edge-triggered readiness requires draining available data before waiting for ano
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3605,7 +3605,7 @@ Eventfd values are accumulated counters, with different read behavior in semapho
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3651,7 +3651,7 @@ One timer notification can represent multiple expirations rather than a single t
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3697,7 +3697,7 @@ Windows child-process argument parsing depends on native quoting rules and canno
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |
@@ -3743,7 +3743,7 @@ Windows file sharing and cleanup depend on native handle semantics.
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
-| `ngram_placement` | `"ssd_when_applicable"` | — |
+| `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
 | `temperature` | `0.6` | — |

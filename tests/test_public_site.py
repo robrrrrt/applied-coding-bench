@@ -37,3 +37,13 @@ class PublicSite(unittest.TestCase):
             for name in ('a','b'):
                 f=root/'results/runs'/name/'fixture-results.json';f.parent.mkdir(parents=True);f.write_text(json.dumps(state));state['records']['a']['outcome']='fail'
             with self.assertRaisesRegex(ValueError,'Conflicting'):site.load_results(root)
+
+
+class LegacyNames(unittest.TestCase):
+    def test_earlier_n_gram_keys_export_as_ple(self):
+        import public_site
+        state = {'models': [{'id': 'm', 'label': 'M', 'ngrams': True}],
+                 'records': {'k': {'model_id': 'm', 'policy': {'ngram_placement': 'ssd_when_applicable'}}}}
+        out = public_site.public_export(state)
+        self.assertEqual(out['models'][0]['ple'], True)
+        self.assertEqual(out['records']['k']['policy'], {'ple_placement': 'ssd_when_applicable'})

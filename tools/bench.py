@@ -39,7 +39,7 @@ STANDARD_CONTROLS = ('context_tokens', 'max_output_tokens', 'thinking_tokens', '
 # Fixtures may run at the same time only when all of these agree: they are server or model settings,
 # or request controls that would otherwise share one loaded model under different definitions.
 BATCH_KEYS = ('context_tokens', 'max_output_tokens', 'thinking_tokens', 'thinking_mode', 'effort',
-              'temperature', 'top_p', 'top_k', 'mtp', 'kv_compression', 'ngram_placement')
+              'temperature', 'top_p', 'top_k', 'mtp', 'kv_compression', 'ple_placement')
 SKIPPED = {'outcome': 'skipped', 'completed': False, 'passed': False}
 
 
@@ -262,7 +262,7 @@ def endpoint(model, dest, pol, keep_cache=False, configuration=None):
             shape = json.loads((Path(model['checkpoint']) / 'config.json').read_text()); text = shape.get('text_config', shape)
             count = text.get('num_experts', text.get('num_local_experts'))
             if count:
-                check_placement({'resident_experts': count * fraction, 'total_experts': count, 'ngram_ssd': bool(settings.get('qwen4_ple_ssd_offload'))}, shape, settings, read_runtime_logs(dest / 'logs/server.log')[0])
+                check_placement({'resident_experts': count * fraction, 'total_experts': count, 'ple_ssd': bool(settings.get('qwen4_ple_ssd_offload'))}, shape, settings, read_runtime_logs(dest / 'logs/server.log')[0])
             if pol['thinking_tokens'] is not None:
                 budget_check.verify(ep, dest)
             ep.full_thinking = True
