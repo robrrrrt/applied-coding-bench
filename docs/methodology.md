@@ -44,6 +44,14 @@ Each request records its thinking tokens and where the number came from:
 
 The budget hit is `yes` when the observer saw the server end thinking, `inferred` when a reported or counted number is within 16 tokens of the budget or above it, `no`, `unknown` or `no_budget`. The scorecard marks inferred and unknown caps; an unmarked cell means the budget was not hit or the fixture has none.
 
+**Internet access.** Fixtures run offline by default. A named custom profile can turn internet on, except for fixtures that must stay offline. With internet on, a model can look up answers instead of working them out:
+
+- the fix itself, for fixtures taken from a public project (each fixture's catalog entry cites its upstream commit);
+- this repository's reference patches and graders, which are public;
+- newer releases of a package that already contain the fix.
+
+The bench does not block or log network traffic. The transcript records every tool call, so explicit fetches are visible, but a request made from code the model writes and runs may not be. Treat results from a run with internet on as unverified for lookups. Each sample records its `internet` setting. Of the published samples, 48 ran with internet available before the default changed; none of their transcripts shows a web tool or a download.
+
 All compared models get the same tools and permissions for a given fixture and profile. Guests run stock Claude Code. The coding agent sends `effort: high`; how a model's chat template renders that effort differs between models, so the same request does not guarantee identical instructions.
 
 ## Reading results
