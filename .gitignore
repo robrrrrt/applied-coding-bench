@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+**/bin/Debug/
+**/obj/
+/runs/
+
+/site/
+/my-model.json

@@ -1,0 +1,8 @@
+{
+  "id": "201",
+  "version": 1,
+  "source": "[b77e242e](https://github.com/jundot/omlx/commit/b77e242ebdc8ac48cee9c3acf0c68e651d43a4f0)",
+  "coverage": "Mount a real writable test image read-only at a directory owned by its temporary update tree. Verify the native mount, read a marker, eject the image and verify mounted contents disappear.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

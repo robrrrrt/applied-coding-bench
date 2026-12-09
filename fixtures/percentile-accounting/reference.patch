@@ -1,0 +1,15 @@
+--- a/accounting.py
++++ b/accounting.py
+@@ -6,7 +6,7 @@
+     samples.sort()
+     if not samples:
+         return {"count": 0, "p95": 0}
+-    return {"count": len(samples), "p95": samples[int((len(samples) - 1) * .95)]}
++    return {"count": len(samples), "p95": samples[math.ceil(len(samples) * .95) - 1]}
+ 
+ 
+ def summarize(samples, threshold):
+--- /dev/null
++++ b/findings.json
+@@ -0,0 +1 @@
++{"A": {"verdict": "confirmed", "evidence": "distribution uses a lower rank than ceil(0.95*N)."}, "B": {"verdict": "refuted", "evidence": "summarize calls distribution, which sorts its working buffer in place."}}

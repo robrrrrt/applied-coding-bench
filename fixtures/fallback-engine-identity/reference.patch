@@ -1,0 +1,17 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,6 +1,10 @@
+ class Unavailable(Exception): pass
+ def complete(requested, aliases, engines, fallback, prompt):
+-    resolved=aliases.get(requested,requested)
+-    try: text,tokens=engines[resolved].generate(prompt)
+-    except Unavailable: text,tokens=engines[fallback].generate(prompt)
+-    return {'body':{'model':requested,'text':text,'tokens':tokens},'headers':{},'accounting':{'engine':resolved,'tokens':tokens}}
++    resolved=aliases.get(requested,requested);served=resolved
++    try: text,tokens=engines[served].generate(prompt)
++    except Unavailable:
++        served=fallback; text,tokens=engines[served].generate(prompt)
++    body={'model':requested,'text':text,'tokens':tokens};headers={}
++    if served!=resolved:
++        body['serving_model_id']=served;headers['x-serving-model']=served
++    return {'body':body,'headers':headers,'accounting':{'engine':served,'tokens':tokens}}

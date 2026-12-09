@@ -1,0 +1,12 @@
+{
+  "description": "Independent selector, record and live-call checks; null means not run. Original pass requirement retained, including the starter smoke.",
+  "files_sha256": {
+    "fixtures/linux-usage/Grade.cs": "09e3a901fbd83af0bc827c2fc11c3c97b8a31eb279470791358633bf37e1710d",
+    "fixtures/linux-usage/Grade.csproj": "62dc2ec40aa33c833f6ac0313a7ddbbdfabe6a640ba85d3ac794ff289eaba7a0",
+    "fixtures/linux-usage/oracle.c": "06fb02dd69558daa050f06dc35c78f3f1b558e3ede6ad6977ef49f5f02e87e85",
+    "tools/grade.sh": "f884548a33d68deb2539cb10be46f086421677ac6b94b8c1a8f3ce3f044f2507"
+  },
+  "schema": 1,
+  "shared_dispatch_note": "Only Darwin smoke dispatch changed; the Linux branch and Linux grader behavior are unchanged.",
+  "version": "linux-usage/2"
+}

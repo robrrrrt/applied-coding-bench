@@ -1,0 +1,8 @@
+{
+  "id": "412",
+  "version": 1,
+  "source": "[XDG specification](https://specifications.freedesktop.org/basedir-spec/latest/)",
+  "coverage": "Set relative and absent environment entries and verify the resolved fallback paths.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

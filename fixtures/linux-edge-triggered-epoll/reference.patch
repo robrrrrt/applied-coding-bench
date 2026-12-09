@@ -1,0 +1,15 @@
+--- a/solution.py
++++ b/solution.py
+@@ -5,5 +5,11 @@
+         self.poller=select.epoll();self.poller.register(sock.fileno(),select.EPOLLIN|select.EPOLLET)
+     def read_ready(self,timeout):
+         if not self.poller.poll(timeout):return b''
+-        return self.sock.recv(4096)
++        parts=[]
++        while True:
++            try:data=self.sock.recv(4096)
++            except BlockingIOError:break
++            if not data:break
++            parts.append(data)
++        return b''.join(parts)
+     def close(self):self.poller.close();self.sock.settimeout(self.old)

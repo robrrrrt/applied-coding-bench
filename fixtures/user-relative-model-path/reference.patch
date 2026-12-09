@@ -1,0 +1,20 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,10 +1,14 @@
+ import json
+ from pathlib import Path
+-def configured_path(value, home): return value
++def configured_path(value, home):
++    if value == '~': return str(Path(home))
++    if value and value.startswith('~/'): return str(Path(home)/value[2:])
++    return value
+ def find_draft(candidates, home):
+     for candidate in candidates:
+-        p=Path(candidate)
++        p=Path(configured_path(candidate,home))
+         try:
+-            if json.loads((p/'config.json').read_text()).get('draft') is True: return str(p)
++            data=json.loads((p/'config.json').read_text())
++            if isinstance(data,dict) and data.get('draft') is True:return str(p)
+         except (OSError,ValueError): pass
+     return None

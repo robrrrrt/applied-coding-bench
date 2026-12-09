@@ -1,0 +1,8 @@
+{
+  "id": "207",
+  "version": 1,
+  "source": "[90af4b82](https://github.com/jundot/omlx/commit/90af4b8297eb09b6b8dae32d462b57431e595689)",
+  "coverage": "Fail a request after keepalive begins and check that the final response body reports the failure.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

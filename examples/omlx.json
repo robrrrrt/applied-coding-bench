@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "profile": {
+    "name": "standard"
+  },
+  "environment": {
+    "tart": "tart",
+    "linux_base": "acb-linux",
+    "darwin_base": "acb-darwin",
+    "qualification": "../qualification",
+    "lock": "../environment.local.json",
+    "omlx_source": "../fixture-source"
+  },
+  "models": [
+    {
+      "id": "my-local-model",
+      "label": "My local model",
+      "deployment": "local",
+      "backend": "omlx",
+      "checkpoint": "/path/to/checkpoint",
+      "executable": "/Applications/oMLX.app/Contents/MacOS/omlx-cli",
+      "resident_fraction": 1
+    }
+  ]
+}

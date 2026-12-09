@@ -1,0 +1,18 @@
+{
+  "architecture": "Linux x86-64 / glibc ABI; direct response, no guest",
+  "questions": [
+    {
+      "expected": {
+        "K1": "1",
+        "K2": "-1",
+        "K3": "88",
+        "K4": "128",
+        "K5": "136",
+        "K6": "144"
+      },
+      "format": "facts",
+      "id": "answer",
+      "prompt": "prompts/answer.md"
+    }
+  ]
+}

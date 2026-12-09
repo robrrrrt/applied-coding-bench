@@ -1,0 +1,39 @@
+import copy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+import public_site as site
+
+class PublicSite(unittest.TestCase):
+    def test_result_export_excludes_private_runtime_and_connection_fields(self):
+        state={'schema':1,'models':[{'id':'m','label':'M','url':'https://secret.example','api_key':'secret'}],'records':{'r':{'model_id':'m','fixture_id':'101','fixture_version':1,'pass':1,'outcome':'pass','passed':True,'completed':True,'error':'secret','runtime_settings':{'api_key':'secret'},'thinking':'private'}}}
+        result=site.public_export(state);text=json.dumps(result)
+        self.assertNotIn('secret',text);self.assertNotIn('private',text);self.assertEqual(result['records']['r']['outcome'],'pass')
+    def test_rendering_is_independent_of_collection_metadata(self):
+        model={'id':'m'};fixture={'id':'101','version':1}
+        r={'model_id':'m','fixture_id':'101','fixture_version':1,'pass':1,'outcome':'fail','completed':True}
+        before=site.cell(model,fixture,{'records':[{'record':r}]})
+        r.update(note='extra',controller_lock_sha256='abc')
+        self.assertEqual(before,site.cell(model,fixture,{'records':[{'record':r}]}))
+    def test_time_range_includes_failed_completions_excludes_timeouts(self):
+        row={'id':'101','version':1};base={'model_id':'m','fixture_id':'101','fixture_version':1}
+        records=[{**base,'completed':True,'outcome':'pass','grade':{'seconds':5}},{**base,'completed':True,'outcome':'fail','grade':{'seconds':20}},{**base,'completed':False,'outcome':'timeout','grade':{'seconds':1800}}]
+        data={'models':[{'id':'m','deployment':'local'}],'records':[{'record':r} for r in records]}
+        self.assertEqual(site.times(row,data,'local'),'0:05–0:20 (m:ss; 2 completed attempts, concurrency 1)');self.assertEqual(site.times(row,data,'cloud'),'Not yet measured')
+    def test_catalog_has_complete_sections_and_real_prompt_links(self):
+        data=site.load_results();rows=site.fixtures(data)
+        self.assertEqual(len(rows),len(site.catalog()['fixtures']))
+        for row in rows:
+            for key in ('description','why','architecture','grading','parameters','local_time','cloud_time'):self.assertTrue(row[key],(row['id'],key))
+            if row['status']!='blocked':
+                self.assertTrue(row['prompts'],row['id'])
+                for prompt in row['prompts']:self.assertTrue((site.ROOT/prompt).is_file())
+    def test_attempt_conflicts_are_rejected_not_silently_overwritten(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);state={'models':[{'id':'m','label':'M'}],'records':{'a':{'model_id':'m','fixture_id':'101','fixture_version':1,'pass':1,'outcome':'pass'}}}
+            for name in ('a','b'):
+                f=root/'results/runs'/name/'fixture-results.json';f.parent.mkdir(parents=True);f.write_text(json.dumps(state));state['records']['a']['outcome']='fail'
+            with self.assertRaisesRegex(ValueError,'Conflicting'):site.load_results(root)

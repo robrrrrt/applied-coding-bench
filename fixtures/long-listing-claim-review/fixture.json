@@ -1,0 +1,29 @@
+{
+  "architecture": "Platform-independent code reading; direct response, no guest",
+  "questions": [
+    {
+      "expected": "refuted",
+      "format": "verdict",
+      "id": "percentile",
+      "prompt": "prompts/percentile.md"
+    },
+    {
+      "expected": "refuted",
+      "format": "verdict",
+      "id": "exit-notice",
+      "prompt": "prompts/exit-notice.md"
+    },
+    {
+      "expected": "confirmed",
+      "format": "verdict",
+      "id": "batch-pair",
+      "prompt": "prompts/batch-pair.md"
+    },
+    {
+      "expected": "confirmed",
+      "format": "verdict",
+      "id": "window-retries",
+      "prompt": "prompts/window-retries.md"
+    }
+  ]
+}

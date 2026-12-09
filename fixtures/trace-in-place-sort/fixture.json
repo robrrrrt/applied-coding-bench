@@ -1,0 +1,29 @@
+{
+  "architecture": "Platform-independent code reading; direct response, no guest",
+  "questions": [
+    {
+      "expected": "yes",
+      "format": "verdict",
+      "id": "original-plain",
+      "prompt": "prompts/original-plain.md"
+    },
+    {
+      "expected": "yes",
+      "format": "verdict",
+      "id": "original-trace",
+      "prompt": "prompts/original-trace.md"
+    },
+    {
+      "expected": "no",
+      "format": "verdict",
+      "id": "mutant-plain",
+      "prompt": "prompts/mutant-plain.md"
+    },
+    {
+      "expected": "no",
+      "format": "verdict",
+      "id": "mutant-trace",
+      "prompt": "prompts/mutant-trace.md"
+    }
+  ]
+}

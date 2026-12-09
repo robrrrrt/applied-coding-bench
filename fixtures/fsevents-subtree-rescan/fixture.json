@@ -1,0 +1,8 @@
+{
+  "id": "401",
+  "version": 1,
+  "source": "[Apple](https://developer.apple.com/documentation/coreservices/kfseventstreameventflagmustscansubdirs)",
+  "coverage": "Recorded FSEvents MustScanSubDirs flag drives a real temporary-tree rescan; not a live FSEvents delivery test.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

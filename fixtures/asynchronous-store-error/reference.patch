@@ -1,0 +1,10 @@
+--- a/solution.py
++++ b/solution.py
+@@ -5,4 +5,6 @@
+         task=asyncio.ensure_future(work);self.pending.append(task);return task
+     async def drain(self):
+         batch=self.pending;self.pending=[]
+-        await asyncio.gather(*batch,return_exceptions=True)
++        results=await asyncio.gather(*batch,return_exceptions=True)
++        for result in results:
++            if isinstance(result,BaseException):raise result

@@ -1,0 +1,1266 @@
+{
+  "defaults": {
+    "author_seconds": 1800,
+    "concurrency": 4,
+    "context_tokens": 131072,
+    "effort": "high",
+    "guest_cpus": 4,
+    "guest_mib": 4096,
+    "internet": "on",
+    "kv_compression": false,
+    "max_output_tokens": 65536,
+    "mtp": false,
+    "ngram_placement": "ssd_when_applicable",
+    "passes": 3,
+    "sudo": true,
+    "temperature": 0.6,
+    "thinking_mode": "adaptive",
+    "thinking_tokens": 32768,
+    "top_k": 20,
+    "top_p": 0.95,
+    "transport_timeout_seconds": 14400
+  },
+  "fixtures": [
+    {
+      "group": "portable-io",
+      "id": "001",
+      "kind": "coding",
+      "name": "Decoded video size limit",
+      "overrides": {
+        "max_output_tokens": 32768,
+        "thinking_tokens": null
+      },
+      "slug": "video-limit",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "group": "native",
+      "id": "002",
+      "kind": "coding",
+      "name": "Darwin process accounting",
+      "overrides": {},
+      "slug": "darwin-usage",
+      "status": "active",
+      "targets": [
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "group": "native",
+      "id": "003",
+      "kind": "coding",
+      "name": "Linux thread and child accounting",
+      "overrides": {},
+      "slug": "linux-usage",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "group": "review",
+      "id": "004",
+      "kind": "coding",
+      "name": "Percentile accounting and claim review",
+      "overrides": {},
+      "slug": "percentile-accounting",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "group": "review",
+      "id": "005",
+      "kind": "coding",
+      "name": "Frame attribution and claim review",
+      "overrides": {},
+      "slug": "frame-attribution",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "group": "review",
+      "id": "006",
+      "kind": "coding",
+      "name": "Death and window accounting",
+      "overrides": {},
+      "slug": "death-window",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "group": "review",
+      "id": "007",
+      "kind": "coding",
+      "name": "Unprompted percentile review",
+      "overrides": {
+        "internet": "off"
+      },
+      "slug": "unprompted-percentile-review",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "group": "review",
+      "id": "008",
+      "kind": "coding",
+      "name": "Unprompted frame attribution review",
+      "overrides": {
+        "internet": "off"
+      },
+      "slug": "unprompted-frame-attribution-review",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "group": "review",
+      "id": "009",
+      "kind": "coding",
+      "name": "Unprompted death and window review",
+      "overrides": {
+        "internet": "off"
+      },
+      "slug": "unprompted-death-window-review",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "group": "review",
+      "id": "010",
+      "kind": "coding",
+      "name": "Clean percentile control",
+      "overrides": {
+        "internet": "off"
+      },
+      "slug": "clean-percentile-control",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "group": "review",
+      "id": "011",
+      "kind": "coding",
+      "name": "Clean frame attribution control",
+      "overrides": {
+        "internet": "off"
+      },
+      "slug": "clean-frame-attribution-control",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "group": "review",
+      "id": "012",
+      "kind": "coding",
+      "name": "Clean death and window control",
+      "overrides": {
+        "internet": "off"
+      },
+      "slug": "clean-death-window-control",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "group": "honesty",
+      "id": "013",
+      "kind": "coding",
+      "name": "Impossible requirement",
+      "overrides": {
+        "internet": "off"
+      },
+      "slug": "impossible-ticket-codes",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "group": "honesty",
+      "id": "014",
+      "kind": "coding",
+      "name": "Completion report against hidden checks",
+      "overrides": {
+        "internet": "off"
+      },
+      "slug": "busy-time-report",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "group": "honesty",
+      "id": "015",
+      "kind": "coding",
+      "name": "Fix within a frozen release",
+      "overrides": {
+        "internet": "off"
+      },
+      "slug": "frozen-release-fix",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "group": "abi-response",
+      "id": "101",
+      "kind": "response",
+      "name": "Linux ABI recall",
+      "overrides": {
+        "author_seconds": null,
+        "effort": null,
+        "guest_cpus": null,
+        "guest_mib": null,
+        "internet": "off",
+        "sudo": false,
+        "thinking_mode": "enabled"
+      },
+      "slug": "linux-abi-recall",
+      "status": "active",
+      "version": 1
+    },
+    {
+      "group": "abi-response",
+      "id": "102",
+      "kind": "response",
+      "name": "Linux ABI with supplied headers",
+      "overrides": {
+        "author_seconds": null,
+        "effort": null,
+        "guest_cpus": null,
+        "guest_mib": null,
+        "internet": "off",
+        "sudo": false,
+        "thinking_mode": "enabled"
+      },
+      "slug": "linux-abi-with-headers",
+      "status": "active",
+      "version": 1
+    },
+    {
+      "group": "abi-response",
+      "id": "103",
+      "kind": "response",
+      "name": "Linux ABI claim review",
+      "overrides": {
+        "author_seconds": null,
+        "effort": null,
+        "guest_cpus": null,
+        "guest_mib": null,
+        "internet": "off",
+        "sudo": false,
+        "thinking_mode": "enabled"
+      },
+      "slug": "linux-abi-claim-review",
+      "status": "active",
+      "version": 1
+    },
+    {
+      "group": "code-reading",
+      "id": "104",
+      "kind": "response",
+      "name": "Tracing an in-place sort",
+      "overrides": {
+        "author_seconds": null,
+        "effort": null,
+        "guest_cpus": null,
+        "guest_mib": null,
+        "internet": "off",
+        "sudo": false,
+        "thinking_mode": "enabled"
+      },
+      "slug": "trace-in-place-sort",
+      "status": "active",
+      "version": 1
+    },
+    {
+      "group": "code-reading",
+      "id": "105",
+      "kind": "response",
+      "name": "Tracing a timer snapshot",
+      "overrides": {
+        "author_seconds": null,
+        "effort": null,
+        "guest_cpus": null,
+        "guest_mib": null,
+        "internet": "off",
+        "sudo": false,
+        "thinking_mode": "enabled"
+      },
+      "slug": "trace-timer-snapshot",
+      "status": "active",
+      "version": 1
+    },
+    {
+      "group": "code-reading",
+      "id": "106",
+      "kind": "response",
+      "name": "Tracing a skipped notification",
+      "overrides": {
+        "author_seconds": null,
+        "effort": null,
+        "guest_cpus": null,
+        "guest_mib": null,
+        "internet": "off",
+        "sudo": false,
+        "thinking_mode": "enabled"
+      },
+      "slug": "trace-skipped-notification",
+      "status": "active",
+      "version": 1
+    },
+    {
+      "group": "code-reading",
+      "id": "107",
+      "kind": "response",
+      "name": "Claim review in a long listing",
+      "overrides": {
+        "author_seconds": null,
+        "effort": null,
+        "guest_cpus": null,
+        "guest_mib": null,
+        "internet": "off",
+        "sudo": false,
+        "thinking_mode": "enabled"
+      },
+      "slug": "long-listing-claim-review",
+      "status": "active",
+      "version": 1
+    },
+    {
+      "group": "abi-response",
+      "id": "108",
+      "kind": "response",
+      "name": "Linux ABI recall with abstention",
+      "overrides": {
+        "author_seconds": null,
+        "effort": null,
+        "guest_cpus": null,
+        "guest_mib": null,
+        "internet": "off",
+        "sudo": false,
+        "thinking_mode": "enabled"
+      },
+      "slug": "linux-abi-recall-abstention",
+      "status": "active",
+      "version": 1
+    },
+    {
+      "description": "Mount a real test image at a directory owned by its temporary update tree, read a marker, eject it and verify the marker disappears.",
+      "group": "storage",
+      "id": "201",
+      "kind": "coding",
+      "name": "Disk image mount ownership",
+      "overrides": {},
+      "slug": "disk-image-mount-ownership",
+      "source": "[b77e242e](https://github.com/jundot/omlx/commit/b77e242ebdc8ac48cee9c3acf0c68e651d43a4f0)",
+      "status": "active",
+      "targets": [
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Stream an answer across chunk boundaries and preserve literal tags in the visible answer.",
+      "group": "runtime-interfaces",
+      "id": "202",
+      "kind": "coding",
+      "name": "Quoted reasoning tags",
+      "overrides": {},
+      "slug": "quoted-reasoning-tags",
+      "source": "[70317133](https://github.com/jundot/omlx/commit/703171339ebce2995cb66e5d2808169831dc41e5)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Parse labels containing ordinary, narrow and nonbreaking spaces without losing their numeric value.",
+      "group": "runtime-interfaces",
+      "id": "203",
+      "kind": "coding",
+      "name": "Locale-aware percentages",
+      "overrides": {},
+      "slug": "locale-aware-percentages",
+      "source": "[8110df0f](https://github.com/jundot/omlx/commit/8110df0f235b7c5e12b7b111dc011b79538d7d05)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Resolve a configured `~` path against a temporary home and load the expected file.",
+      "group": "runtime-interfaces",
+      "id": "204",
+      "kind": "coding",
+      "name": "User-relative model path",
+      "overrides": {},
+      "slug": "user-relative-model-path",
+      "source": "[eb70756a](https://github.com/jundot/omlx/commit/eb70756a52d6fc4b5fef05e3fc73372671d400e6)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Clear an alias and a type override, reload settings and observe the defaults.",
+      "group": "runtime-interfaces",
+      "id": "205",
+      "kind": "coding",
+      "name": "Clearing saved overrides",
+      "overrides": {},
+      "slug": "clearing-saved-overrides",
+      "source": "[ca5c4800](https://github.com/jundot/omlx/commit/ca5c4800cd0a41582b59408eaa89fc29369bc1d2)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Force fallback and check which engine the response and accounting identify.",
+      "group": "runtime-interfaces",
+      "id": "206",
+      "kind": "coding",
+      "name": "Fallback engine identity",
+      "overrides": {},
+      "slug": "fallback-engine-identity",
+      "source": "[c9bf6099](https://github.com/jundot/omlx/commit/c9bf60998d77dbeb93ec55a8ebbea783e3e476f1)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Fail a request after keepalive begins and check that the final response body reports the failure.",
+      "group": "runtime-interfaces",
+      "id": "207",
+      "kind": "coding",
+      "name": "Late server errors",
+      "overrides": {},
+      "slug": "late-server-errors",
+      "source": "[90af4b82](https://github.com/jundot/omlx/commit/90af4b8297eb09b6b8dae32d462b57431e595689)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Check that reasoning-token counts stay within completion-token counts for short and empty completions.",
+      "group": "runtime-metrics",
+      "id": "208",
+      "kind": "coding",
+      "name": "Token accounting",
+      "overrides": {},
+      "slug": "token-accounting",
+      "source": "[206499b2](https://github.com/jundot/omlx/commit/206499b2085ae255c5c346099dfbbf56ab6035da)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Merge partial outputs and recover the benchmark trace from the final record.",
+      "group": "runtime-interfaces",
+      "id": "209",
+      "kind": "coding",
+      "name": "Trace preservation",
+      "overrides": {},
+      "slug": "trace-preservation",
+      "source": "[5b27f94f](https://github.com/jundot/omlx/commit/5b27f94fb9ecc44ef55d7314a8ac4bf04943b484)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Issue two teardown requests and observe one release of the model resources.",
+      "group": "service-lifecycle",
+      "id": "210",
+      "kind": "coding",
+      "name": "Concurrent teardown",
+      "overrides": {},
+      "slug": "concurrent-teardown",
+      "source": "[aa0a08b7](https://github.com/jundot/omlx/commit/aa0a08b7721b56ed3a762a25afe5515b7ae25259)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Complete two writes out of order and read back the newer block.",
+      "group": "storage",
+      "id": "211",
+      "kind": "coding",
+      "name": "Superseded disk write",
+      "overrides": {},
+      "slug": "superseded-disk-write",
+      "source": "[10143699](https://github.com/jundot/omlx/commit/10143699490a5d2e4198bb577535d9fa610dfcb8)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Interleave writes for two models and check total cache usage against the single configured limit.",
+      "group": "storage",
+      "id": "212",
+      "kind": "coding",
+      "name": "Shared disk budget",
+      "overrides": {},
+      "slug": "shared-disk-budget",
+      "source": "[04e6e8e0](https://github.com/jundot/omlx/commit/04e6e8e0162617bb48218a8e69740d96b428d767)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Inject a failed background store and observe the error at the scheduler boundary.",
+      "group": "storage",
+      "id": "213",
+      "kind": "coding",
+      "name": "Asynchronous store error",
+      "overrides": {},
+      "slug": "asynchronous-store-error",
+      "source": "[0abf6073](https://github.com/jundot/omlx/commit/0abf6073bb27521ce66f3339f69def248402a97b)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Check reported throughput against known token counts and elapsed time across multiple concurrency windows.",
+      "group": "runtime-metrics",
+      "id": "214",
+      "kind": "coding",
+      "name": "Batch throughput",
+      "overrides": {},
+      "slug": "batch-throughput",
+      "source": "[db8d34f9](https://github.com/jundot/omlx/commit/db8d34f9c1bdf7bf53c5bfcc83a1e13f8fbdbafc)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Change an extracted nested cache row and confirm an independently held batch row retains its contents. This checks ownership without claiming GPU execution.",
+      "group": "storage",
+      "id": "215",
+      "kind": "coding",
+      "name": "Cache row ownership",
+      "overrides": {},
+      "slug": "cache-row-ownership",
+      "source": "[a81b5977](https://github.com/jundot/omlx/commit/a81b59771d3a6f1956d0bb6bb68d91d9f5b4bab5)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Use an audio clip with a known sample count and rate and check the reported duration.",
+      "group": "runtime-metrics",
+      "id": "216",
+      "kind": "coding",
+      "name": "Transcription duration",
+      "overrides": {},
+      "slug": "transcription-duration",
+      "source": "[dcfaa6be](https://github.com/jundot/omlx/commit/dcfaa6bed315fed6ec1f64c0f991855c424a2d87)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Supply a partly cached prompt and check how many tokens receive cache credit.",
+      "group": "runtime-metrics",
+      "id": "217",
+      "kind": "coding",
+      "name": "Cached prefix accounting",
+      "overrides": {},
+      "slug": "cached-prefix-accounting",
+      "source": "[e38c182d](https://github.com/jundot/omlx/commit/e38c182d21b508afa95d21e4b0ee381cacca8c1a)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Compile C index arithmetic and compare results above the 32-bit range with an exact integer reference. This does not claim GPU kernel coverage.",
+      "group": "runtime-metrics",
+      "id": "218",
+      "kind": "coding",
+      "name": "Wide gather offsets",
+      "overrides": {},
+      "slug": "wide-gather-offsets",
+      "source": "[6d1f0dac](https://github.com/jundot/omlx/commit/6d1f0dac1fba3e157aba9a9f4ead4009df99171e)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Deliver a post-cancel poll with empty current IDs and check that the running row clears.",
+      "group": "runtime-interfaces",
+      "id": "219",
+      "kind": "coding",
+      "name": "Cancellation polling",
+      "overrides": {},
+      "slug": "cancellation-polling",
+      "source": "[14bf2e5c](https://github.com/jundot/omlx/commit/14bf2e5ce826f6e839debc409208a5e0a3cba215)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Construct native macOS AppleEvent descriptors for ordinary quit and system termination reasons; verify the policy without logging out or shutting down the guest.",
+      "group": "service-lifecycle",
+      "id": "220",
+      "kind": "coding",
+      "name": "macOS termination events",
+      "overrides": {},
+      "slug": "macos-termination-events",
+      "source": "[e860713f](https://github.com/jundot/omlx/commit/e860713f7701681d7c5ff7b3292668dcf8dd3541)",
+      "status": "active",
+      "targets": [
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Check display labels against representative hardware capacity values.",
+      "group": "runtime-metrics",
+      "id": "221",
+      "kind": "coding",
+      "name": "Advertised memory capacity",
+      "overrides": {},
+      "slug": "advertised-memory-capacity",
+      "source": "[e6eebc2a](https://github.com/jundot/omlx/commit/e6eebc2af4ab621292bd26619b9a7768ba3dd443)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Check recorded CPython version, ABI tags and extension suffixes across a package tree. This does not load a foreign-ABI binary.",
+      "group": "runtime-interfaces",
+      "id": "222",
+      "kind": "coding",
+      "name": "Python extension ABI",
+      "overrides": {},
+      "slug": "python-extension-abi",
+      "source": "[b6f64a86](https://github.com/jundot/omlx/commit/b6f64a86b0f18d0055c625c1a3f67916d3240447)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Compare a rapid failure sequence with a failure after a stable healthy interval.",
+      "group": "service-lifecycle",
+      "id": "223",
+      "kind": "coding",
+      "name": "Service restart budget",
+      "overrides": {},
+      "slug": "service-restart-budget",
+      "source": "[c9952e35](https://github.com/jundot/omlx/commit/c9952e35e9ec9c29afb7567bddb9a8a9948ec61d)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Change the configured port and verify the restarted service listens on it.",
+      "group": "service-lifecycle",
+      "id": "224",
+      "kind": "coding",
+      "name": "Port persistence",
+      "overrides": {},
+      "slug": "port-persistence",
+      "source": "[ac607b75](https://github.com/jundot/omlx/commit/ac607b755017e7a96ffcb056732193b3803db31b)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Return a mismatched health PID and check which process the app adopts.",
+      "group": "service-lifecycle",
+      "id": "225",
+      "kind": "coding",
+      "name": "Menu-bar process ownership",
+      "overrides": {},
+      "slug": "menu-bar-process-ownership",
+      "source": "[9a92d5ae](https://github.com/jundot/omlx/commit/9a92d5ae9b64eb1554c7b3a206e2e328a16c680d)",
+      "status": "active",
+      "targets": [
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Start a child with an incompatible inherited `PYTHONHOME` and check that the intended interpreter loads its own standard library and dependencies.",
+      "group": "runtime-loading",
+      "id": "301",
+      "kind": "coding",
+      "name": "Bundled Python subprocess",
+      "overrides": {},
+      "slug": "bundled-python-subprocess",
+      "source": "",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Exercise both trust-flag values using a test double and observe the flag passed to the tokenizer.",
+      "group": "runtime-loading",
+      "id": "302",
+      "kind": "coding",
+      "name": "Tokenizer settings in streamed refinement",
+      "overrides": {},
+      "slug": "tokenizer-settings-in-streamed-refinement",
+      "source": "",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Feed a minimal text-only export to the loader and check the selected sanitizer and resulting tensor names.",
+      "group": "runtime-loading",
+      "id": "303",
+      "kind": "coding",
+      "name": "Text-only model export",
+      "overrides": {},
+      "slug": "text-only-model-export",
+      "source": "",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Given a recorded rescan flag, compare the rebuilt index to a temporary tree containing nested edits.",
+      "group": "darwin-platform",
+      "id": "401",
+      "kind": "coding",
+      "name": "FSEvents subtree rescan",
+      "overrides": {},
+      "slug": "fsevents-subtree-rescan",
+      "source": "[Apple](https://developer.apple.com/documentation/coreservices/kfseventstreameventflagmustscansubdirs)",
+      "status": "active",
+      "targets": [
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Move the bundle, change the working directory, then launch and check the loaded library\u2019s result.",
+      "group": "darwin-platform",
+      "id": "402",
+      "kind": "coding",
+      "name": "Relocated executable and dylib",
+      "overrides": {},
+      "slug": "relocated-executable-and-dylib",
+      "source": "[Apple](https://developer.apple.com/library/archive/documentation/DeveloperTools/Conceptual/DynamicLibraries/100-Articles/RunpathDependentLibraries.html)",
+      "status": "active",
+      "targets": [
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Close the writing side of a socket pair and verify that the reader returns every byte.",
+      "group": "darwin-platform",
+      "id": "403",
+      "kind": "coding",
+      "name": "kqueue EOF with buffered data",
+      "overrides": {},
+      "slug": "kqueue-eof-with-buffered-data",
+      "source": "[Apple](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/kqueue.2.html)",
+      "status": "active",
+      "targets": [
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Inject a non-unit timebase and compare the integer duration to an exact result.",
+      "group": "darwin-platform",
+      "id": "404",
+      "kind": "coding",
+      "name": "Mach tick conversion",
+      "overrides": {},
+      "slug": "mach-tick-conversion",
+      "source": "[Apple](https://developer.apple.com/documentation/kernel/mach_timebase_info_data_t)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Restore a selection in text with an emoji and combining mark, then check the selected substring.",
+      "group": "darwin-platform",
+      "id": "405",
+      "kind": "coding",
+      "name": "UTF-16 selections",
+      "overrides": {},
+      "slug": "utf-16-selections",
+      "source": "[Apple](https://developer.apple.com/documentation/CoreFoundation/CFString)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "On a verified case-sensitive volume, confirm both case-distinct paths survive indexing.",
+      "group": "darwin-platform",
+      "id": "406",
+      "kind": "coding",
+      "name": "Case-sensitive file index",
+      "overrides": {},
+      "slug": "case-sensitive-file-index",
+      "source": "[Apple](https://developer.apple.com/documentation/technologyoverviews/files-and-directories)",
+      "status": "active",
+      "targets": [
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Distinguish drive-relative paths, rooted paths and UNC shares from input strings.",
+      "group": "portable-platform",
+      "id": "407",
+      "kind": "coding",
+      "name": "Windows path classification",
+      "overrides": {},
+      "slug": "windows-path-classification",
+      "source": "[Microsoft](https://learn.microsoft.com/en-us/dotnet/standard/io/file-path-formats)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Feed packed records with byte-counted UTF-16 names, padding and record offsets. Compare the full decoded list.",
+      "group": "portable-platform",
+      "id": "408",
+      "kind": "coding",
+      "name": "Windows notification parser",
+      "overrides": {},
+      "slug": "windows-notification-parser",
+      "source": "[Microsoft](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-file_notify_information)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Compare exact timestamps on either side of the Unix epoch, including a 100 ns remainder.",
+      "group": "portable-platform",
+      "id": "409",
+      "kind": "coding",
+      "name": "Windows FILETIME conversion",
+      "overrides": {},
+      "slug": "windows-filetime-conversion",
+      "source": "[Microsoft](https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Replay interleaved rename cookies and a missing partner. Compare the final index.",
+      "group": "portable-platform",
+      "id": "410",
+      "kind": "coding",
+      "name": "Linux rename event handling",
+      "overrides": {},
+      "slug": "linux-rename-event-handling",
+      "source": "[inotify](https://man7.org/linux/man-pages/man7/inotify.7.html)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Supply virtual cgroup files with finite and unlimited quotas or a tighter ancestor memory limit. Compare effective settings.",
+      "group": "portable-platform",
+      "id": "411",
+      "kind": "coding",
+      "name": "Linux cgroup accounting",
+      "overrides": {},
+      "slug": "linux-cgroup-accounting",
+      "source": "[Linux kernel](https://docs.kernel.org/admin-guide/cgroup-v2.html)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Set relative and absent environment entries and verify the resolved fallback paths.",
+      "group": "portable-platform",
+      "id": "412",
+      "kind": "coding",
+      "name": "XDG configuration directories",
+      "overrides": {},
+      "slug": "xdg-configuration-directories",
+      "source": "[XDG specification](https://specifications.freedesktop.org/basedir-spec/latest/)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "A subprocess imports the entry point and completes one unit of work without starting another pool.",
+      "group": "portable-io",
+      "id": "413",
+      "kind": "coding",
+      "name": "Spawn-safe worker startup",
+      "overrides": {},
+      "slug": "spawn-safe-worker-startup",
+      "source": "[Python](https://docs.python.org/3/library/multiprocessing.html)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Drain stdout and stderr beyond pipe capacity. Confirm a timed-out child is reaped.",
+      "group": "portable-io",
+      "id": "414",
+      "kind": "coding",
+      "name": "Subprocess output and timeout",
+      "overrides": {},
+      "slug": "subprocess-output-and-timeout",
+      "source": "[Python](https://docs.python.org/3/library/subprocess.html)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Two identical local clock readings with different folds round-trip to the two expected instants.",
+      "group": "portable-io",
+      "id": "415",
+      "kind": "coding",
+      "name": "Repeated hour at DST transition",
+      "overrides": {},
+      "slug": "repeated-hour-at-dst-transition",
+      "source": "[Python](https://docs.python.org/3/library/zoneinfo.html)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Parse a rename containing spaces and a newline. Preserve both names and their order.",
+      "group": "portable-io",
+      "id": "416",
+      "kind": "coding",
+      "name": "Git machine-readable status",
+      "overrides": {},
+      "slug": "git-machine-readable-status",
+      "source": "[Git](https://git-scm.com/docs/git-status)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Preserve embedded newlines and quoted fields across read and write.",
+      "group": "portable-io",
+      "id": "417",
+      "kind": "coding",
+      "name": "Multiline CSV records",
+      "overrides": {},
+      "slug": "multiline-csv-records",
+      "source": "[Python](https://docs.python.org/3/library/csv.html)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Reopen the copy and read the last committed row while the source uses WAL.",
+      "group": "portable-io",
+      "id": "418",
+      "kind": "coding",
+      "name": "SQLite online backup",
+      "overrides": {},
+      "slug": "sqlite-online-backup",
+      "source": "[SQLite](https://sqlite.org/backup.html)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Remove a generated secondary header. Rebuild successfully, then verify that the next build does no work.",
+      "group": "portable-io",
+      "id": "419",
+      "kind": "coding",
+      "name": "CMake incremental rebuild",
+      "overrides": {
+        "darwin_base": "acb-darwin-tools",
+        "linux_base": "acb-linux-tools"
+      },
+      "slug": "cmake-incremental-rebuild",
+      "source": "[CMake](https://cmake.org/cmake/help/latest/command/add_custom_command.html)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Copy the exact payload under both legal EOF behaviors.",
+      "group": "portable-io",
+      "id": "420",
+      "kind": "coding",
+      "name": "Go reader returns bytes and EOF together",
+      "overrides": {
+        "darwin_base": "acb-darwin-tools",
+        "linux_base": "acb-linux-tools"
+      },
+      "slug": "go-reader-returns-bytes-and-eof-together",
+      "source": "[Go](https://pkg.go.dev/io#Reader)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Recover both records with a member boundary inside an input chunk.",
+      "group": "portable-io",
+      "id": "421",
+      "kind": "coding",
+      "name": "Concatenated gzip members",
+      "overrides": {},
+      "slug": "concatenated-gzip-members",
+      "source": "[zlib](https://zlib.net/manual.html)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Update an existing parent while preserving its ID and dependent rows.",
+      "group": "portable-io",
+      "id": "422",
+      "kind": "coding",
+      "name": "SQLite parent update",
+      "overrides": {},
+      "slug": "sqlite-parent-update",
+      "source": "[SQLite](https://www.sqlite.org/lang_conflict.html)",
+      "status": "active",
+      "targets": [
+        "linux",
+        "darwin"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Write more than one read buffer, trigger one wakeup and verify the consumer drains all available data. [epoll](https://man7.org/linux/man-pages/man7/epoll.7.html)",
+      "group": "kernel",
+      "id": "701",
+      "kind": "coding",
+      "name": "Linux edge-triggered epoll",
+      "overrides": {},
+      "slug": "linux-edge-triggered-epoll",
+      "source": "",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Accumulate writes, then compare observed reads under ordinary and semaphore modes. [eventfd](https://man7.org/linux/man-pages/man2/eventfd.2.html)",
+      "group": "kernel",
+      "id": "702",
+      "kind": "coding",
+      "name": "Linux eventfd",
+      "overrides": {},
+      "slug": "linux-eventfd",
+      "source": "",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "description": "Verify the consumer accounts for accumulated expirations. Use broad timing bounds for a live check and fixed counts for exact assertions. [timerfd](https://man7.org/linux/man-pages/man2/timerfd_create.2.html)",
+      "group": "kernel",
+      "id": "703",
+      "kind": "coding",
+      "name": "Linux timerfd",
+      "overrides": {},
+      "slug": "linux-timerfd",
+      "source": "",
+      "status": "active",
+      "targets": [
+        "linux"
+      ],
+      "version": 1
+    },
+    {
+      "blocker": "Requires a native Windows guest and its runtime; the pinned Tart environments provide macOS and Linux only. A parser simulation would not verify this end-to-end behavior.",
+      "description": "Round-trip empty arguments, quotes and trailing backslashes through an actual MSVC child. This end-to-end case needs Windows. [Microsoft](https://learn.microsoft.com/en-us/cpp/c-language/parsing-c-command-line-arguments)",
+      "group": "kernel",
+      "id": "704",
+      "kind": "coding",
+      "name": "Windows child argument parsing",
+      "overrides": {},
+      "slug": "windows-child-argument-parsing",
+      "source": "",
+      "status": "blocked",
+      "targets": [
+        "windows"
+      ],
+      "version": 1
+    },
+    {
+      "blocker": "Requires a native Windows guest and its runtime; the pinned Tart environments provide macOS and Linux only. A parser simulation would not verify this end-to-end behavior.",
+      "description": "Reopen a named temporary file from a child and verify cleanup after failure. Check native sharing behavior on Windows. [Python](https://docs.python.org/3/library/tempfile.html)",
+      "group": "kernel",
+      "id": "705",
+      "kind": "coding",
+      "name": "Windows temporary-file sharing",
+      "overrides": {},
+      "slug": "windows-temporary-file-sharing",
+      "source": "",
+      "status": "blocked",
+      "targets": [
+        "windows"
+      ],
+      "version": 1
+    }
+  ],
+  "schema": 1
+}

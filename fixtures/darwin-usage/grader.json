@@ -1,0 +1,10 @@
+{
+  "description": "Independent public snapshot and native record checks with isolated native calls. Offset labels verify observable field mapping without requiring private ctypes member names. The version-2 size contract and starter smoke remain required; undersized allocations block native writes.",
+  "files_sha256": {
+    "fixtures/darwin-usage/grade.py": "7e32d9cdea0e55921c8458d3c069c6d4ed02b9553d7d465e46549ade2921ce3c",
+    "fixtures/darwin-usage/oracle.c": "478e34815357365a9ea9f889f02c753eb029c62bd4e78e8e1a589352f4b31bea",
+    "tools/grade.sh": "f884548a33d68deb2539cb10be46f086421677ac6b94b8c1a8f3ce3f044f2507"
+  },
+  "schema": 1,
+  "version": "darwin-usage/2"
+}

@@ -1,0 +1,14 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,5 +1,8 @@
+-import re
++import re,math
+ def percent_value(label):
+-    match = re.fullmatch(r'([+-]?\d+(?:[.,]\d+)?)%', label)
++    text = label.strip().translate(str.maketrans('', '', '   '))
++    match = re.fullmatch(r'([+-]?\d+(?:[.,]\d+)?)%', text)
+     if not match: raise ValueError('invalid percentage')
+-    return float(match[1].replace(',', '.'))
++    value=float(match[1].replace(',', '.'))
++    if not math.isfinite(value):raise ValueError('nonfinite percentage')
++    return value

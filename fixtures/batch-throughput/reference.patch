@@ -1,0 +1,16 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,4 +1,12 @@
+ def generation_rate(requests):
+     if not requests:return 0.0
+     start=max(r['first'] for r in requests);end=max(r['end'] for r in requests)
+-    return sum(r['timeline'][-1][1] if r['timeline'] else 0 for r in requests)/max(end-start,1e-9)
++    if end<=start:return 0.0
++    count=0
++    for r in requests:
++        before=0
++        for time,total in r['timeline']:
++            if time<=start:before=total
++            else:break
++        count+=(r['timeline'][-1][1] if r['timeline'] else 0)-before
++    return count/(end-start)

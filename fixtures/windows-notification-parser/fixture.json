@@ -1,0 +1,8 @@
+{
+  "id": "408",
+  "version": 1,
+  "source": "[Microsoft](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-file_notify_information)",
+  "coverage": "Feed packed records with byte-counted UTF-16 names, padding and record offsets. Compare the full decoded list.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

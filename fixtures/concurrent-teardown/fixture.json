@@ -1,0 +1,8 @@
+{
+  "id": "210",
+  "version": 1,
+  "source": "[aa0a08b7](https://github.com/jundot/omlx/commit/aa0a08b7721b56ed3a762a25afe5515b7ae25259)",
+  "coverage": "Issue two teardown requests and observe one release of the model resources.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

@@ -1,0 +1,942 @@
+diff --git a/omlx/admin/routes.py b/omlx/admin/routes.py
+index 0ddfac52..c6d07dc5 100644
+--- a/omlx/admin/routes.py
++++ b/omlx/admin/routes.py
+@@ -537,6 +537,7 @@ class ModelSettingsRequest(BaseModel):
+     reasoning_parser: str | None = None
+     guided_grammar_enabled: bool | None = None
+     guided_grammar: str | None = None
++    constrained_tool_calls: bool | None = None
+     is_pinned: bool | None = None
+     is_default: bool | None = None
+     is_hidden: bool | None = None
+@@ -1205,6 +1206,7 @@ def _sanitize_diffusion_settings_dict(settings: dict) -> None:
+     settings["force_sampling"] = False
+     settings["thinking_budget_enabled"] = False
+     settings["guided_grammar_enabled"] = False
++    settings["constrained_tool_calls"] = False
+     settings["turboquant_kv_enabled"] = False
+     settings["turboquant_kv_scheme"] = "turboquant"
+     settings["turboquant_kv_bits"] = 4
+@@ -1256,6 +1258,7 @@ def _sanitize_diffusion_model_settings(settings) -> None:
+     settings.reasoning_parser = None
+     settings.guided_grammar_enabled = False
+     settings.guided_grammar = None
++    settings.constrained_tool_calls = False
+
+     unsupported_ct_kwargs = {
+         "enable_thinking",
+@@ -3718,6 +3721,8 @@ async def update_model_settings(
+     if "guided_grammar" in sent:
+         grammar = request.guided_grammar.strip() if request.guided_grammar else None
+         current_settings.guided_grammar = grammar or None
++    if "constrained_tool_calls" in sent:
++        current_settings.constrained_tool_calls = bool(request.constrained_tool_calls)
+     _validate_model_settings(entry, current_settings.to_dict())
+     if request.is_pinned is not None:
+         current_settings.is_pinned = request.is_pinned
+diff --git a/omlx/api/tool_call_constraints.py b/omlx/api/tool_call_constraints.py
+new file mode 100644
+index 00000000..6cf8cb61
+--- /dev/null
++++ b/omlx/api/tool_call_constraints.py
+@@ -0,0 +1,257 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Grammar-constrain native tool calls to the tools a request declares.
++
++With the per-model ``constrained_tool_calls`` setting on, oMLX compiles the
++request's tools into an xgrammar builtin structural tag for the model's native
++call format and decodes with it through the existing ``compiled_grammar``
++path. Free text and a leading reasoning block stay unconstrained; inside a
++call, only a declared name, that tool's declared argument keys and its
++required keys are possible, and non-string values must match their schema
++type. Nothing is rewritten after generation: a call that still does not match
++is logged as a constraint bug and returned unchanged.
++"""
++
++from __future__ import annotations
++
++import asyncio
++import json
++import logging
++from dataclasses import dataclass
++
++from .._torch_stub import install as _install_torch_stub
++from .grammar import mark_grammar_thinking_phase
++
++logger = logging.getLogger(__name__)
++
++# config model_type -> xgrammar builtin structural-tag format. A model belongs
++# here only when its template renders calls in that format and its tokenizer
++# has the call markers as single tokens.
++TOOL_CALL_FORMATS = {
++    "flint": "glm_4_7",
++}
++
++TOOL_CALL_CONSTRAINT_HEADER = "X-oMLX-Tool-Call-Constraint"
++
++_MAX_WHITESPACE_CNT = 32
++_RELAXED_PARAMETERS = {"type": "object"}
++
++
++@dataclass
++class ToolCallConstraint:
++    """Whether a request's tool-call constraint was applied, and the grammar."""
++
++    status: str
++    compiled_grammar: object = None
++    reason: str = ""
++    relaxed_tools: tuple[str, ...] = ()
++
++    @property
++    def applied(self) -> bool:
++        return self.status == "applied"
++
++    @property
++    def header_value(self) -> str:
++        if self.applied:
++            if self.relaxed_tools:
++                return "applied; relaxed=" + ",".join(self.relaxed_tools)
++            return "applied"
++        reason = " ".join(self.reason.split()).encode("ascii", "replace").decode()
++        return f"unavailable; {reason[:200]}"
++
++
++def anthropic_tool_choice(tool_choice) -> str | dict:
++    """Map an Anthropic ``tool_choice`` to the xgrammar ``tool_choice``."""
++    if tool_choice is None:
++        return "auto"
++    if not isinstance(tool_choice, dict):
++        tool_choice = tool_choice.model_dump()
++    if tool_choice.get("type") == "any":
++        return "required"
++    if tool_choice.get("type") == "tool" and tool_choice.get("name"):
++        return {"type": "function", "function": {"name": tool_choice["name"]}}
++    return "auto"
++
++
++def openai_tool_choice(tool_choice) -> str | dict:
++    """Map an OpenAI ``tool_choice`` to the xgrammar ``tool_choice``."""
++    if tool_choice == "required":
++        return "required"
++    if isinstance(tool_choice, dict) and (tool_choice.get("function") or {}).get(
++        "name"
++    ):
++        return {
++            "type": "function",
++            "function": {"name": tool_choice["function"]["name"]},
++        }
++    return "auto"
++
++
++def _structural_tag(fmt: str, tools: list, tool_choice):
++    # xgrammar is optional and needs oMLX's torch stub before import.
++    _install_torch_stub()
++    import xgrammar as xgr
++
++    return xgr.get_model_structural_tag(
++        fmt,
++        tools=tools,
++        tool_choice=tool_choice,
++        # The generation prompt does not open reasoning; the model may.
++        reasoning="auto",
++        any_order=True,
++        token_markers=True,
++        max_whitespace_cnt=_MAX_WHITESPACE_CNT,
++    )
++
++
++def compile_tool_call_grammar(compiler, fmt: str, tools: list, tool_choice="auto"):
++    """Compile the tool-call grammar; return (compiled grammar, relaxed tools).
++
++    A tool whose argument schema xgrammar cannot compile keeps its name
++    constraint with unconstrained arguments, and is listed as relaxed.
++    """
++    try:
++        compiled = compiler.compile_structural_tag(
++            _structural_tag(fmt, tools, tool_choice)
++        )
++        relaxed: tuple[str, ...] = ()
++    except (RuntimeError, ValueError):
++        kept, names = [], []
++        for tool in tools:
++            try:
++                compiler.compile_structural_tag(_structural_tag(fmt, [tool], "auto"))
++                kept.append(tool)
++            except (RuntimeError, ValueError):
++                relaxed_tool = json.loads(json.dumps(tool))
++                relaxed_tool["function"]["parameters"] = dict(_RELAXED_PARAMETERS)
++                kept.append(relaxed_tool)
++                names.append(tool["function"]["name"])
++        if not names:
++            raise
++        compiled = compiler.compile_structural_tag(
++            _structural_tag(fmt, kept, tool_choice)
++        )
++        relaxed = tuple(names)
++    return mark_grammar_thinking_phase(compiled, enabled=True, optional=True), relaxed
++
++
++async def build_tool_call_constraint(
++    engine,
++    *,
++    model_settings,
++    tools: list | None,
++    tool_choice="auto",
++    is_partial: bool = False,
++    existing_grammar=None,
++) -> ToolCallConstraint | None:
++    """Build the tool-call constraint for one request.
++
++    Returns None when the model's ``constrained_tool_calls`` setting is off or
++    the request declares no tools. When the setting is on but the constraint
++    cannot be applied, the result says why and a warning is logged, so an
++    unconstrained run is never mistaken for a constrained one.
++    """
++    if not tools or model_settings is None or not model_settings.constrained_tool_calls:
++        return None
++
++    def unavailable(reason: str) -> ToolCallConstraint:
++        logger.warning(
++            "constrained_tool_calls is on for %s but was not applied: %s",
++            engine.model_name,
++            reason,
++        )
++        return ToolCallConstraint(status="unavailable", reason=reason)
++
++    fmt = TOOL_CALL_FORMATS.get(engine.model_type or "")
++    if fmt is None:
++        return unavailable(
++            f"no known tool-call format for model_type {engine.model_type!r}"
++        )
++    if existing_grammar is not None:
++        return unavailable("the request already uses structured output")
++    if is_partial:
++        return unavailable("assistant prefill (partial mode) is not supported")
++
++    await engine.start()
++    compiler = engine.grammar_compiler
++    if compiler is None:
++        return unavailable("the engine has no grammar compiler")
++    try:
++        compiled, relaxed = await asyncio.to_thread(
++            compile_tool_call_grammar, compiler, fmt, tools, tool_choice
++        )
++    except (RuntimeError, ValueError) as e:
++        return unavailable(f"grammar compilation failed: {e}")
++    if relaxed:
++        logger.warning(
++            "constrained_tool_calls: could not compile the argument schemas of "
++            "%s; only their names are constrained",
++            ", ".join(relaxed),
++        )
++    return ToolCallConstraint(
++        status="applied", compiled_grammar=compiled, relaxed_tools=relaxed
++    )
++
++
++def _call_name_and_args(call) -> tuple[str, object]:
++    name, args = call.function.name, call.function.arguments
++    try:
++        return name, json.loads(args) if args else {}
++    except ValueError:
++        return name, args
++
++
++def tool_call_problems(tool_calls: list, tools: list) -> list[str]:
++    """Describe the parsed tool calls that do not match the declared tools."""
++    declared = {}
++    for tool in tools:
++        params = tool["function"].get("parameters") or {}
++        declared[tool["function"]["name"]] = (
++            set(params.get("properties") or {}),
++            set(params.get("required") or []),
++        )
++    problems = []
++    for call in tool_calls:
++        name, args = _call_name_and_args(call)
++        if name not in declared:
++            problems.append(f"undeclared tool {name!r}")
++            continue
++        if not isinstance(args, dict):
++            problems.append(f"{name}: arguments are not an object")
++            continue
++        props, required = declared[name]
++        extra = sorted(set(args) - props) if props else []
++        missing = sorted(required - set(args))
++        if extra:
++            problems.append(f"{name}: unexpected keys {extra}")
++        if missing:
++            problems.append(f"{name}: missing required keys {missing}")
++    return problems
++
++
++def check_constrained_tool_calls(
++    constraint: ToolCallConstraint | None,
++    tool_calls: list | None,
++    tools: list | None,
++    raw_text: str,
++) -> list[str]:
++    """Log a constraint bug when an applied constraint let a bad call through.
++
++    The calls are returned to the client unchanged. Relaxed tools are checked
++    by name only.
++    """
++    if constraint is None or not constraint.applied or not tool_calls:
++        return []
++    relaxed = set(constraint.relaxed_tools)
++    problems = [
++        p
++        for p in tool_call_problems(tool_calls, tools)
++        if p.split(":", 1)[0] not in relaxed
++    ]
++    if problems:
++        logger.warning(
++            "constrained_tool_calls: constraint bug, generated calls do not "
++            "match the declared tools: %s; raw output tail: %r",
++            "; ".join(problems),
++            raw_text[-2000:],
++        )
++    return problems
+diff --git a/omlx/model_discovery.py b/omlx/model_discovery.py
+index 074855ab..01a78124 100644
+--- a/omlx/model_discovery.py
++++ b/omlx/model_discovery.py
+@@ -27,6 +27,7 @@ from typing import Literal
+ from transformers.utils.chat_template_utils import render_jinja_template
+
+ from . import gguf
++from .model_settings import QWEN4_EXP_MODEL_TYPES
+ from .patches.inkling2 import INKLING2_MODEL_TYPES
+
+ logger = logging.getLogger(__name__)
+@@ -104,7 +105,7 @@ VLM_NATIVE_TEXT_MODEL_TYPES = {
+     # Hy4 and Hy4-flash: text-only conversions have no mlx-lm module either.
+     "hy_v4_vl",
+     "hy_v4_flash",
+-    "qwen4_moe",
++    *QWEN4_EXP_MODEL_TYPES,
+     "minimax_m3",
+     # The VLM engine's loader also reads the earlier oMLX layout of text-only
+     # Muse Spark conversions.
+diff --git a/omlx/model_profiles.py b/omlx/model_profiles.py
+index 7fd44b05..2f138fdf 100644
+--- a/omlx/model_profiles.py
++++ b/omlx/model_profiles.py
+@@ -44,6 +44,7 @@ UNIVERSAL_PROFILE_FIELDS = (
+
+ # Model-specific fields — eligible for per-model profiles only (never templates).
+ MODEL_SPECIFIC_PROFILE_FIELDS = (
++    "constrained_tool_calls",
+     "turboquant_kv_enabled",
+     "turboquant_kv_scheme",
+     "turboquant_kv_bits",
+diff --git a/omlx/model_settings.py b/omlx/model_settings.py
+index 0a46d106..90f20e11 100644
+--- a/omlx/model_settings.py
++++ b/omlx/model_settings.py
+@@ -376,6 +376,10 @@ class ModelSettings:
+         reasoning_parser: xgrammar builtin name: "qwen", "harmony", "llama", etc.
+         guided_grammar_enabled: Whether a default guided grammar is active.
+         guided_grammar: Default EBNF grammar for constrained decoding.
++        constrained_tool_calls: Constrain native tool calls to the request's
++            declared tools (names, argument keys, required keys, value types)
++            with a grammar, on models whose tool-call format oMLX knows. Only
++            requests that declare tools are affected.
+         turboquant_kv_enabled: Enable KV cache compression.
+         turboquant_kv_scheme: Cache format: "turboquant", "affine4", or "affine8".
+         turboquant_kv_bits: Cache bit depth (2/2.5/3/3.5/4/6/8); affine formats require their named depth.
+@@ -537,6 +541,9 @@ class ModelSettings:
+     )
+     guided_grammar_enabled: bool = False
+     guided_grammar: Optional[str] = None
++    # Grammar-constrain native tool calls to the declared tools (see
++    # omlx/api/tool_call_constraints.py for the supported model types).
++    constrained_tool_calls: bool = False
+
+     # KV cache compression
+     turboquant_kv_enabled: bool = False
+diff --git a/omlx/oq.py b/omlx/oq.py
+index e5ec0f95..efce3887 100644
+--- a/omlx/oq.py
++++ b/omlx/oq.py
+@@ -4989,7 +4989,11 @@ def _build_model_sanitizer(
+         or model_type in VLM_NATIVE_TEXT_MODEL_TYPES
+     ) and not (
+         mlx_lm_text_only
+-        or (text_only and model_type not in ("glm5_next", *_HY_V4_MODEL_TYPES))
++        or (
++            text_only
++            and model_type not in ("glm5_next", *_HY_V4_MODEL_TYPES)
++            and not is_qwen4_exp_model_type(model_type)
++        )
+     )
+
+     # Serving normally registers oMLX's vendored Qwen4 implementation before
+@@ -12359,7 +12363,9 @@ def _refine_oqe_resident(
+
+
+ def _refine_oqe_streamed(source, config, writer, stats, *, trust_remote_code, progress):
+-    tokenizer = load_mlx_lm_tokenizer(Path(source))
++    tokenizer = load_mlx_lm_tokenizer(
++        Path(source), {"trust_remote_code": trust_remote_code}
++    )
+     calib = _load_calibration_data(
+         tokenizer,
+         dataset=_OQE_REFINE_CALIB_DATASET,
+diff --git a/omlx/patches/moe_expert_offload.py b/omlx/patches/moe_expert_offload.py
+index 7e7abf4a..d0226bfb 100644
+--- a/omlx/patches/moe_expert_offload.py
++++ b/omlx/patches/moe_expert_offload.py
+@@ -54,6 +54,7 @@ from mlx_lm.models.switch_layers import (
+ from ..custom_kernels.moe_staging import EXPERTS, MAX_BYTES, Staging
+ from ..custom_kernels.moe_staging import NATIVE_AVAILABLE as STAGING_AVAILABLE
+ from ..model_settings import is_qwen4_exp_model_type
++from ..oqh.format import is_oqh_config
+ from ..scheduler import _sync_and_clear_cache
+
+ logger = logging.getLogger(__name__)
+@@ -1095,6 +1096,17 @@ def _resolve_store_view(
+     return view, None
+
+
++def _qwen_native_experts(config):
++    text = config.get("text_config", config)
++    return config.get("model_type") == "qwen4_exp" and (
++        is_oqh_config(config)
++        or (
++            text.get("num_hidden_layers", 0) > 0
++            and config.get("quantization", text.get("quantization")) is None
++        )
++    )
++
++
+ def apply_moe_expert_offload(
+     model,
+     model_path: str | Path,
+@@ -1119,16 +1131,27 @@ def apply_moe_expert_offload(
+         return 0
+     minimum = _minimum_experts(model_dir)
+     config_path = Path(model_dir) / "config.json"
+-    kind = (
+-        json.loads(config_path.read_text()).get("model_type")
+-        if config_path.exists()
+-        else None
+-    )
++    config = json.loads(config_path.read_text()) if config_path.exists() else {}
++    kind = config.get("model_type")
+     store = CheckpointExpertStore(model_dir)
+     if not store:
+         logger.warning("moe expert offload: no safetensors under %s", model_dir)
+         return 0
+
++    if _qwen_native_experts(config):
++        from .qwen4_exp_expert_offload import OffloadedQwenSwitch, expert_views
++
++        views = expert_views(config, store)
++        modules = dict(model.named_modules())
++        for path, view in views.items():
++            parent, key = path.rsplit(".", 1)
++            glu = modules[path]
++            count = glu.gate_proj.weight.shape[0]
++            capacity = max(minimum, round(count * resident_fraction))
++            setattr(modules[parent], key, OffloadedQwenSwitch(glu, capacity, view))
++            _sync_and_clear_cache()
++        return len(views)
++
+     # GLM DSA blocks have their own adapter (fused gate/up, native weighted
+     # sum); it shares this store format and the same wrap-before-materialize
+     # contract, so the engine sees one count. DeepSeek V4 / glm5_next blocks
+@@ -1164,7 +1187,9 @@ def apply_moe_expert_offload(
+             logger.info("moe expert offload: keeping MTP head resident: %s", path)
+             continue
+         checkpoint_path = (
+-            _qwen35_checkpoint_prefix(store, path) if kind == "qwen3_5_moe" else path
++            _qwen35_checkpoint_prefix(store, path)
++            if kind in ("qwen3_5_moe", "qwen4_exp")
++            else path
+         )
+         view, reason = _resolve_store_view(glu, store, checkpoint_path)
+         if view is None:
+@@ -1257,7 +1282,20 @@ def estimate_offload_admission_bytes(
+         config_path = Path(model_dir) / "config.json"
+         projs, nvfp4_ok = _PROJS, False
+         if config_path.exists():
+-            kind = json.loads(config_path.read_text()).get("model_type", "")
++            config = json.loads(config_path.read_text())
++            kind = config.get("model_type", "")
++            if _qwen_native_experts(config):
++                from .qwen4_exp_expert_offload import expert_views
++
++                views = expert_views(config, CheckpointExpertStore(model_dir))
++                count = config.get("text_config", config)["num_experts"]
++                capacity = min(count, max(minimum, round(count * resident_fraction)))
++                expert_bytes = sum(
++                    view.plan(p, f, 0).nbytes
++                    for view in views.values()
++                    for p, f in view.sources
++                )
++                return full_size - (count - capacity) * expert_bytes
+             if kind == "deepseek_v41":
+                 # V4.1 admission is owned by its own adapter's estimator.
+                 return full_size
+diff --git a/omlx/patches/moe_offload_compat.py b/omlx/patches/moe_offload_compat.py
+index 0926ea3e..aaf23431 100644
+--- a/omlx/patches/moe_offload_compat.py
++++ b/omlx/patches/moe_offload_compat.py
+@@ -26,7 +26,7 @@ _SUPPORTED_TYPES = frozenset(
+     }
+ )
+
+-_OQH_TYPES = frozenset({"deepseek_v41"})
++_OQH_TYPES = frozenset({"deepseek_v41", "qwen4_exp"})
+
+
+ def moe_offload_compatibility(model_path):
+@@ -70,7 +70,11 @@ def _inspect(path, signature):
+             return False, f"Could not read the expert layout: {error}"
+         return False, "The checkpoint has no offloadable routed experts."
+
+-    from .moe_expert_offload import CheckpointExpertStore, _qwen35_checkpoint_prefix
++    from .moe_expert_offload import (
++        CheckpointExpertStore,
++        _qwen35_checkpoint_prefix,
++        _qwen_native_experts,
++    )
+
+     text = raw.get("text_config", raw)
+     if kind == "bailing_hybrid":
+@@ -108,6 +112,14 @@ def _inspect(path, signature):
+         if not sparse_layers:
+             return False, "The model does not have the supported MoE geometry."
+     quant = raw.get("quantization", text.get("quantization"))
++    if _qwen_native_experts(raw):
++        from .qwen4_exp_expert_offload import expert_views
++
++        try:
++            expert_views(raw, CheckpointExpertStore(path))
++        except ValueError as error:
++            return False, str(error)
++        return True, ""
+     if not isinstance(quant, dict):
+         return False, "Expert offload requires an MLX quantized checkpoint."
+     store = CheckpointExpertStore(path)
+@@ -136,7 +148,7 @@ def _inspect(path, signature):
+         else:
+             parent = f"language_model.model.layers.{layer}.experts"
+             prefix = parent + ".switch_glu"
+-        if kind in ("qwen3_5_moe", "minicpmv4_7"):
++        if kind in ("qwen3_5_moe", "qwen4_exp", "minicpmv4_7"):
+             prefix = _qwen35_checkpoint_prefix(store, prefix)
+         projs = (
+             (("w13", 2 * intermediate, hidden), ("w2", hidden, intermediate))
+diff --git a/omlx/patches/moe_slot_cache.py b/omlx/patches/moe_slot_cache.py
+index c8a0165c..8f1ebbfe 100644
+--- a/omlx/patches/moe_slot_cache.py
++++ b/omlx/patches/moe_slot_cache.py
+@@ -24,17 +24,19 @@ class SlotCache:
+
+     moe_offload_cache = True
+
+-    def __init__(self, glu, capacity: int, view: _GLUStoreView, projs):
++    def __init__(self, glu, capacity: int, view: _GLUStoreView, projs, fields=None):
+         self.glu = glu
+         self.view = view
+         self.n_experts = glu[projs[0]]["weight"].shape[0]
+         self.capacity = min(capacity, self.n_experts)
+         self.resident: dict[str, list] = {}
+         self.global_scales: dict[str, mx.array] = {}
++        if fields is None:
++            fields = {p: _fields(glu[p]) for p in projs}
+         for proj in projs:
+             lin = glu[proj]
+             arrays = []
+-            for field in _fields(lin):
++            for field in fields[proj]:
+                 src = lin[field]
+                 slots = mx.zeros((self.capacity, *src.shape[1:]), dtype=src.dtype)
+                 setattr(lin, field, slots)
+@@ -52,7 +54,7 @@ class SlotCache:
+         self.fetched_bytes = 0
+         self.warm = False
+         self._writes = [
+-            (proj, field, proj) for proj in projs for field in _fields(glu[proj])
++            (proj, field, proj) for proj in projs for field in fields[proj]
+         ]
+         self.expert_bytes = sum(
+             view.plan(src, field, 0).nbytes for _, field, src in self._writes
+diff --git a/omlx/patches/qwen4_exp_expert_offload.py b/omlx/patches/qwen4_exp_expert_offload.py
+new file mode 100644
+index 00000000..e03ced86
+--- /dev/null
++++ b/omlx/patches/qwen4_exp_expert_offload.py
+@@ -0,0 +1,215 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Expert offload for native floating-point and rotated Qwen4-Exp checkpoints."""
++
++from __future__ import annotations
++
++import mlx.core as mx
++import mlx.nn as nn
++import numpy as np
++from mlx_lm.models.switch_layers import _gather_sort, _scatter_unsort
++from mlx_vlm.models.linear import DECODE_BLOCK_SIZE
++
++from ..oqh.format import MAX_BLOCK, SUPPORTED_BITS, is_oqh_config, oqh_paths
++from ..oqh.modules import QMV_MAX_ROWS
++from .moe_expert_offload import _PROJS, _qwen35_checkpoint_prefix
++from .moe_slot_cache import SlotCache
++
++
++class ExpertView:
++    def __init__(self, store):
++        self.store = store
++        self.sources = {}
++        self.fields = {}
++
++    def add(self, proj, field, key, shape, dtypes, half=None):
++        if not self.store.has(key):
++            raise ValueError(f"Checkpoint is missing expert tensor: {key}")
++        actual, dtype = self.store.spec(key)
++        if actual != shape or dtype not in dtypes:
++            raise ValueError(f"Unsupported expert tensor shape or dtype: {key}")
++        self.sources[proj, field] = (key, half)
++        self.fields.setdefault(proj, []).append(field)
++
++    def plan(self, proj, field, expert):
++        key, half = self.sources[proj, field]
++        plan = self.store.plan_expert(key, expert)
++        if half is None:
++            return plan
++        size = plan.nbytes // 2
++        return plan._replace(
++            offset=plan.offset + half * size,
++            nbytes=size,
++            shape=(plan.shape[0] // 2, plan.shape[1]),
++        )
++
++
++def expert_views(config, store):
++    """Map each backbone switch to the byte ranges used by its runtime projections."""
++    text = config.get("text_config", config)
++    n, layers, hidden, inter = (
++        int(text[key])
++        for key in (
++            "num_experts",
++            "num_hidden_layers",
++            "hidden_size",
++            "moe_intermediate_size",
++        )
++    )
++    if min(n, layers, hidden, inter) <= 0:
++        raise ValueError("Invalid expert geometry")
++    rotated = is_oqh_config(config)
++    if rotated and not isinstance(config["omlx_oqh"], dict):
++        raise ValueError("Invalid oQh format record")
++    specs = oqh_paths(config)
++    views = {}
++    floats = {"BF16", "F16", "F32"}
++    for layer in range(layers):
++        parent = f"language_model.model.layers.{layer}.mlp"
++        path = parent + ".switch_mlp"
++        prefix = _qwen35_checkpoint_prefix(store, path)
++        view = ExpertView(store)
++        for proj in _PROJS:
++            key = prefix + "." + proj
++            down = proj == "down_proj"
++            out, width = (hidden, inter) if down else (inter, hidden)
++            if store.has(key + ".bias"):
++                raise ValueError(f"Unsupported expert bias: {key}")
++            if not rotated:
++                if store.has(key + ".weight"):
++                    view.add(proj, "weight", key + ".weight", (n, out, width), floats)
++                    continue
++                raw = f"model.language_model.layers.{layer}.mlp.experts."
++                raw += "down_proj" if down else "gate_up_proj"
++                if not store.has(raw):
++                    raw += ".weight"
++                half = None if down else int(proj == "up_proj")
++                view.add(
++                    proj,
++                    "weight",
++                    raw,
++                    (n, out if down else 2 * out, width),
++                    floats,
++                    half,
++                )
++                continue
++            spec = specs.get(key, {})
++            if not isinstance(spec, dict):
++                raise ValueError(f"Invalid rotated expert specification: {key}")
++            bits, block, group = (
++                spec.get("bits"),
++                spec.get("block"),
++                spec.get("group_size"),
++            )
++            if (
++                bits not in SUPPORTED_BITS
++                or width * bits % 32
++                or not isinstance(block, int)
++                or not 128 <= block <= MAX_BLOCK
++                or block & (block - 1)
++                or width % block
++            ):
++                raise ValueError(f"Unsupported rotated expert packing: {key}")
++            signs = key + ".oqh_signs"
++            if not store.has(signs) or store.spec(signs) not in [
++                ((width // block, block), dtype) for dtype in ("BF16", "F16")
++            ]:
++                raise ValueError(f"Unsupported rotation signs: {key}")
++            view.add(
++                proj, "weight", key + ".weight", (n, out, width * bits // 32), {"U32"}
++            )
++            if group is None:
++                view.add(proj, "rscale", key + ".rscale", (n, out), {"BF16", "F16"})
++            else:
++                if group not in (32, 64, 128) or width % group:
++                    raise ValueError(f"Unsupported rotated expert group: {key}")
++                for field in ("oqh_scales", "oqh_biases"):
++                    view.add(
++                        proj,
++                        field,
++                        key + "." + field,
++                        (n, out, width // group),
++                        {"BF16", "F16"},
++                    )
++        views[path] = view
++    return views
++
++
++class OffloadedQwenSwitch(nn.Module):
++    """Run the original floating-point or rotated switch on bounded expert slots."""
++
++    def __init__(self, glu, capacity, view):
++        super().__init__()
++        self.switch = glu
++        self.cache = SlotCache(glu, capacity, view, _PROJS, fields=view.fields)
++
++    def __call__(self, x, indices):
++        cache = self.cache
++        k = indices.shape[-1]
++        rotated = hasattr(self.switch, "oqh_experts")
++        sort = indices.size >= 64
++        if rotated:
++            x = self.switch.oqh_rotated_input(x)
++            # MLX selects matrix kernels by routes per logical expert. Slot
++            # count must not push a decode-sized gather across that threshold.
++            sort = (
++                sort
++                and indices.size // k > QMV_MAX_ROWS
++                and indices.size >= 4 * cache.n_experts
++            )
++
++        elif (
++            not self.switch.training
++            and x.ndim == 3
++            and 1 < x.shape[1] <= DECODE_BLOCK_SIZE
++        ):
++            sort = x.shape[0] * k >= 64
++
++        def project(rows, slots):
++            values = mx.expand_dims(rows, (-2, -3))
++            shape = slots.shape
++            if sort:
++                values, slots, inverse = _gather_sort(values, slots)
++            if rotated:
++                result = self.switch.oqh_experts(values, slots, sort)
++            else:
++                glu = self.switch
++                up = glu.up_proj(values, slots, sorted_indices=sort)
++                gate = glu.gate_proj(values, slots, sorted_indices=sort)
++                result = glu.down_proj(
++                    glu.activation(up, gate), slots, sorted_indices=sort
++                )
++            if sort:
++                result = _scatter_unsort(result, inverse, shape)
++            return result.squeeze(-2)
++
++        if indices.size <= cache.capacity:
++            cache.ensure(indices)
++            return project(x, cache.map[indices])
++        ids = np.asarray(indices.reshape(-1).tolist(), dtype=np.int32)
++        experts, inverse = np.unique(ids, return_inverse=True)
++        if len(experts) <= cache.capacity:
++            cache.ensure_ids(experts)
++            return project(x, cache.map[indices])
++        rows = x.reshape(-1, x.shape[-1])
++        order = np.argsort(inverse, kind="stable")
++        counts = np.bincount(inverse)
++        ends = np.cumsum(counts)
++        outputs = []
++        start = 0
++        for group in range(0, len(experts), cache.capacity):
++            active = experts[group : group + cache.capacity]
++            cache.ensure_ids(active)
++            end = ends[group + len(active) - 1]
++            positions = order[start:end]
++            n_routes = len(positions)
++            if sort and indices.size >= 4 * cache.n_experts:
++                minimum = max(16, 4 * cache.capacity)
++                if n_routes < minimum:
++                    positions = np.pad(positions, (0, minimum - n_routes), mode="edge")
++            slots = cache.map[mx.array(ids[positions])][:, None]
++            output = project(rows[mx.array(positions // k)], slots)[:n_routes]
++            mx.eval(output)
++            outputs.append(output)
++            start = end
++        routed = mx.concatenate(outputs)[mx.array(np.argsort(order))]
++        return routed.reshape(*indices.shape, x.shape[-1])
+diff --git a/omlx/server.py b/omlx/server.py
+index 5806ff6d..48166907 100644
+--- a/omlx/server.py
++++ b/omlx/server.py
+@@ -195,6 +195,13 @@ from .api.thinking import (
+     leading_thinking_only,
+     prompt_opens_thinking,
+ )
++from .api.tool_call_constraints import (
++    TOOL_CALL_CONSTRAINT_HEADER,
++    anthropic_tool_choice,
++    build_tool_call_constraint,
++    check_constrained_tool_calls,
++    openai_tool_choice,
++)
+ from .api.tool_calling import (
+     ToolCallExtraction,
+     ToolCallStreamSegment,
+@@ -5277,6 +5284,14 @@ async def create_chat_completion(
+                 messages = _inject_json_instruction(messages, json_instruction)
+
+         tools_for_template = _resolve_template_tools(request, engine, resolved_model)
++        tool_constraint = await build_tool_call_constraint(
++            engine,
++            model_settings=ms,
++            tools=tools_for_template,
++            tool_choice=openai_tool_choice(request.tool_choice),
++            is_partial=is_partial,
++            existing_grammar=compiled_grammar or native_response_format,
++        )
+         # Resolve template defaults before preparing the prompt for reuse.
+         _apply_preserve_thinking_default(resolved_model, merged_ct_kwargs)
+         await _ensure_tokenizer_for_system_probe(engine, messages)
+@@ -5384,6 +5399,8 @@ async def create_chat_completion(
+                 )
+         if native_response_format is not None:
+             chat_kwargs["response_format"] = native_response_format
++        if tool_constraint is not None and tool_constraint.applied:
++            chat_kwargs["compiled_grammar"] = tool_constraint.compiled_grammar
+
+         # Add tools if provided (includes MCP tools)
+         if tools_for_template:
+@@ -5429,6 +5446,9 @@ async def create_chat_completion(
+         await _raise_if_llm_lease_abort_requested(lease)
+         inference_request_id = str(uuid.uuid4())
+         chat_kwargs["_request_id"] = inference_request_id
++        extra_headers = {}
++        if tool_constraint is not None:
++            extra_headers[TOOL_CALL_CONSTRAINT_HEADER] = tool_constraint.header_value
+
+         if request.stream:
+             # Pre-mint the completion id so the keepalive frame (emitted before the
+@@ -5446,6 +5466,7 @@ async def create_chat_completion(
+                 sse_headers["x-omlx-serving-model"] = serving_attribution
+             if response_format_warning:
+                 sse_headers["Warning"] = response_format_warning
++            sse_headers.update(extra_headers)
+             return StreamingResponse(
+                 _release_after_stream(
+                     _with_request_disconnect_abort(
+@@ -5569,6 +5590,10 @@ async def create_chat_completion(
+                     raise _ToolCallGenerationError(failure["error"])
+                 cleaned_thinking = extraction.cleaned_thinking
+
++            check_constrained_tool_calls(
++                tool_constraint, tool_calls, tools_for_template, output.text or ""
++            )
++
+             # Process response_format if specified
+             if response_format and not tool_calls:
+                 cleaned_text, _, is_valid, error = parse_json_output(
+@@ -5646,6 +5671,7 @@ async def create_chat_completion(
+             ).model_dump_json(exclude_none=True)
+
+         json_headers = {_REQUEST_ID_HEADER: inference_request_id}
++        json_headers.update(extra_headers)
+         if serving_attribution:
+             json_headers["x-omlx-serving-model"] = serving_attribution
+         if response_format_warning:
+@@ -7509,6 +7535,7 @@ async def stream_anthropic_messages(
+     6. message_delta - Final stop_reason and usage
+     7. message_stop - End marker
+     """
++    tool_constraint = kwargs.pop("_tool_call_constraint", None)
+     start_time = time.perf_counter()
+     first_token_time = None
+
+@@ -7855,6 +7882,10 @@ async def stream_anthropic_messages(
+                 except (json.JSONDecodeError, AttributeError):
+                     pass
+
++    check_constrained_tool_calls(
++        tool_constraint, tool_calls, kwargs.get("tools"), accumulated_text
++    )
++
+     # Emit tool_use blocks if present
+     # When neither text nor thinking was streamed AND the empty-text-block
+     # emission was skipped (because tool_calls are about to follow), the
+@@ -8268,6 +8299,19 @@ async def create_anthropic_message(
+         chat_kwargs.update(_cache_store_kwargs(http_request))
+         chat_kwargs.update(_specprefill_kwargs(engine, request.model, resolved_model))
+
++        tool_constraint = await build_tool_call_constraint(
++            engine,
++            model_settings=ms,
++            tools=internal_tools,
++            tool_choice=anthropic_tool_choice(request.tool_choice),
++            is_partial=prompt.is_partial,
++        )
++        extra_headers = {}
++        if tool_constraint is not None:
++            extra_headers[TOOL_CALL_CONSTRAINT_HEADER] = tool_constraint.header_value
++            if tool_constraint.applied:
++                chat_kwargs["compiled_grammar"] = tool_constraint.compiled_grammar
++
+         # Validate context window before sending to model
+         num_prompt_tokens, prepared_prompt = await _prepare_prompt_off_loop(
+             engine, _count_anthropic_prompt, prompt
+@@ -8305,6 +8349,7 @@ async def create_anthropic_message(
+                                 messages,
+                                 request,
+                                 resolved_model=resolved_model,
++                                _tool_call_constraint=tool_constraint,
+                                 **chat_kwargs,
+                             ),
+                             http_request=http_request,
+@@ -8321,6 +8366,7 @@ async def create_anthropic_message(
+                     "X-Accel-Buffering": "no",
+                     "Cache-Control": "no-cache",
+                     _REQUEST_ID_HEADER: inference_request_id,
++                    **extra_headers,
+                 },
+             )
+
+@@ -8404,6 +8450,10 @@ async def create_anthropic_message(
+                     raise _ToolCallGenerationError(failure["error"])
+                 cleaned_thinking = extraction.cleaned_thinking
+
++            check_constrained_tool_calls(
++                tool_constraint, tool_calls, internal_tools, output.text or ""
++            )
++
+             # Reverse Gemma 4 parameter renaming
+             if tool_calls and "gemma" in (resolved_model or "").lower():
+                 for tc in tool_calls:
+@@ -8433,7 +8483,7 @@ async def create_anthropic_message(
+             http_request,
+             _build_anthropic_message(),
+             lease=lease,
+-            headers={_REQUEST_ID_HEADER: inference_request_id},
++            headers={_REQUEST_ID_HEADER: inference_request_id, **extra_headers},
+         )
+
+     except BaseException:

@@ -1,0 +1,339 @@
+{
+  "claude_code_version": "2.1.332",
+  "fixture_source": {
+    "portable_starter": "c6b306bfc1ec86c628d8e5c6ba7b04fc7235403e",
+    "reference_fix": "2b70b3327f52045a8fe2e5de458a24cd282797e3"
+  },
+  "guests": {
+    "acb-darwin": {
+      "claude_version": "2.1.332",
+      "files_sha256": {
+        "config.json": "4e2d37482bcbafcf2b4db07afd46435b5265ace52b2931f8c05be1a788a2f346",
+        "disk.img": "05d26c5a9aed725d9b30ec526f421c5b731006bc785f477ecf85aaa82733eccc",
+        "nvram.bin": "7820fc099eeb002cdc5a2d13380bd99c34cd33f003ddf85cba24f3a25acef6d6"
+      },
+      "memory_mib": 4096,
+      "script_sha256": "5503702fb164996397517a64187d5fbfa7283d44a967f7382462399d56318b84",
+      "toolchain": {
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "build": "26B123",
+        "claude": "2.1.332 (Claude Code)",
+        "claude_sha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "git": "git version 2.54.0 (Apple Git-157)",
+        "kernel": "Darwin 27.2.0 arm64",
+        "macos": "27.2",
+        "openssh": "OpenSSH_10.5p1, LibreSSL 3.3.6",
+        "pillow": "11.3.0",
+        "python": "3.15.2",
+        "sdk": "27.2",
+        "xcode": "Xcode 27.2\nBuild version 27B52"
+      },
+      "upstream_image": "ghcr.io/cirruslabs/macos-golden-gate-xcode@sha256:d7641b1d985fd53fbac071c663bf249007b9b387e16b7d576144588acb1d93f9",
+      "vcpus": 4
+    },
+    "acb-darwin-tools": {
+      "additional_tools": {
+        "platform": "darwin",
+        "tools": {
+          "cmake": {
+            "binaries_sha256": {
+              "cmake": "6a22c0f2e2e43c78d921b74136c72b748a533414c0433215729a61512fadb0c0",
+              "cpack": "fe4a5bc1a3380a2acef0e08d84f307686b2b0268564e7961702d0ab3cc8df968",
+              "ctest": "01fced991eb2af9d417e26b6b1debac5dfaccb699044031b07dc0b6c0e7ff0c7"
+            },
+            "filename": "cmake-4.5.1-macos-universal.tar.gz",
+            "reported_version": "cmake version 4.5.1",
+            "sha256": "e1fb288543e4eb2a410e385ecebc64323bda51f0205782f2b094ccd5d572ca2d",
+            "size": 92792874,
+            "url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-macos-universal.tar.gz",
+            "version": "4.5.1"
+          },
+          "go": {
+            "binaries_sha256": {
+              "go": "d4f87582b3289f95d5913feeda16a0682e6ec9ac37b48a600b32b00fb58b1b81",
+              "gofmt": "1257c1afa412205cda226786f047ea7a000ffe56c6a0be0b6e185e9a07e6236b"
+            },
+            "filename": "go1.27.4.darwin-arm64.tar.gz",
+            "reported_version": "go version go1.27.4 darwin/arm64",
+            "sha256": "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4",
+            "size": 68231011,
+            "url": "https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz",
+            "version": "1.27.4"
+          },
+          "ninja": {
+            "binaries_sha256": {
+              "ninja": "458cdf3a6cf289118da14cc897b5106d152c66545947329b016629d9df085815"
+            },
+            "filename": "ninja-mac.zip",
+            "reported_version": "1.13.2",
+            "sha256": "c99048673aa765960a99cf10c6ddb9f1fad506099ff0a0e137ad8960a88f321b",
+            "size": 314051,
+            "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-mac.zip",
+            "version": "1.13.2"
+          }
+        }
+      },
+      "base_environment_sha256": "466aff379960ee181a34c05c19b8643859b804f49f4bcf0c17fb53d4c474d50b",
+      "derived_from": "acb-darwin",
+      "elapsed_seconds": 76.76579587499145,
+      "files_sha256": {
+        "config.json": "ad579e86840e61a40ad489b277465b39f17d0872fb4e622702e1b8cacd00b620",
+        "disk.img": "b999c6c67acae9397df950dc5e247e9bd821990a0b35059a0da0be2a1c769a2b",
+        "nvram.bin": "96a87c738fb1b0217c55149b925eadabf88a8a49a501218c46fa294fd11fe97a"
+      },
+      "installer_sha256": "2842832b1fe34f6254f2668a67d0ea9f69bd487359d816eb8f716637dce93974",
+      "memory_mib": 4096,
+      "name": "acb-darwin-tools",
+      "toolchain": {
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "build": "26B123",
+        "claude": "2.1.332 (Claude Code)",
+        "claude_sha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "git": "git version 2.54.0 (Apple Git-157)",
+        "kernel": "Darwin 27.2.0 arm64",
+        "macos": "27.2",
+        "openssh": "OpenSSH_10.5p1, LibreSSL 3.3.6",
+        "pillow": "11.3.0",
+        "python": "3.15.2",
+        "sdk": "27.2",
+        "xcode": "Xcode 27.2\nBuild version 27B52"
+      },
+      "toolchain_manifest_sha256": "42c6fb8500b15eb3d1c124bc9caa05e31a165abdd595d1854daf395eff53cd7d",
+      "vcpus": 4
+    },
+    "acb-linux": {
+      "claude_version": "2.1.332",
+      "files_sha256": {
+        "config.json": "8f7a2c602b8d4072b28812c9b4d2083803836cf5e09e71b0e0dd7dcf2abeaa36",
+        "disk.img": "ab4ff2bbb7e50ee7816a56fbf7b3a9274bc10d6e57e8bf172cb0b2e6856a1139",
+        "nvram.bin": "0cb7ffc613a8f6a5fb3fbfdb260990eb0db99bb70de589748e5ad51637de781f"
+      },
+      "memory_mib": 4096,
+      "script_sha256": "5503702fb164996397517a64187d5fbfa7283d44a967f7382462399d56318b84",
+      "toolchain": {
+        "bash": "GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)",
+        "claude": "2.1.332 (Claude Code)",
+        "claude_sha256": "50c305fcb8912851ce774429131d94ed6f84edbe3d8d0ed7a59dade5d893acc0",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "dotnet_runtimes": "Microsoft.AspNetCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]\nMicrosoft.NETCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]",
+        "dotnet_sdk": "8.0.134",
+        "git": "git version 2.43.0",
+        "kernel": "Linux 7.0.0-44-generic aarch64",
+        "libc": "glibc 2.39",
+        "openssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024",
+        "os_release": "Ubuntu 24.04.5 LTS",
+        "packages": {
+          "build-essential": "12.10ubuntu1",
+          "ca-certificates": "20261130ubuntu0.24.04.1",
+          "curl": "8.5.0-2ubuntu10.16",
+          "dotnet-runtime-8.0": "8.0.34-0ubuntu1~24.04.1",
+          "dotnet-sdk-8.0": "8.0.134-0ubuntu1~24.04.1",
+          "gcc-13": "13.3.0-6ubuntu2~24.04.1",
+          "git": "1:2.43.0-1ubuntu7.5",
+          "libc6": "2.39-0ubuntu8.9",
+          "libc6-dev": "2.39-0ubuntu8.9",
+          "openssh-server": "1:9.6p1-3ubuntu13.20",
+          "python3-venv": "3.12.3-0ubuntu2.1"
+        },
+        "pillow": "11.3.0",
+        "python": "3.12.3"
+      },
+      "upstream_image": "ghcr.io/cirruslabs/ubuntu@sha256:9e9d40768b0ebc54a2f63077bfd248c69c9f9bf0246539aa3d8668f5d0b35723",
+      "vcpus": 4
+    },
+    "acb-linux-tools": {
+      "additional_tools": {
+        "platform": "linux",
+        "tools": {
+          "cmake": {
+            "binaries_sha256": {
+              "cmake": "b4f9b0001a239c6efccced92729e5d9976fd8d8e8362e1c16edd097dcccf7ad5",
+              "cpack": "c5d490662e19a6b6f00304550f604b3538fa4ef44692b16539152580f3564265",
+              "ctest": "6dc30b7c225aebc494e7f044846dcb635923ae05cacd9841511aa0119a0b6261"
+            },
+            "filename": "cmake-4.5.1-linux-aarch64.tar.gz",
+            "reported_version": "cmake version 4.5.1",
+            "sha256": "3bec208f11ed96c173032eeaf97937c54dd246acefee22acd7794a6b4e70d536",
+            "size": 53729621,
+            "url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-aarch64.tar.gz",
+            "version": "4.5.1"
+          },
+          "go": {
+            "binaries_sha256": {
+              "go": "59c65090beeda377c09007eb8fae1c6aadf0a7b551e65ee13d461092d29e8005",
+              "gofmt": "3ca5e23c92e957338205edb7c8a19a0c4f211b2cf606e21171925f3001d12825"
+            },
+            "filename": "go1.27.4.linux-arm64.tar.gz",
+            "reported_version": "go version go1.27.4 linux/arm64",
+            "sha256": "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92",
+            "size": 67129258,
+            "url": "https://go.dev/dl/go1.27.4.linux-arm64.tar.gz",
+            "version": "1.27.4"
+          },
+          "ninja": {
+            "binaries_sha256": {
+              "ninja": "4394c776aa5031eea095055f50977479fbb0912080607bb1eff61f2d3af0e2f5"
+            },
+            "filename": "ninja-linux-aarch64.zip",
+            "reported_version": "1.13.2",
+            "sha256": "fd2cacc8050a7f12a16a2e48f9e06fca5c14fc4c2bee2babb67b58be17a607fc",
+            "size": 126256,
+            "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux-aarch64.zip",
+            "version": "1.13.2"
+          }
+        }
+      },
+      "base_environment_sha256": "466aff379960ee181a34c05c19b8643859b804f49f4bcf0c17fb53d4c474d50b",
+      "derived_from": "acb-linux",
+      "elapsed_seconds": 21.49859654199099,
+      "files_sha256": {
+        "config.json": "f822047a8198d15e548bf784541dd38eb4eeddff21543d8a1463046ee15d3053",
+        "disk.img": "b4ce603c019610f0c9b350633406a959bf2b9cb7a4f4c412a64826c5022ebad5",
+        "nvram.bin": "545fd63082ffb1cad5dfd5acf324df80d0abf301417efa59fe65df34e947eee3"
+      },
+      "installer_sha256": "2842832b1fe34f6254f2668a67d0ea9f69bd487359d816eb8f716637dce93974",
+      "memory_mib": 4096,
+      "name": "acb-linux-tools",
+      "toolchain": {
+        "bash": "GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)",
+        "claude": "2.1.332 (Claude Code)",
+        "claude_sha256": "50c305fcb8912851ce774429131d94ed6f84edbe3d8d0ed7a59dade5d893acc0",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "dotnet_runtimes": "Microsoft.AspNetCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]\nMicrosoft.NETCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]",
+        "dotnet_sdk": "8.0.134",
+        "git": "git version 2.43.0",
+        "kernel": "Linux 7.0.0-44-generic aarch64",
+        "libc": "glibc 2.39",
+        "openssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024",
+        "os_release": "Ubuntu 24.04.5 LTS",
+        "packages": {
+          "build-essential": "12.10ubuntu1",
+          "ca-certificates": "20261130ubuntu0.24.04.1",
+          "curl": "8.5.0-2ubuntu10.16",
+          "dotnet-runtime-8.0": "8.0.34-0ubuntu1~24.04.1",
+          "dotnet-sdk-8.0": "8.0.134-0ubuntu1~24.04.1",
+          "gcc-13": "13.3.0-6ubuntu2~24.04.1",
+          "git": "1:2.43.0-1ubuntu7.5",
+          "libc6": "2.39-0ubuntu8.9",
+          "libc6-dev": "2.39-0ubuntu8.9",
+          "openssh-server": "1:9.6p1-3ubuntu13.20",
+          "python3-venv": "3.12.3-0ubuntu2.1"
+        },
+        "pillow": "11.3.0",
+        "python": "3.12.3"
+      },
+      "toolchain_manifest_sha256": "42c6fb8500b15eb3d1c124bc9caa05e31a165abdd595d1854daf395eff53cd7d",
+      "vcpus": 4
+    }
+  },
+  "inference_dependencies": {
+    "jinja2": "a4fd3be4f7a7afbecb7fc3d08399d930b805927e8eba02935280e3b1ea0a5b65",
+    "mlx": "1bfe92136a68ba17adf2bfd6eda0d7e41ca8a44bebe774e3b85316de124b7eb0",
+    "mlx_lm": "3184ba34fe1a64ed42f71d4d77e9d30fe407e4074926f9bb01644a1cb08259b3",
+    "mlx_vlm": "9e3622f98acb9085cf76c8dfddd49647cf83dbeee85288be973c63a9af775b72",
+    "openai_harmony": "02985d270df39c04dcd9e5c4ad2657b4319fcdf708d2679d179787035b5d4c66",
+    "safetensors": "e699785f921582eedf21eefa1c2b86a5798f64c851fabc88746cab6c0068e552",
+    "tiktoken": "a17b03c693f5293029d231cf235b73c4ac020337c590278bbc46ff5c632ee833",
+    "tokenizers": "1fb80d0e3891815bb2e4c3364c51c877a5680fda336c08b8f4363d0bb521bdee",
+    "transformers": "75c6565f1517c99cc43babab6f2d3d7b997a9b7ddaeac0877eb6b291313008c3",
+    "xgrammar": "f5a812892eb7c99b707f62e046e667038a078152f8c4a7305e6bee248b1f2a8b"
+  },
+  "omlx_source": {
+    "backend_patch_sha256": "b0e42080996aed706e98cbfdea211e6288343e6231805c50f89c90c5f268170c",
+    "backend_tree": "01d4577db0cb39b5378ced7c1ec988dd454b0d0b",
+    "base": "4586239d09ada1ecd5466c31b17ec37f6c1cb274",
+    "local_commit": "fd43d9d1616969a9b84590c46bd5734d2e6861c0",
+    "patch_commits": [
+      "8f201f1bee2e238263cd8bffbe6816caf6824b68",
+      "129193c5deaa9edec9844b7bd04094b2eeae1e6b",
+      "5f7540f1485be640a8b6429af487c1c60c7c78b9",
+      "fd43d9d1616969a9b84590c46bd5734d2e6861c0"
+    ],
+    "tree": "34079b972cf0bf343cd3ab0a2faa5ccbe10d3316",
+    "upstream": "https://github.com/jundot/omlx"
+  },
+  "reference_hardware": {
+    "gpu_cores": "40",
+    "hw.memsize": "51539607552",
+    "hw.physicalcpu": "18",
+    "iogpu.wired_limit_mb": "45219",
+    "machdep.cpu.brand_string": "Apple M5 Max",
+    "metal": "spdisplays_metal4"
+  },
+  "reference_runtime": {
+    "host": {
+      "arch": "arm64",
+      "build": "26B131",
+      "controller_python": "3.12.16",
+      "git": "git version 2.54.0 (Apple Git-157)",
+      "kernel": "27.2.0",
+      "macos": "27.2.1",
+      "openssh": "OpenSSH_10.5p1, LibreSSL 3.3.6"
+    },
+    "omlx": {
+      "backend_python_sha256": "98ac043fac0c599581a54519870276037cda9efd52e21f2feda3240a9b50a745",
+      "binary_sha256": {
+        "MacOS/omlx-cli": "e18341d8330e3804970db1cf92b20e9c850fae9043af9d0fe43e3e107e011584",
+        "Resources/Python/__venvstacks__/venvstacks.json": "d1c57a1f8a0d71cbc07121ae07e992d2ace312f1b9e410eec21fb1774ec52313",
+        "Resources/Python/cpython-3.11/bin/python3.11": "8abfd82d7b243f18d7b9f9cb4c9d19246ba09782dbaa2a107fbffd401172be64",
+        "Resources/Python/framework-mlx-base/lib/python3.11/site-packages/mlx/core.cpython-311-darwin.so": "cf9024e7de1195531ffee61176a7993280e9e9e8d177175263eed0d90ab7aa92",
+        "Resources/Python/framework-mlx-base/lib/python3.11/site-packages/mlx/lib/libjaccl.dylib": "a14cd1aef835bbdb992c54f24b59dc0ce525c0ba679559008ac831c3fff3d07d",
+        "Resources/Python/framework-mlx-base/lib/python3.11/site-packages/mlx/lib/libmlx.dylib": "63fc46977f11eadb166dee452240d984258989e320b9b554d2f06dfc1b5d37d9",
+        "Resources/Python/framework-mlx-base/lib/python3.11/site-packages/mlx/lib/mlx.metallib": "5871f53317992c3c325c9079cecb9554bf4fe25c8060b1aa42ca847ddd8b747e",
+        "Resources/omlx/custom_kernels/attention/_ext.cpython-311-darwin.so": "31a6d260dc0d0264b0b03af75a0205c2bd73ffe02223743200aaf84fe12eae08",
+        "Resources/omlx/custom_kernels/lowbit/_ext.cpython-311-darwin.so": "bc2d7220e9ab3ac9ca88b4221bf4bebb0e5c82bb743d1ef45774e16e903b9aed",
+        "Resources/omlx/custom_kernels/oqh/_ext.cpython-311-darwin.so": "e9ee1684ffca31a4495dfe37a29c9dcfdbcec3778534d859ea08dfad9ad5261a",
+        "Resources/omlx/custom_kernels/quant_matmul/_ext.cpython-311-darwin.so": "1edbcb705c59c48802fd45f0f2a9ab23eb611bd661a958fe614c2b3197782de1",
+        "Resources/omlx/custom_kernels/sparse_index/_ext.cpython-311-darwin.so": "0c1d0cadc774bea48cecb60bd91836fdd36f5a108d27a429ad8b2a0ece6ce673"
+      },
+      "build": "4088",
+      "bundled_python": "Python 3.11.10",
+      "context_corpora_sha256": "cc44fb1c0864f033e2faea2d52a16ae026827bea53f6b15a355fd9c80645b1f0",
+      "packages": {
+        "fastapi": "0.165.0",
+        "huggingface_hub": "2.5.0",
+        "jinja2": "3.1.6",
+        "mlx": "0.32.5",
+        "mlx_lm": "0.32.3.dev8+g0d4d3d04f",
+        "mlx_metal": "0.32.5",
+        "mlx_vlm": "0.8.1",
+        "numpy": "2.3.5",
+        "openai_harmony": "0.0.8",
+        "safetensors": "0.8.0",
+        "tiktoken": "0.14.0",
+        "tokenizers": "0.23.3",
+        "transformers": "5.25.1",
+        "uvicorn": "0.55.0",
+        "xgrammar": "0.2.9"
+      },
+      "version": "0.8.5"
+    },
+    "virtualization": {
+      "softnet": "softnet 0.26.0-816f07a",
+      "softnet_sha256": "2ea5572268f814317bc3944d1352032f1f4dafe00bfe453eefc64e9dc32627a3",
+      "tart": "2.42.0",
+      "tart_sha256": "ba1d1607084fc6b83405de399d5866b5373e95fc9a432e796773efddb649ffcb"
+    }
+  },
+  "schema": 1,
+  "server_profile": {
+    "cache.enabled": true,
+    "memory.memory_guard_tier": "aggressive",
+    "memory.prefill_memory_guard": true,
+    "sampling.repetition_penalty": 1.0,
+    "scheduler.chunked_prefill": true,
+    "scheduler.concurrent_priority": "decode",
+    "scheduler.decode_fairness": true,
+    "scheduler.prefill_priority": "context"
+  },
+  "upstream_images": {
+    "darwin": "ghcr.io/cirruslabs/macos-golden-gate-xcode@sha256:d7641b1d985fd53fbac071c663bf249007b9b387e16b7d576144588acb1d93f9",
+    "linux": "ghcr.io/cirruslabs/ubuntu@sha256:9e9d40768b0ebc54a2f63077bfd248c69c9f9bf0246539aa3d8668f5d0b35723"
+  },
+  "virtualization_source": {
+    "tap": "openai/tools",
+    "tap_git_head": "ef75479218a9a59fa306dfeffefc8c9a8bff6d9a"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "206",
+  "version": 1,
+  "source": "[c9bf6099](https://github.com/jundot/omlx/commit/c9bf60998d77dbeb93ec55a8ebbea783e3e476f1)",
+  "coverage": "Force fallback and check which engine the response and accounting identify.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

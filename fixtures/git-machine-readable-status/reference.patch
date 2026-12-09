@@ -1,0 +1,22 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,8 +1,13 @@
+ def parse_status(data):
+-    rows=[]
+-    for line in data.decode('utf-8',errors='surrogateescape').splitlines():
+-        if line:
+-            path=line[3:].strip('\0');old=None
+-            if ' -> ' in path:old,path=path.split(' -> ',1)
+-            rows.append({'status':line[:2],'path':path,'original':old})
++    rows=[];parts=data.split(b'\0')
++    if parts[-1]!=b'':raise ValueError('unterminated field')
++    parts.pop();i=0
++    while i<len(parts):
++        item=parts[i];i+=1
++        if len(item)<4 or item[2:3]!=b' ':raise ValueError('invalid status record')
++        status=item[:2].decode('ascii');path=item[3:].decode('utf-8','surrogateescape');old=None
++        if 'R' in status or 'C' in status:
++            if i>=len(parts):raise ValueError('missing source')
++            old=parts[i].decode('utf-8','surrogateescape');i+=1
++        rows.append({'status':status,'path':path,'original':old})
+     return rows

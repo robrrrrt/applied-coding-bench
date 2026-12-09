@@ -1,0 +1,9 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,5 +1,5 @@
+ def refine(model,text,trust_remote_code,factory,stream=False):
+-    tokenizer=factory(model,trust_remote_code=trust_remote_code if not stream else False)
++    tokenizer=factory(model,trust_remote_code=trust_remote_code)
+     tokens=tokenizer.encode(text)
+     normalized=tokenizer.decode(tokens)
+     return iter(normalized) if stream else normalized

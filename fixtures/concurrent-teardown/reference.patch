@@ -1,0 +1,13 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,6 +1,6 @@
++import asyncio
+ class Resource:
+-    def __init__(self,release):self.release=release;self.closed=False
++    def __init__(self,release):self.release=release;self._closing=None
+     async def close(self):
+-        if self.closed:return
+-        await self.release()
+-        self.closed=True
++        if self._closing is None:self._closing=asyncio.create_task(self.release())
++        return await asyncio.shield(self._closing)

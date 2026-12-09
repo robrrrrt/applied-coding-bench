@@ -1,0 +1,13 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,7 +1,9 @@
+ import re
+ def classify(path):
+     text=path.replace('/','\\')
++    if text.startswith(('\\\\?\\','\\\\.\\')):return 'device'
+     if text.startswith('\\\\'):return 'unc'
+-    if re.match(r'^[A-Za-z]:',text):return 'drive-absolute'
++    if re.match(r'^[A-Za-z]:',text):
++        return 'drive-absolute' if text[2:3]=='\\' else 'drive-relative'
+     if text.startswith('\\'):return 'root-relative'
+     return 'relative'

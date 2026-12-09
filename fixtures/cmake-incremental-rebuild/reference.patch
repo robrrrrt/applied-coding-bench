@@ -1,0 +1,10 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -4,6 +4,7 @@
+ set(GEN_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
+ add_custom_command(
+   OUTPUT "${GEN_DIR}/stamp"
++  BYPRODUCTS "${GEN_DIR}/value.h"
+   COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/generate.py" "${GEN_DIR}"
+   DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/generate.py"
+   VERBATIM)

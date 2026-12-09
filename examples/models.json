@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "profile": {
+    "name": "standard"
+  },
+  "environment": {
+    "tart": "tart",
+    "linux_base": "acb-linux",
+    "darwin_base": "acb-darwin",
+    "qualification": "../qualification",
+    "lock": "../environment.local.json",
+    "omlx_source": "../fixture-source"
+  },
+  "models": [
+    {
+      "id": "qwen38-oq2h-full",
+      "label": "Qwen 3.8 Flash Next (REAP-288), oQ2h, 288/288 resident",
+      "backend": "omlx",
+      "deployment": "local",
+      "checkpoint": "/path/to/models/Qwen3.8-Flash-Next-REAP-288-oQ2h",
+      "executable": "/Applications/oMLX.app/Contents/MacOS/omlx-cli",
+      "resident_fraction": 1.0
+    },
+    {
+      "id": "qwen38-oq2h-60",
+      "label": "Qwen 3.8 Flash Next (REAP-288), oQ2h, 172/288 resident",
+      "backend": "omlx",
+      "deployment": "local",
+      "checkpoint": "/path/to/models/Qwen3.8-Flash-Next-REAP-288-oQ2h",
+      "executable": "/Applications/oMLX.app/Contents/MacOS/omlx-cli",
+      "resident_fraction": 0.5972222222222222
+    },
+    {
+      "id": "qwen38-mlx4-60",
+      "label": "Qwen 3.8 Flash Next (REAP-288), MLX 4-bit, 172/288 resident",
+      "backend": "omlx",
+      "deployment": "local",
+      "checkpoint": "/path/to/models/sh0wie/Qwen3.8-Flash-Next-REAP-288-MLX-4bit",
+      "executable": "/Applications/oMLX.app/Contents/MacOS/omlx-cli",
+      "resident_fraction": 0.5972222222222222
+    },
+    {
+      "id": "gptoss20b",
+      "label": "OpenAI GPT-OSS 20B, MXFP4, 32/32 resident",
+      "backend": "omlx",
+      "deployment": "local",
+      "checkpoint": "/path/to/models/openai/gpt-oss-20b",
+      "executable": "/Applications/oMLX.app/Contents/MacOS/omlx-cli",
+      "resident_fraction": 1.0
+    },
+    {
+      "id": "qwen4-oq5h",
+      "label": "Qwen 4 35B-A3B, oQ5h, 256/256 resident",
+      "backend": "omlx",
+      "deployment": "local",
+      "checkpoint": "/path/to/models/Qwen4-35B-A3B-oQ5h-mtp",
+      "executable": "/Applications/oMLX.app/Contents/MacOS/omlx-cli",
+      "resident_fraction": 1.0
+    },
+    {
+      "id": "qwen36-oq5h",
+      "label": "Qwen 3.6 35B-A3B, oQ5h, 256/256 resident",
+      "backend": "omlx",
+      "deployment": "local",
+      "checkpoint": "/path/to/models/Qwen3.6-35B-A3B-oQ5h-mtp",
+      "executable": "/Applications/oMLX.app/Contents/MacOS/omlx-cli",
+      "resident_fraction": 1.0
+    }
+  ]
+}

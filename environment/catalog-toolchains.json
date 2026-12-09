@@ -1,0 +1,60 @@
+{
+  "fixtures": [
+    "419",
+    "420"
+  ],
+  "platforms": {
+    "darwin": {
+      "cmake": {
+        "filename": "cmake-4.5.1-macos-universal.tar.gz",
+        "sha256": "e1fb288543e4eb2a410e385ecebc64323bda51f0205782f2b094ccd5d572ca2d",
+        "size": 92792874,
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-macos-universal.tar.gz",
+        "version": "4.5.1"
+      },
+      "go": {
+        "filename": "go1.27.4.darwin-arm64.tar.gz",
+        "sha256": "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4",
+        "size": 68231011,
+        "url": "https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz",
+        "version": "1.27.4"
+      },
+      "ninja": {
+        "filename": "ninja-mac.zip",
+        "sha256": "c99048673aa765960a99cf10c6ddb9f1fad506099ff0a0e137ad8960a88f321b",
+        "size": 314051,
+        "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-mac.zip",
+        "version": "1.13.2"
+      }
+    },
+    "linux": {
+      "cmake": {
+        "filename": "cmake-4.5.1-linux-aarch64.tar.gz",
+        "sha256": "3bec208f11ed96c173032eeaf97937c54dd246acefee22acd7794a6b4e70d536",
+        "size": 53729621,
+        "url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-aarch64.tar.gz",
+        "version": "4.5.1"
+      },
+      "go": {
+        "filename": "go1.27.4.linux-arm64.tar.gz",
+        "sha256": "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92",
+        "size": 67129258,
+        "url": "https://go.dev/dl/go1.27.4.linux-arm64.tar.gz",
+        "version": "1.27.4"
+      },
+      "ninja": {
+        "filename": "ninja-linux-aarch64.zip",
+        "sha256": "fd2cacc8050a7f12a16a2e48f9e06fca5c14fc4c2bee2babb67b58be17a607fc",
+        "size": 126256,
+        "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux-aarch64.zip",
+        "version": "1.13.2"
+      }
+    }
+  },
+  "schema": 1,
+  "source_pages": {
+    "cmake": "https://cmake.org/download/",
+    "go": "https://go.dev/dl/",
+    "ninja": "https://github.com/ninja-build/ninja/releases/tag/v1.13.2"
+  }
+}

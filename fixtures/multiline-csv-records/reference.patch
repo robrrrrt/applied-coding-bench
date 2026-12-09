@@ -1,0 +1,12 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,4 +1,7 @@
++import csv,io
+ def read_records(text):
+-    return [line.split(',') for line in text.splitlines()]
++    return list(csv.reader(io.StringIO(text,newline='')))
+ def write_records(rows):
+-    return ''.join(','.join(row)+'\r\n' for row in rows)
++    stream=io.StringIO(newline='')
++    csv.writer(stream,lineterminator='\r\n').writerows(rows)
++    return stream.getvalue()

@@ -1,0 +1,8 @@
+{
+  "id": "220",
+  "version": 1,
+  "source": "[e860713f](https://github.com/jundot/omlx/commit/e860713f7701681d7c5ff7b3292668dcf8dd3541)",
+  "coverage": "Construct native macOS AppleEvent descriptors for ordinary quit and system termination reasons; verify the policy without logging out or shutting down the guest.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

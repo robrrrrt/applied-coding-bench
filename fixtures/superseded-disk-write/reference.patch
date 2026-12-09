@@ -1,0 +1,21 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,12 +1,16 @@
+ import asyncio,os,uuid
+ from pathlib import Path
+ class DiskStore:
+-    def __init__(self,root):self.root=Path(root);self.root.mkdir(exist_ok=True)
++    def __init__(self,root):self.root=Path(root);self.root.mkdir(exist_ok=True);self.versions={}
+     def submit(self,key,data,gate):
++        version=self.versions.get(key,0)+1;self.versions[key]=version
+         async def write():
+             await gate.wait()
+             tmp=self.root/(key+'.'+uuid.uuid4().hex+'.tmp')
+-            tmp.write_bytes(data);os.replace(tmp,self.root/key)
++            try:
++                tmp.write_bytes(data)
++                if self.versions[key]==version:os.replace(tmp,self.root/key)
++            finally:tmp.unlink(missing_ok=True)
+         return asyncio.create_task(write())
+     def read(self,key):
+         p=self.root/key

@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Keep the measured Ubuntu toolchain fixed throughout a disposable fixture run."""
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SETUP = """
+set -eu
+if [ "$(uname -s)" = Linux ]; then
+    exec sudo -n /usr/bin/python3 - "$@"
+fi
+"""
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) == 4 and args[0] == "exec" and args[2:] == ["id", "-u"]:
+        pins = json.loads((ROOT / "environment/environment.json").read_text())
+        expected = pins["guests"]["acb-linux"]["toolchain"]["packages"]
+        result = subprocess.check_output([shutil.which("tart"), "exec", "-i", args[1], "/bin/sh", "-ec",
+                                          SETUP, "sh", *expected],
+                                         input=(ROOT / "tools/guest_package_guard.py").read_text(), text=True)
+        if result.strip():
+            receipt = json.loads(result)
+            if receipt["packages"] != expected:
+                raise RuntimeError("Provisioned Linux package versions differ from environment.json")
+            directory = ROOT / "runs/.guest-package-guards"
+            directory.mkdir(parents=True, exist_ok=True)
+            if Path(args[1]).name != args[1]:
+                raise ValueError("Expected a local disposable guest name")
+            (directory / (args[1] + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+    adapter = str(ROOT / "tools/tart_author")
+    os.execv(adapter, [adapter, *args])
+
+
+if __name__ == "__main__":
+    main()

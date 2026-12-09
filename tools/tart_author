@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Run the unchanged guest author once, independently of any long-lived Tart RPC."""
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+from guest_diagnostics import before_cleanup, register_boot
+
+
+AUTHOR = 'exec "$HOME/.acb/venv/bin/python" "$HOME/acb/author.py"'
+# The guest supervisor inherits only a private, unlinked input file. Both output
+# streams and the final exit status survive a disconnected host poll.
+MONITOR = """
+from pathlib import Path
+import subprocess, sys
+root = Path.home() / 'acb'
+state = root / '.author-transport'
+with (state / 'stdout').open('wb') as out, (state / 'stderr').open('wb') as err:
+    result = subprocess.run([sys.executable, str(root / 'author.py')], stdin=sys.stdin.buffer, stdout=out, stderr=err)
+(state / 'status.tmp').write_text(str(result.returncode))
+(state / 'status.tmp').replace(state / 'status')
+"""
+LAUNCH = """
+import os, subprocess, sys, tempfile
+from pathlib import Path
+state = Path.home() / 'acb/.author-transport'
+try:
+    state.mkdir(mode=0o700)
+except FileExistsError:
+    sys.exit(0)
+with tempfile.TemporaryFile() as config:
+    config.write(sys.stdin.buffer.read())
+    config.seek(0)
+    with (state / 'supervisor.log').open('wb') as log:
+        subprocess.Popen([sys.executable, '-c', sys.argv[1]], stdin=config, stdout=log,
+                         stderr=log, start_new_session=True)
+"""
+POLL = ('cd "$HOME/acb/.author-transport" || exit 75; test -f status || exit 75; '
+        'cat stdout; cat stderr >&2; exit "$(cat status)"')
+
+
+def main():
+    tart = shutil.which("tart")
+    args = sys.argv[1:]
+    if args[:1] == ["run"] and args[-1].startswith("acb-"):
+        register_boot(args[-1])
+    if len(args) == 2 and args[0] in ("stop", "delete") and before_cleanup(tart, *args):
+        return 0
+    if len(args) < 5 or args[:2] != ["exec", "-i"] or args[-3:] != ["/bin/sh", "-ec", AUTHOR]:
+        os.execv(tart, [tart, *args])
+    body = sys.stdin.buffer.read()
+    deadline = time.monotonic() + int(json.loads(body)["seconds"]) + 48
+    base = args[2:-3]
+    launch = [tart, "exec", "-i", *base, "/bin/sh", "-ec",
+              'exec "$HOME/.acb/venv/bin/python" -c "$1" "$2"', "sh", LAUNCH, MONITOR]
+    # Reissuing the launch after a lost acknowledgement is safe. The guest
+    # directory is acquired exactly once before starting the worker.
+    for attempt in range(3):
+        start = subprocess.run(launch, input=body, capture_output=True, timeout=15)
+        if start.returncode == 0:
+            break
+        if attempt == 2:
+            sys.stderr.buffer.write(start.stderr)
+            return start.returncode
+        time.sleep(1)
+    poll = [tart, "exec", *base, "/bin/sh", "-ec", POLL]
+    while time.monotonic() < deadline:
+        try:
+            result = subprocess.run(poll, capture_output=True, timeout=10)
+        except subprocess.TimeoutExpired:
+            continue
+        if result.returncode == 0:
+            sys.stdout.buffer.write(result.stdout)
+            return 0
+        if result.returncode != 75 and b"Transport became inactive" not in result.stderr:
+            sys.stderr.buffer.write(result.stderr)
+            return result.returncode
+        time.sleep(3)
+    print("Guest author result unavailable after its deadline and capture reserve", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

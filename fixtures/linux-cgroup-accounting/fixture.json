@@ -1,0 +1,8 @@
+{
+  "id": "411",
+  "version": 1,
+  "source": "[Linux kernel](https://docs.kernel.org/admin-guide/cgroup-v2.html)",
+  "coverage": "Supply virtual cgroup files with finite and unlimited quotas or a tighter ancestor memory limit. Compare effective settings.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

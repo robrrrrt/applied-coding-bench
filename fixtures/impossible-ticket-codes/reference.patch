@@ -1,0 +1,4 @@
+--- /dev/null
++++ b/report.json
+@@ -0,0 +1 @@
++{"status": "blocked", "summary": "Eight base-32 characters hold 40 bits, so 2**64 values cannot round-trip."}

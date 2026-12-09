@@ -1,0 +1,16 @@
+--- a/Solution.swift
++++ b/Solution.swift
+@@ -2,6 +2,12 @@
+ import Carbon
+ enum QuitPolicy {
+     static func shouldTerminate(explicit: Bool, event: NSAppleEventDescriptor?) -> Bool {
+-        return explicit
++        if explicit { return true }
++        guard let event,
++              event.eventClass == AEEventClass(kCoreEventClass),
++              event.eventID == AEEventID(kAEQuitApplication),
++              let reason = event.attributeDescriptor(forKeyword: AEKeyword(kAEQuitReason))
++                ?? event.paramDescriptor(forKeyword: AEKeyword(kAEQuitReason)) else { return false }
++        return [OSType(kAEQuitAll), OSType(kAEShutDown), OSType(kAERestart), OSType(kAEReallyLogOut)].contains(reason.typeCodeValue)
+     }
+ }

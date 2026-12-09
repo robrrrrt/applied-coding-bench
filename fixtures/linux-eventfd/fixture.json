@@ -1,0 +1,8 @@
+{
+  "id": "702",
+  "version": 1,
+  "source": "",
+  "coverage": "Accumulate writes, then compare observed reads under ordinary and semaphore modes. [eventfd](https://man7.org/linux/man-pages/man2/eventfd.2.html)",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

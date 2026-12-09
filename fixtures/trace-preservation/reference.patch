@@ -1,0 +1,14 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,4 +1,4 @@
+-from dataclasses import dataclass,field
++from dataclasses import dataclass,field,replace
+ @dataclass
+ class Output:
+     request: str
+@@ -13,4 +13,4 @@
+     benchmark_width: int=0
+     finish_reason: str=''
+ def merge(old,new):
+-    return Output(new.request,old.delta_text+new.delta_text,old.delta_ids+new.delta_ids,new.text,new.tokens,new.finished,new.cached)
++    return replace(new,delta_text=old.delta_text+new.delta_text,delta_ids=old.delta_ids+new.delta_ids)

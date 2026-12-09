@@ -1,0 +1,8 @@
+{
+  "id": "417",
+  "version": 1,
+  "source": "[Python](https://docs.python.org/3/library/csv.html)",
+  "coverage": "Preserve embedded newlines and quoted fields across read and write.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}
