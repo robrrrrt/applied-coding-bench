@@ -2,30 +2,6 @@
 
 [Model results](results/README.md) · [Methodology](docs/methodology.md)
 
-## Defaults
-
-| Parameter | Value |
-|---|---|
-| `author_seconds` | `1800` |
-| `concurrency` | `4` |
-| `context_tokens` | `131072` |
-| `effort` | `"high"` |
-| `guest_cpus` | `4` |
-| `guest_mib` | `4096` |
-| `internet` | `"on"` |
-| `kv_compression` | `false` |
-| `max_output_tokens` | `65536` |
-| `mtp` | `false` |
-| `ple_placement` | `"ssd_when_applicable"` |
-| `passes` | `3` |
-| `sudo` | `true` |
-| `temperature` | `0.6` |
-| `thinking_mode` | `"adaptive"` |
-| `thinking_tokens` | `32768` |
-| `top_k` | `20` |
-| `top_p` | `0.95` |
-| `transport_timeout_seconds` | `14400` |
-
 ## Groups
 
 - [Native accounting](#native-accounting)
@@ -42,6 +18,7 @@
 - [Cross-platform formats](#cross-platform-formats)
 - [Portable I/O and tooling](#portable-io-and-tooling)
 - [Kernel and native integration](#kernel-and-native-integration)
+- [Defaults](#defaults)
 
 Output budgets apply per request and include thinking. Mandatory offline settings override the CLI. Timing ranges cover completed answers or submissions, including failed grades; timeouts are separate outcomes. Local and cloud identify the inference deployment. Times do not include model startup or guest setup/grading. They are rough, indicative figures, not authoritative measurements.
 
@@ -3754,3 +3731,29 @@ Windows file sharing and cleanup depend on native handle semantics.
 | `transport_timeout_seconds` | `14400` | — |
 
 [Results](results/README.md) · [Run records](results/runs/)
+
+## Defaults
+
+**Parameters**
+
+| Parameter | Value |
+|---|---|
+| `author_seconds` | `1800` |
+| `concurrency` | `4` |
+| `context_tokens` | `131072` |
+| `effort` | `"high"` |
+| `guest_cpus` | `4` |
+| `guest_mib` | `4096` |
+| `internet` | `"on"` |
+| `kv_compression` | `false` |
+| `max_output_tokens` | `65536` |
+| `mtp` | `false` |
+| `ple_placement` | `"ssd_when_applicable"` |
+| `passes` | `3` |
+| `sudo` | `true` |
+| `temperature` | `0.6` |
+| `thinking_mode` | `"adaptive"` |
+| `thinking_tokens` | `32768` |
+| `top_k` | `20` |
+| `top_p` | `0.95` |
+| `transport_timeout_seconds` | `14400` |
