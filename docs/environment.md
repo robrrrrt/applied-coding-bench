@@ -53,7 +53,7 @@ Don't change global memory settings as part of setup. Choose a deployment that f
 | Model checkpoints | 10–60 GiB each | Wherever you keep them |
 | Disposable guests (`acb-<hex>`) | grow from a clone of a base | Deleted after each attempt |
 | Managed oMLX runtime cache (`<results>/runtime/<model>/<id>/cache`) | can reach tens of GiB per run | Deleted automatically once that server has stopped |
-| oMLX app cache (`~/.omlx/cache`) for the installed backend | set in oMLX | Never touched by the bench; its size before and after each attempt is recorded |
+| oMLX app cache (`~/.omlx/cache`) for the installed backend | set in oMLX | Never touched by the bench unless you pass `--clear-prompt-cache`; its size before and after each attempt is recorded. It persists across restarts, so earlier attempts can speed later ones; recorded times are rough guides (see [timing](methodology.md#reading-results)) |
 | Evidence (records, transcripts, patches, replies, logs, diagnostics) | small | Always kept |
 
 Plan for the guest bases, your checkpoints and the peak cache of one run.

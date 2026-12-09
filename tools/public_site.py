@@ -114,7 +114,7 @@ def public_export(state):
         result['models'].append(row)
     result['records']={}
     for key,r in state['records'].items():
-        row={k:copy.deepcopy(r[k]) for k in ('model_id','fixture_id','fixture_version','pass','passed','outcome','completed','policy','source_sha256','environment_sha256','controller_lock_sha256','machine_seconds','grades','grade','profile','deployment_sha256') if k in r}
+        row={k:copy.deepcopy(r[k]) for k in ('model_id','fixture_id','fixture_version','pass','passed','outcome','completed','policy','source_sha256','environment_sha256','controller_lock_sha256','machine_seconds','prompt_cache_cleared','grades','grade','profile','deployment_sha256') if k in r}
         row['attempt']={k:v for k,v in r.get('attempt',{}).items() if k in ('author_seconds','setup_seconds','capture_and_teardown_seconds','patch_sha256','starter_sha256','platform','outcome','usage')}
         row['limits']={k:r.get('limits',{}).get(k,0) for k in ('total_limit_hits','thinking_limit_hits')}
         row['limits'].update({k:r['limits'][k] for k in ('thinking_tokens','thinking_source','budget_hit') if k in r.get('limits',{})})
@@ -218,7 +218,7 @@ def build(root=ROOT):
     lines=['# Fixture catalog','','[Model results](results/README.md) · [Methodology](docs/methodology.md)','','## Defaults','', '| Parameter | Value |','|---|---|']
     lines += [f'| `{k}` | `{json.dumps(v)}` |' for k,v in defaults.items()]
     lines += ['', '## Groups', '']+[f'- [{title}](#'+re.sub(r'[^a-z0-9 -]','',title.lower()).replace(' ','-')+')' for title in TITLES.values()]
-    lines += ['', 'Output budgets apply per request and include thinking. Mandatory offline settings override the CLI. Timing ranges cover completed answers or submissions, including failed grades; timeouts are separate outcomes. Local and cloud identify the inference deployment. Times do not include model startup or guest setup/grading.','']
+    lines += ['', 'Output budgets apply per request and include thinking. Mandatory offline settings override the CLI. Timing ranges cover completed answers or submissions, including failed grades; timeouts are separate outcomes. Local and cloud identify the inference deployment. Times do not include model startup or guest setup/grading. They are rough, indicative figures, not authoritative measurements.','']
     for group,title in TITLES.items():
         subset=[r for r in rows if r['group']==group]
         lines += [f'## {title}','']

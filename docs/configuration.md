@@ -54,6 +54,8 @@ The bench reserves the service port, refuses to start if it is in use, and never
 
 Requests share the model's throughput, so each one is slower than when run alone. A coding fixture's deadline does not change. If a fixture times out, find out why before raising its deadline and running it again. Use `--max-concurrent-requests 1` to compare timings with results measured that way. A results directory keeps the limit it started with.
 
+**Timing runs.** The times the bench records are rough guides, so by default the oMLX prompt cache is left alone and its state at the start of an attempt is unknown. When you want comparable timings, `--clear-prompt-cache` empties the SSD and in-memory caches through oMLX's admin API before each attempt. That removes every model's entries, not just the one under test, and the app rebuilds them as it is used. It needs `--max-concurrent-requests 1` and `--max-guests 1`, and works only with the `installed` and `omlx` backends.
+
 ## Profiles
 
 The `standard` profile uses the catalog defaults. To change controls, give the profile another name, list changed settings in `overrides`, and list settings the server cannot enforce in `unverified_controls`. Endpoint models reference a qualification receipt that states the enforced controls and the evidence for them; HTTP acceptance alone does not show that a server enforces a hard thinking limit. The `installed` and `omlx` backends support only the standard controls.

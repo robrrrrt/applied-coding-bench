@@ -450,7 +450,14 @@ def deployment_receipt(model):
             'qualification_sha256': sha(model['qualification']) if model.get('qualification') else None}
 
 
-def run_batch(cfg, model, jobs, ep, results, save_result, concurrency, max_guests):
+def clear_prompt_cache(ep):
+    """Empty oMLX's SSD and hot prompt caches, which hold every model's entries, not just this one's."""
+    admin = server_config.Admin(ep)
+    for path in ('/admin/api/ssd-cache/clear', '/admin/api/hot-cache/clear'):
+        admin.call(path, 'POST', {}, timeout=600)
+
+
+def run_batch(cfg, model, jobs, ep, results, save_result, concurrency, max_guests, clear_cache=False):
     """Run jobs that share one configuration, with at most `concurrency` model requests in flight.
 
     Coding jobs are also limited to `max_guests` virtual machines. Their agents draw requests
@@ -471,9 +478,13 @@ def run_batch(cfg, model, jobs, ep, results, save_result, concurrency, max_guest
         try:
             before = server_activity(ep) if shared else None
             cache_before = storage.size(Path(model['base_path']) / 'cache') if shared else None
+            if clear_cache:
+                clear_prompt_cache(ep)
             start = time.monotonic()
             result = coding(cfg, row, pol, ep, dest) if row['kind'] == 'coding' else response(row, pol, ep, dest)
             result['machine_seconds'] = time.monotonic() - start
+            if clear_cache:
+                result['prompt_cache_cleared'] = True
             if shared:
                 result['shared_server'] = {'before': before, 'after': server_activity(ep)}
                 # The app owns this cache; the bench only reports its growth.
@@ -523,9 +534,12 @@ def main(argv=None):
     p.add_argument('--results', type=Path, default=ROOT / 'runs/results')
     p.add_argument('--keep-caches', action='store_true', help='Keep managed oMLX runtime caches after the server stops (for investigation)')
     p.add_argument('--keep-failed-guests', action='store_true', help='Keep a failed disposable guest after saving its diagnostics')
+    p.add_argument('--clear-prompt-cache', dest='clear_cache', action='store_true', help='For timing measurements only; by default the cache is left alone and its state is unknown. Empties the oMLX prompt caches (every model\'s) before each attempt, so each starts cold. Needs --max-concurrent-requests 1 and --max-guests 1')
     a = p.parse_args(argv)
     if a.max_guests < 1:
         p.error('--max-guests must be positive')
+    if a.clear_cache and (a.concurrency != 1 or a.max_guests != 1):
+        p.error('--clear-prompt-cache needs --max-concurrent-requests 1 and --max-guests 1, so attempts do not disturb each other\'s cache')
     if not a.config and a.mode != 'plan':
         p.error('--config is required; see examples/endpoint.json, examples/omlx.json and examples/installed.json')
     cfg = load_config(a.config) if a.config else {'schema': 1, 'profile': {'name': 'standard'}, 'environment': {}, 'models': []}
@@ -535,6 +549,8 @@ def main(argv=None):
         if set(a.model) - {m['id'] for m in cfg['models']}:
             p.error('Unknown model ID')
         cfg['models'] = [m for m in cfg['models'] if m['id'] in a.model]
+    if a.clear_cache and any(m['backend'] == 'endpoint' for m in cfg['models']):
+        p.error('--clear-prompt-cache needs oMLX\'s admin API, so it works only with the installed and omlx backends')
     if a.keep_failed_guests:
         from guest_diagnostics import KEEP_ENV
         os.environ[KEEP_ENV] = '1'  # Read by the Tart wrapper in its child processes.
@@ -624,7 +640,7 @@ def main(argv=None):
                     runtime = a.results / 'runtime' / model['id'] / str(time.time_ns())
                     try:
                         with endpoint(model, runtime, jobs[0][0]['policy'], a.keep_caches, configuration) as ep:
-                            run_batch(cfg, model, jobs, ep, a.results, save_result, a.concurrency, a.max_guests)
+                            run_batch(cfg, model, jobs, ep, a.results, save_result, a.concurrency, a.max_guests, a.clear_cache)
                     except Exception as exc:
                         runtime.parent.mkdir(parents=True, exist_ok=True)
                         write_json(runtime.parent / (runtime.name + '-error.json'), {'type': type(exc).__name__, 'message': str(exc)})
