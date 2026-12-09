@@ -25,7 +25,7 @@ Add `fixtures/<slug>/fixture.json` and its prompts:
 - `facts` questions expect one `KEY: value` line per expected key.
 - `verdict` questions expect a final `ANSWER:` line, with the expected verdict as a string.
 
-Every question uses the shared [system prompt](../fixtures/response-system.txt). Response fixtures set `internet` to `off` in their catalog overrides. Prompts must be original or freely licensed; never quote private source.
+Every question uses the shared [system prompt](../fixtures/response-system.txt). Fixtures run offline by default. Response fixtures also set `internet` to `off` in their catalog overrides, so a custom profile cannot turn it on for them. Prompts must be original or freely licensed; never quote private source.
 
 ## Versions and checks
 

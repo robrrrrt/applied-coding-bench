@@ -24,7 +24,7 @@ Follow [Get started](docs/getting-started.md) to provision and qualify the guest
 
 The catalog covers native accounting, repository review, ABI recall, storage, runtime behavior, platform interfaces, and portable I/O and tooling. Each fixture lists its platform, prompt, independent checks, parameters and observed completion times.
 
-Default controls are a 131,072-token context, 65,536 generated tokens per request including a 32,768-token thinking budget, and a 30-minute coding deadline. Fixture-specific overrides are explicit. Internet access is on by default; offline fixtures stay offline whatever the command-line flag says.
+Default controls are a 131,072-token context, 65,536 generated tokens per request including a 32,768-token thinking budget, and a 30-minute coding deadline. Fixture-specific overrides are explicit. Internet access is off by default, so a model cannot look up a fix online, including this repository's reference patches. Only a named custom profile can turn it on, and fixtures that must stay offline stay offline even then.
 
 ## Our runs
 

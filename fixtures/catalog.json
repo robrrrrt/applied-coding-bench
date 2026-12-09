@@ -6,7 +6,7 @@
     "effort": "high",
     "guest_cpus": 4,
     "guest_mib": 4096,
-    "internet": "on",
+    "internet": "off",
     "kv_compression": false,
     "max_output_tokens": 65536,
     "mtp": false,

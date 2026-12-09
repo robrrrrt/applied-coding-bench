@@ -26,7 +26,7 @@ Response fixtures need no guest. For coding fixtures, qualify the starter and re
 
 ## Select work
 
-`--id` selects fixture numbers and `--group` selects catalog groups; with both, the selection is their union. `--model` selects model IDs from the configuration. `--passes` sets the number of independent samples per fixture and defaults to three; running again with a higher number adds only the missing passes, and a lower number is refused. Passes are not seeded. `--internet off` turns off optional internet access; offline fixtures are always offline.
+`--id` selects fixture numbers and `--group` selects catalog groups; with both, the selection is their union. `--model` selects model IDs from the configuration. `--passes` sets the number of independent samples per fixture and defaults to three; running again with a higher number adds only the missing passes, and a lower number is refused. Passes are not seeded. Internet access is off by default. `--internet off` keeps every fixture offline even under a custom profile that turns it on; fixtures that must stay offline are always offline.
 
 ## Inspect results
 

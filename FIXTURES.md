@@ -54,7 +54,7 @@ Incorrect native structure offsets produce plausible but incorrect memory and di
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -100,7 +100,7 @@ Thread and child accounting use different native selectors; swapping structure f
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -148,7 +148,7 @@ A review must identify the real percentile defect without inventing a sorting de
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -194,7 +194,7 @@ Asynchronous measurements must remain attached to their original frame and objec
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -240,7 +240,7 @@ Lifetime counters, measurement windows and observer callbacks have distinct resp
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1076,7 +1076,7 @@ An updater must own and reliably release its mount point, including paths with s
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1124,7 +1124,7 @@ Background write completion order must not let stale data replace a newer submis
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1172,7 +1172,7 @@ Per-model cache ownership must coexist with a genuinely shared storage limit.
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1220,7 +1220,7 @@ Background failures must reach callers after all work in the selected batch has 
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1268,7 +1268,7 @@ Shared mutable cache contents can let one request corrupt another request’s st
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1318,7 +1318,7 @@ Reasoning is part of completion usage; tokenizer-added metadata must not inflate
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1366,7 +1366,7 @@ Batch throughput needs a common measurement interval instead of adding incompati
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1414,7 +1414,7 @@ Audio duration depends on frame count and sample rate, rather than container byt
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1462,7 +1462,7 @@ Incorrect reclaimable-memory credit can reject a request that fits or admit one 
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1510,7 +1510,7 @@ Index arithmetic must preserve wide offsets before native memory access.
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1558,7 +1558,7 @@ Advertised memory capacity must reflect the actual definition and units of the r
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1608,7 +1608,7 @@ Concurrent cleanup must release a shared resource once and propagate its outcome
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1656,7 +1656,7 @@ A custom quit policy must allow logout, restart, and shutdown while preserving o
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1704,7 +1704,7 @@ Restarts must respect a bounded retry policy without resetting the budget on eve
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1752,7 +1752,7 @@ A configured port must survive persistence and be used by the actual listening s
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1800,7 +1800,7 @@ Process identity and ownership must remain reliable across adoption and PID reus
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1850,7 +1850,7 @@ Visible answers may quote control tags; parsing them as metadata loses user-visi
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1898,7 +1898,7 @@ Locale changes must not turn valid percentage labels into wrong values or crashe
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1946,7 +1946,7 @@ Local user-relative paths must not accidentally be routed to remote model reposi
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -1994,7 +1994,7 @@ Clearing an override differs from omitting a field or saving a false-valued sett
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2042,7 +2042,7 @@ Users and accounting need to know which engine actually served a fallback respon
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2090,7 +2090,7 @@ An error after headers have been sent must still produce a complete, correctly f
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2138,7 +2138,7 @@ Merging streamed output must preserve cumulative accounting and diagnostic metad
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2186,7 +2186,7 @@ A completed cancellation must clear stale running identifiers without accepting 
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2234,7 +2234,7 @@ A Python extension can import during a build yet fail after packaging for a diff
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2284,7 +2284,7 @@ Bundled Python must launch subprocesses using its intended interpreter and envir
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2330,7 +2330,7 @@ Streamed refinement must preserve tokenizer options that affect the meaning of e
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2376,7 +2376,7 @@ A valid text-only checkpoint must not require optional vision configuration or t
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2424,7 +2424,7 @@ A subtree rescan flag requires rebuilding the affected tree, including nested ch
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2472,7 +2472,7 @@ Moving an executable can break dynamic-library resolution unless install names a
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2520,7 +2520,7 @@ End-of-file notification does not mean that all buffered bytes have already been
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2568,7 +2568,7 @@ Mach clock ticks need a safe conversion through the native timebase ratio.
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2616,7 +2616,7 @@ UTF-16 offsets and Python character indices differ for supplementary Unicode cha
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2664,7 +2664,7 @@ A file index must respect the actual filesystem case behavior rather than assumi
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2714,7 +2714,7 @@ Windows path forms must be recognized independently of the operating system pars
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2762,7 +2762,7 @@ Variable-length Windows notification records require byte offsets and UTF-16 dec
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2810,7 +2810,7 @@ Windows timestamps use a different epoch and precision from Unix timestamps.
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2858,7 +2858,7 @@ Rename event cookies correlate source and destination events even when notificat
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2906,7 +2906,7 @@ Container memory and CPU accounting require interpreting cgroup files and their 
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -2954,7 +2954,7 @@ Configuration lookup must obey XDG precedence and handle unset or invalid enviro
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3004,7 +3004,7 @@ An upload limit must apply to decoded bytes rather than the longer encoded repre
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `32768` | Yes |
 | `mtp` | `false` | — |
@@ -3050,7 +3050,7 @@ Spawned workers import their modules again, so startup must not recursively crea
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3098,7 +3098,7 @@ Subprocess output and timeout handling must avoid pipe deadlocks and preserve co
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3146,7 +3146,7 @@ The same local clock reading can refer to two distinct instants during a dayligh
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3194,7 +3194,7 @@ Git machine output has explicit record boundaries that remain valid when paths c
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3242,7 +3242,7 @@ CSV records can span lines; splitting the input by newline corrupts quoted field
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3290,7 +3290,7 @@ Copying only the SQLite main file can omit committed data that still resides in 
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3338,7 +3338,7 @@ Incremental builds must regenerate outputs when the actual dependency changes.
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3386,7 +3386,7 @@ A Go reader may return useful bytes together with EOF; ignoring those bytes trun
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3434,7 +3434,7 @@ A gzip stream may contain multiple members whose decoded content must all be ret
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3482,7 +3482,7 @@ Replacing a SQLite parent row can trigger deletion semantics that an update woul
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3532,7 +3532,7 @@ Edge-triggered readiness requires draining available data before waiting for ano
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3578,7 +3578,7 @@ Eventfd values are accumulated counters, with different read behavior in semapho
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3624,7 +3624,7 @@ One timer notification can represent multiple expirations rather than a single t
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3670,7 +3670,7 @@ Windows child-process argument parsing depends on native quoting rules and canno
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3716,7 +3716,7 @@ Windows file sharing and cleanup depend on native handle semantics.
 | `effort` | `"high"` | — |
 | `guest_cpus` | `4` | — |
 | `guest_mib` | `4096` | — |
-| `internet` | `"on"` | — |
+| `internet` | `"off"` | — |
 | `kv_compression` | `false` | — |
 | `max_output_tokens` | `65536` | — |
 | `mtp` | `false` | — |
@@ -3744,7 +3744,7 @@ Windows file sharing and cleanup depend on native handle semantics.
 | `effort` | `"high"` |
 | `guest_cpus` | `4` |
 | `guest_mib` | `4096` |
-| `internet` | `"on"` |
+| `internet` | `"off"` |
 | `kv_compression` | `false` |
 | `max_output_tokens` | `65536` |
 | `mtp` | `false` |

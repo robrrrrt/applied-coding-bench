@@ -542,7 +542,7 @@ def main(argv=None):
     p.add_argument('--max-guests', type=int, default=1, help='Most virtual machines at once for coding fixtures (default 1; macOS allows two macOS guests); does not limit requests per guest')
     p.add_argument('--configure', choices=['revert', 'keep'], help='Change the installed oMLX settings to match the run, then restore them or leave them. Without this flag a mismatch rejects the run')
     p.add_argument('--skip-published', action='store_true', help='Skip passes that results/runs already records, so only missing ones are added')
-    p.add_argument('--internet', choices=['on', 'off'], default='on')
+    p.add_argument('--internet', choices=['on', 'off'], default='on', help='off keeps every fixture offline; on (default) allows internet only where a custom profile turns it on')
     p.add_argument('--results', type=Path, default=ROOT / 'runs/results')
     p.add_argument('--keep-caches', action='store_true', help='Keep managed oMLX runtime caches after the server stops (for investigation)')
     p.add_argument('--keep-failed-guests', action='store_true', help='Keep a failed disposable guest after saving its diagnostics')
