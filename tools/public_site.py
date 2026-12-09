@@ -250,7 +250,7 @@ def build(root=ROOT):
     payload={'schema':1,'models':data['models'],'fixtures':rows,'groups':TITLES,'group_order':list(TITLES),'records':safe_records}
     dump(root/'results/index.json',payload)
     site=root/'site';site.mkdir(exist_ok=True);dump(site/'data.json',payload)
-    for name in ('index.html','app.js','style.css'):shutil.copy2(root/'web'/name,site/name)
+    for name in ('index.html','app.js','leaderboard.js','style.css'):shutil.copy2(root/'web'/name,site/name)
     (site/'.nojekyll').touch()
 
 
