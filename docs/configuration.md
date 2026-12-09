@@ -36,7 +36,7 @@ By default the bench changes nothing. It compares the running server with every 
 
 Settings are read and written through oMLX's admin API with the server's API key, and take effect without restarting the server. The bench unloads the model before changing settings. Replaced values are saved to `previous-settings-*.json` in the results directory before any change; use them if a run was killed and could not restore.
 
-The run needs the server to itself. Before each batch the bench checks `/api/status` and refuses to start while other requests are active or waiting, and records the server's activity around each attempt. Pause other clients, such as background coding agents. The app bundle is fingerprinted into the run record. Start the server from the oMLX app before a run; you can follow the run on its admin dashboard.
+The run needs the server to itself. Before each batch the bench checks `/api/status` and refuses to start while other requests are active or waiting, and records the server's activity around each sample. Pause other clients, such as background coding agents. The app bundle is fingerprinted into the run record. Start the server from the oMLX app before a run; you can follow the run on its admin dashboard.
 
 The bench cannot observe the thinking budget inside a running app, so it counts the returned thinking text and marks a hit as inferred. See [methodology](methodology.md#controls).
 
@@ -54,7 +54,7 @@ The bench reserves the service port, refuses to start if it is in use, and never
 
 Requests share the model's throughput, so each one is slower than when run alone. A coding fixture's deadline does not change. If a fixture times out, find out why before raising its deadline and running it again. Use `--max-concurrent-requests 1` to compare timings with results measured that way. A results directory keeps the limit it started with.
 
-**Timing runs.** The times the bench records are rough guides, so by default the oMLX prompt cache is left alone and its state at the start of an attempt is unknown. When you want comparable timings, `--clear-prompt-cache` empties the SSD and in-memory caches through oMLX's admin API before each attempt. That removes every model's entries, not just the one under test, and the app rebuilds them as it is used. It needs `--max-concurrent-requests 1` and `--max-guests 1`, and works only with the `installed` and `omlx` backends.
+**Timing runs.** The times the bench records are rough guides, so by default the oMLX prompt cache is left alone and its state at the start of an sample is unknown. When you want comparable timings, `--clear-prompt-cache` empties the SSD and in-memory caches through oMLX's admin API before each sample. That removes every model's entries, not just the one under test, and the app rebuilds them as it is used. It needs `--max-concurrent-requests 1` and `--max-guests 1`, and works only with the `installed` and `omlx` backends.
 
 ## Profiles
 

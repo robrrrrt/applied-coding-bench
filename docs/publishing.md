@@ -9,6 +9,6 @@ python3.12 tools/public_site.py
 python3.12 -m http.server 8080 --directory site
 ```
 
-The generator builds the fixture catalog, the grouped Markdown scorecard and the static comparison site from the same records. Each attempt has a stable identity (model, fixture, version and pass), so importing again replaces the snapshot without duplicating attempts, and two run folders that disagree about the same attempt are rejected.
+The generator builds the fixture catalog, the grouped Markdown scorecard and the static comparison site from the same records. Each sample has a stable identity (model, fixture, version and sample number), so importing again replaces the snapshot without duplicating samples, and two run folders that disagree about the same sample are rejected.
 
 Review the export, then commit it with the generated Markdown. The Pages workflow runs the tests, builds the site and deploys it after a push to `main`; set GitHub Pages to deploy from **GitHub Actions** in the repository settings. Forks publish to their own Pages site. No inference runs in CI.

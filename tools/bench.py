@@ -1,4 +1,4 @@
-"""Plan, validate and run fixtures for configured models; record every attempt without overwriting."""
+"""Plan, validate and run fixtures for configured models; record every sample without overwriting."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import contextlib
@@ -387,7 +387,7 @@ def coding(cfg, row, pol, ep, dest):
     passed = bool(grades) and all(r['exit_status'] == 0 and r['grade']['passed'] for r in grades.values())
     limits = response_limits(folder, ep, pol.get('thinking_tokens'))
     if limits['server_errors'] and record['outcome'] != 'submitted':
-        raise ValueError(f"Attempt ended {record['outcome']} after {limits['server_errors']} server errors")
+        raise ValueError(f"Sample ended {record['outcome']} after {limits['server_errors']} server errors")
     record['usage_summary'] = usage_summary(limits, folder / 'transcript.jsonl')
     record['transcript_sha256'] = sha(folder / 'transcript.jsonl') if (folder / 'transcript.jsonl').exists() else None
     return {'attempt': record, 'grades': grades, 'passed': passed, 'completed': record['outcome'] == 'submitted',
@@ -472,7 +472,7 @@ def run_batch(cfg, model, jobs, ep, results, save_result, concurrency, max_guest
             return
         if dest.exists():
             save_result(model, row, attempt, key, dict(SKIPPED))
-            print('Unresolved attempt preserved:', key, flush=True); return
+            print('Unresolved sample preserved:', key, flush=True); return
         dest.mkdir(parents=True); write_json(dest / 'policy.json', pol)
         shared = getattr(ep, 'exclusive', False)
         try:
@@ -539,7 +539,7 @@ def main(argv=None):
     if a.max_guests < 1:
         p.error('--max-guests must be positive')
     if a.clear_cache and (a.concurrency != 1 or a.max_guests != 1):
-        p.error('--clear-prompt-cache needs --max-concurrent-requests 1 and --max-guests 1, so attempts do not disturb each other\'s cache')
+        p.error('--clear-prompt-cache needs --max-concurrent-requests 1 and --max-guests 1, so samples do not disturb each other\'s cache')
     if not a.config and a.mode != 'plan':
         p.error('--config is required; see examples/endpoint.json, examples/omlx.json and examples/installed.json')
     cfg = load_config(a.config) if a.config else {'schema': 1, 'profile': {'name': 'standard'}, 'environment': {}, 'models': []}

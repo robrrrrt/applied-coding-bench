@@ -22,7 +22,7 @@ class PublicSite(unittest.TestCase):
         row={'id':'101','version':1};base={'model_id':'m','fixture_id':'101','fixture_version':1}
         records=[{**base,'completed':True,'outcome':'pass','grade':{'seconds':5}},{**base,'completed':True,'outcome':'fail','grade':{'seconds':20}},{**base,'completed':False,'outcome':'timeout','grade':{'seconds':1800}}]
         data={'models':[{'id':'m','deployment':'local'}],'records':[{'record':r} for r in records]}
-        self.assertEqual(site.times(row,data,'local'),'0:05–0:20 (m:ss; 2 completed attempts, concurrency 1)');self.assertEqual(site.times(row,data,'cloud'),'Not yet measured')
+        self.assertEqual(site.times(row,data,'local'),'0:05–0:20 (m:ss; 2 completed samples, concurrency 1)');self.assertEqual(site.times(row,data,'cloud'),'Not yet measured')
     def test_catalog_has_complete_sections_and_real_prompt_links(self):
         data=site.load_results();rows=site.fixtures(data)
         self.assertEqual(len(rows),len(site.catalog()['fixtures']))

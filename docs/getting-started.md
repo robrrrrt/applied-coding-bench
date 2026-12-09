@@ -22,7 +22,7 @@ python3.12 tools/bench.py validate --config my-model.json --id F101 F102
 python3.12 tools/bench.py run --config my-model.json --id F101 F102 --results runs/my-model
 ```
 
-Response fixtures need no guest. For coding fixtures, qualify the starter and reference in the configured guests first. Use a fresh results directory when you change the model or execution controls. Repeating a command resumes matching work and never overwrites completed attempts. Raising `--passes` adds only the missing passes; `--skip-published` also leaves out passes that `results/runs` already records.
+Response fixtures need no guest. For coding fixtures, qualify the starter and reference in the configured guests first. Use a fresh results directory when you change the model or execution controls. Repeating a command resumes matching work and never overwrites completed samples. Raising `--passes` adds only the missing passes; `--skip-published` also leaves out passes that `results/runs` already records.
 
 ## Select work
 
@@ -34,4 +34,4 @@ Response fixtures need no guest. For coding fixtures, qualify the starter and re
 python3.12 tools/bench.py report --config my-model.json --results runs/my-model
 ```
 
-The results directory holds a matrix and per-attempt evidence. [Publishing](publishing.md) explains how to add a sanitized export to the scorecard and site.
+The results directory holds a matrix and per-sample evidence. [Publishing](publishing.md) explains how to add a sanitized export to the scorecard and site.

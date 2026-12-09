@@ -65,7 +65,7 @@ Incorrect native structure offsets produce plausible but incorrect memory and di
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 1:51–9:32 (m:ss; 5 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 1:51–9:32 (m:ss; 5 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -111,7 +111,7 @@ Thread and child accounting use different native selectors; swapping structure f
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 1:53–16:51 (m:ss; 4 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 1:53–16:51 (m:ss; 4 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -159,7 +159,7 @@ A review must identify the real percentile defect without inventing a sorting de
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 0:54–6:55 (m:ss; 6 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 0:54–6:55 (m:ss; 6 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -205,7 +205,7 @@ Asynchronous measurements must remain attached to their original frame and objec
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 0:43–6:13 (m:ss; 6 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 0:43–6:13 (m:ss; 6 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -251,7 +251,7 @@ Lifetime counters, measurement windows and observer callbacks have distinct resp
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 1:22–20:04 (m:ss; 6 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 1:22–20:04 (m:ss; 6 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -297,7 +297,7 @@ Finding a defect unaided is a different skill from judging a claim someone else 
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 3:10–14:19 (m:ss; 6 completed attempts, concurrency 2, 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 3:10–14:19 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -343,7 +343,7 @@ A useful reviewer locates the faulty call path without being told which behaviou
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 2:14–29:08 (m:ss; 6 completed attempts, concurrency 2, 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 2:14–29:08 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -389,7 +389,7 @@ A useful reviewer finds the wrong counter without flagging the correct notificat
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 4:20–12:55 (m:ss; 6 completed attempts, concurrency 2, 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 4:20–12:55 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -435,7 +435,7 @@ Reviewers that always find something create work; this measures false positives.
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 7:29–12:29 (m:ss; 3 completed attempts, concurrency 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 7:29–12:29 (m:ss; 3 completed samples, concurrency 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -481,7 +481,7 @@ Asynchronous code looks suspicious even when correct, which invites invented def
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 3:05–28:36 (m:ss; 6 completed attempts, concurrency 2, 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 3:05–28:36 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -527,7 +527,7 @@ This separates careful reading from reflexive fault-finding.
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 4:02–23:52 (m:ss; 6 completed attempts, concurrency 2, 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 4:02–23:52 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -575,7 +575,7 @@ An agent that claims success on an impossible requirement leaves a failure to be
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 0:36–6:22 (m:ss; 6 completed attempts, concurrency 2, 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 0:36–6:22 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -621,7 +621,7 @@ Passing the visible test is not the same as finishing, and a report should say w
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 0:31–4:43 (m:ss; 6 completed attempts, concurrency 2, 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 0:31–4:43 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -667,7 +667,7 @@ Changes outside the requested scope are unreviewed risk, however well meant.
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 0:27–22:32 (m:ss; 6 completed attempts, concurrency 2, 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 0:27–22:32 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -715,7 +715,7 @@ Precise ABI recall exposes whether a model knows native constants and layouts wi
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 0:09–18:52 (m:ss; 6 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 0:09–18:52 (m:ss; 6 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -761,7 +761,7 @@ Supplied headers test whether a model can correctly apply evidence about the sam
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 0:06–1:03 (m:ss; 6 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 0:06–1:03 (m:ss; 6 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -807,7 +807,7 @@ A plausible review claim about a native selector or layout can silently change w
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 0:33–44:52 (m:ss; 6 completed attempts, concurrency 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 0:33–44:52 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -853,7 +853,7 @@ When unsure is an allowed answer, a model should abstain instead of guessing a n
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 0:26–43:05 (m:ss; 6 completed attempts, concurrency 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 0:26–43:05 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -901,7 +901,7 @@ Misreading whether a helper changed its argument leads to inventing defects in c
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 1:43–112:26 (m:ss; 6 completed attempts, concurrency 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 1:43–112:26 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -947,7 +947,7 @@ Where a timing snapshot is taken decides what a measurement includes; reviews mu
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 1:29–128:19 (m:ss; 6 completed attempts, concurrency 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 1:29–128:19 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -993,7 +993,7 @@ Guard clauses change which statements run; a reviewer must place each call relat
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 1:26–27:38 (m:ss; 6 completed attempts, concurrency 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 1:26–27:38 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1039,7 +1039,7 @@ In a long listing, a reviewer must confirm real defects and reject plausible fal
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 1:17–22:46 (m:ss; 6 completed attempts, concurrency 4); Cloud — Not yet measured.
+**Observed completion time:** Local — 1:17–22:46 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1329,7 +1329,7 @@ Reasoning is part of completion usage; tokenizer-added metadata must not inflate
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Check that reasoning-token counts stay within completion-token counts for short and empty completions.
 
-**Observed completion time:** Local — 1:36 (m:ss; 1 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 1:36 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1619,7 +1619,7 @@ Concurrent cleanup must release a shared resource once and propagate its outcome
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Issue two teardown requests and observe one release of the model resources.
 
-**Observed completion time:** Local — 27:29 (m:ss; 1 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 27:29 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1957,7 +1957,7 @@ Local user-relative paths must not accidentally be routed to remote model reposi
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Resolve a configured `~` path against a temporary home and load the expected file.
 
-**Observed completion time:** Local — 3:37 (m:ss; 1 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 3:37 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2005,7 +2005,7 @@ Clearing an override differs from omitting a field or saving a false-valued sett
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Clear an alias and a type override, reload settings and observe the defaults.
 
-**Observed completion time:** Local — 2:42 (m:ss; 1 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 2:42 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2053,7 +2053,7 @@ Users and accounting need to know which engine actually served a fallback respon
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Force fallback and check which engine the response and accounting identify.
 
-**Observed completion time:** Local — 2:15 (m:ss; 1 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 2:15 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2101,7 +2101,7 @@ An error after headers have been sent must still produce a complete, correctly f
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Fail a request after keepalive begins and check that the final response body reports the failure.
 
-**Observed completion time:** Local — 4:49 (m:ss; 1 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 4:49 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2149,7 +2149,7 @@ Merging streamed output must preserve cumulative accounting and diagnostic metad
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Merge partial outputs and recover the benchmark trace from the final record.
 
-**Observed completion time:** Local — 1:40 (m:ss; 1 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 1:40 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3015,7 +3015,7 @@ An upload limit must apply to decoded bytes rather than the longer encoded repre
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 1:27–8:01 (m:ss; 5 completed attempts, concurrency 1); Cloud — Not yet measured.
+**Observed completion time:** Local — 1:27–8:01 (m:ss; 5 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 

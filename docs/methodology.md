@@ -2,7 +2,7 @@
 
 ## Coding fixtures
 
-A coding attempt starts from a clean repository inside a disposable guest. Pinned Claude Code reads the issue, edits files, and may run tools and tests until it finishes or reaches the deadline. The bench freezes the patch and applies it in clean grading guests. The author never sees the grader or the reference repair.
+A coding sample starts from a clean repository inside a disposable guest. Pinned Claude Code reads the issue, edits files, and may run tools and tests until it finishes or reaches the deadline. The bench freezes the patch and applies it in clean grading guests. The author never sees the grader or the reference repair.
 
 A fixture passes only when its independent checks pass on every declared target. Completion and correctness are separate: a complete patch can fail its checks. Timeout, empty patch, no answer and infrastructure failure are recorded as distinct outcomes. Infrastructure failures count as neither success nor failure.
 
@@ -48,8 +48,8 @@ All compared models get the same tools and permissions for a given fixture and p
 
 ## Reading results
 
-The [scorecard](../results/README.md) groups fixtures in one comparison. Rows identify model configurations, including weights and expert residency. Missing and skipped results are not passes. Timing ranges cover completed attempts, including failed grades, measured on the reference Mac (Apple M5 Max, 48 GB); timeouts and incomplete answers are shown separately. Local and cloud refer to where inference ran, not to the guest operating system. Times are there to give a rough idea of how long a fixture may take; they are indicative, not authoritative, and the benchmark judges quality, not speed. Each timing notes the concurrency it was measured at, and times at different concurrency are not comparable. Token and turn counts are recorded per attempt.
+The [scorecard](../results/README.md) groups fixtures in one comparison. Rows identify model configurations, including weights and expert residency. Missing and skipped results are not passes. Timing ranges cover completed samples, including failed grades, measured on the reference Mac (Apple M5 Max, 48 GB); timeouts and incomplete answers are shown separately. Local and cloud refer to where inference ran, not to the guest operating system. Times are there to give a rough idea of how long a fixture may take; they are indicative, not authoritative, and the benchmark judges quality, not speed. Each timing notes the concurrency it was measured at, and times at different concurrency are not comparable. Token and turn counts are recorded per sample.
 
-**Timing and the prompt cache.** oMLX keeps a persistent prompt cache, so an attempt that repeats an earlier prompt prefix (the system prompt, tool definitions, repository files) skips most of its prefill. By default the bench leaves the cache alone, so its state at the start of an attempt is unknown and may be partly warm; that is acceptable for rough guides. The one state the bench can reproduce is an empty cache: pass `--clear-prompt-cache` to empty the oMLX caches before each attempt. Records made this way say so.
+**Timing and the prompt cache.** oMLX keeps a persistent prompt cache, so an sample that repeats an earlier prompt prefix (the system prompt, tool definitions, repository files) skips most of its prefill. By default the bench leaves the cache alone, so its state at the start of an sample is unknown and may be partly warm; that is acceptable for rough guides. The one state the bench can reproduce is an empty cache: pass `--clear-prompt-cache` to empty the oMLX caches before each sample. Records made this way say so.
 
 See [oMLX runtime](omlx-runtime.md) for the patched inference build behind the published local results and for which checkpoints are published.

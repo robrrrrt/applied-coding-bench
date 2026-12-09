@@ -17,8 +17,8 @@ for these runs in [oMLX runtime](../../../docs/omlx-runtime.md).
 - The GPU memory limit (`iogpu.wired_limit_mb`) was the macOS default, about
   37 GB, for the Qwen 4, Qwen 3.6 and fully resident Qwen 3.8 results and the
   first GPT-OSS fixture, and 46694 MB for the rest. A first set of Qwen 3.8
-  oQ2h 172/288 attempts at the default limit ended in oMLX out-of-memory
+  oQ2h 172/288 samples at the default limit ended in oMLX out-of-memory
   errors. They are not model results and were run again at 46694 MB.
-- Attempts that ended in a server error are not recorded as model results.
-  One Qwen 3.8 oQ2h 172/288 attempt (F015) passed after a retried request;
+- Samples that ended in a server error are not recorded as model results.
+  One Qwen 3.8 oQ2h 172/288 sample (F015) passed after a retried request;
   its record shows the server error count.

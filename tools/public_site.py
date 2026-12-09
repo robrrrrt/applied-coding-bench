@@ -143,7 +143,7 @@ def load_results(root=ROOT):
             # Same preserved evidence referenced by two exports is one attempt.
             identity=(r['model_id'],r['fixture_id'],r['fixture_version'],r.get('pass',1))
             if identity in records and records[identity]['record']!=r:
-                raise ValueError('Conflicting attempt identity: '+str(identity))
+                raise ValueError('Conflicting sample identity: '+str(identity))
             records[identity]={'record':r,'source':file.relative_to(root).as_posix()}
     return {'models':list(models.values()),'records':list(records.values()),'sources':sources}
 
@@ -162,7 +162,7 @@ def times(row,data,deployment):
         if sec is not None:values.append(sec);together.add(r.get('policy',{}).get('concurrency',1))
     if not values:return 'Not yet measured'
     span=duration(min(values)) if min(values)==max(values) else duration(min(values))+'–'+duration(max(values))
-    return f'{span} (m:ss; {len(values)} completed attempts, concurrency {", ".join(map(str,sorted(together)))})'
+    return f'{span} (m:ss; {len(values)} completed samples, concurrency {", ".join(map(str,sorted(together)))})'
 
 
 def fixtures(data):

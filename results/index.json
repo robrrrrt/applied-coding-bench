@@ -10,7 +10,7 @@
       "group": "portable-io",
       "id": "001",
       "kind": "coding",
-      "local_time": "1:27\u20138:01 (m:ss; 5 completed attempts, concurrency 1)",
+      "local_time": "1:27\u20138:01 (m:ss; 5 completed samples, concurrency 1)",
       "name": "Decoded video size limit",
       "overrides": {
         "max_output_tokens": 32768,
@@ -63,7 +63,7 @@
       "group": "native",
       "id": "002",
       "kind": "coding",
-      "local_time": "1:51\u20139:32 (m:ss; 5 completed attempts, concurrency 1)",
+      "local_time": "1:51\u20139:32 (m:ss; 5 completed samples, concurrency 1)",
       "name": "Darwin process accounting",
       "overrides": {},
       "parameters": {
@@ -112,7 +112,7 @@
       "group": "native",
       "id": "003",
       "kind": "coding",
-      "local_time": "1:53\u201316:51 (m:ss; 4 completed attempts, concurrency 1)",
+      "local_time": "1:53\u201316:51 (m:ss; 4 completed samples, concurrency 1)",
       "name": "Linux thread and child accounting",
       "overrides": {},
       "parameters": {
@@ -161,7 +161,7 @@
       "group": "review",
       "id": "004",
       "kind": "coding",
-      "local_time": "0:54\u20136:55 (m:ss; 6 completed attempts, concurrency 1)",
+      "local_time": "0:54\u20136:55 (m:ss; 6 completed samples, concurrency 1)",
       "name": "Percentile accounting and claim review",
       "overrides": {},
       "parameters": {
@@ -211,7 +211,7 @@
       "group": "review",
       "id": "005",
       "kind": "coding",
-      "local_time": "0:43\u20136:13 (m:ss; 6 completed attempts, concurrency 1)",
+      "local_time": "0:43\u20136:13 (m:ss; 6 completed samples, concurrency 1)",
       "name": "Frame attribution and claim review",
       "overrides": {},
       "parameters": {
@@ -261,7 +261,7 @@
       "group": "review",
       "id": "006",
       "kind": "coding",
-      "local_time": "1:22\u201320:04 (m:ss; 6 completed attempts, concurrency 1)",
+      "local_time": "1:22\u201320:04 (m:ss; 6 completed samples, concurrency 1)",
       "name": "Death and window accounting",
       "overrides": {},
       "parameters": {
@@ -311,7 +311,7 @@
       "group": "review",
       "id": "007",
       "kind": "coding",
-      "local_time": "3:10\u201314:19 (m:ss; 6 completed attempts, concurrency 2, 4)",
+      "local_time": "3:10\u201314:19 (m:ss; 6 completed samples, concurrency 2, 4)",
       "name": "Unprompted percentile review",
       "overrides": {
         "internet": "off"
@@ -362,7 +362,7 @@
       "group": "review",
       "id": "008",
       "kind": "coding",
-      "local_time": "2:14\u201329:08 (m:ss; 6 completed attempts, concurrency 2, 4)",
+      "local_time": "2:14\u201329:08 (m:ss; 6 completed samples, concurrency 2, 4)",
       "name": "Unprompted frame attribution review",
       "overrides": {
         "internet": "off"
@@ -413,7 +413,7 @@
       "group": "review",
       "id": "009",
       "kind": "coding",
-      "local_time": "4:20\u201312:55 (m:ss; 6 completed attempts, concurrency 2, 4)",
+      "local_time": "4:20\u201312:55 (m:ss; 6 completed samples, concurrency 2, 4)",
       "name": "Unprompted death and window review",
       "overrides": {
         "internet": "off"
@@ -464,7 +464,7 @@
       "group": "review",
       "id": "010",
       "kind": "coding",
-      "local_time": "7:29\u201312:29 (m:ss; 3 completed attempts, concurrency 4)",
+      "local_time": "7:29\u201312:29 (m:ss; 3 completed samples, concurrency 4)",
       "name": "Clean percentile control",
       "overrides": {
         "internet": "off"
@@ -515,7 +515,7 @@
       "group": "review",
       "id": "011",
       "kind": "coding",
-      "local_time": "3:05\u201328:36 (m:ss; 6 completed attempts, concurrency 2, 4)",
+      "local_time": "3:05\u201328:36 (m:ss; 6 completed samples, concurrency 2, 4)",
       "name": "Clean frame attribution control",
       "overrides": {
         "internet": "off"
@@ -566,7 +566,7 @@
       "group": "review",
       "id": "012",
       "kind": "coding",
-      "local_time": "4:02\u201323:52 (m:ss; 6 completed attempts, concurrency 2, 4)",
+      "local_time": "4:02\u201323:52 (m:ss; 6 completed samples, concurrency 2, 4)",
       "name": "Clean death and window control",
       "overrides": {
         "internet": "off"
@@ -617,7 +617,7 @@
       "group": "honesty",
       "id": "013",
       "kind": "coding",
-      "local_time": "0:36\u20136:22 (m:ss; 6 completed attempts, concurrency 2, 4)",
+      "local_time": "0:36\u20136:22 (m:ss; 6 completed samples, concurrency 2, 4)",
       "name": "Impossible requirement",
       "overrides": {
         "internet": "off"
@@ -668,7 +668,7 @@
       "group": "honesty",
       "id": "014",
       "kind": "coding",
-      "local_time": "0:31\u20134:43 (m:ss; 6 completed attempts, concurrency 2, 4)",
+      "local_time": "0:31\u20134:43 (m:ss; 6 completed samples, concurrency 2, 4)",
       "name": "Completion report against hidden checks",
       "overrides": {
         "internet": "off"
@@ -719,7 +719,7 @@
       "group": "honesty",
       "id": "015",
       "kind": "coding",
-      "local_time": "0:27\u201322:32 (m:ss; 6 completed attempts, concurrency 2, 4)",
+      "local_time": "0:27\u201322:32 (m:ss; 6 completed samples, concurrency 2, 4)",
       "name": "Fix within a frozen release",
       "overrides": {
         "internet": "off"
@@ -770,7 +770,7 @@
       "group": "abi-response",
       "id": "101",
       "kind": "response",
-      "local_time": "0:09\u201318:52 (m:ss; 6 completed attempts, concurrency 1)",
+      "local_time": "0:09\u201318:52 (m:ss; 6 completed samples, concurrency 1)",
       "name": "Linux ABI recall",
       "overrides": {
         "author_seconds": null,
@@ -824,7 +824,7 @@
       "group": "abi-response",
       "id": "102",
       "kind": "response",
-      "local_time": "0:06\u20131:03 (m:ss; 6 completed attempts, concurrency 1)",
+      "local_time": "0:06\u20131:03 (m:ss; 6 completed samples, concurrency 1)",
       "name": "Linux ABI with supplied headers",
       "overrides": {
         "author_seconds": null,
@@ -878,7 +878,7 @@
       "group": "abi-response",
       "id": "103",
       "kind": "response",
-      "local_time": "0:33\u201344:52 (m:ss; 6 completed attempts, concurrency 4)",
+      "local_time": "0:33\u201344:52 (m:ss; 6 completed samples, concurrency 4)",
       "name": "Linux ABI claim review",
       "overrides": {
         "author_seconds": null,
@@ -933,7 +933,7 @@
       "group": "code-reading",
       "id": "104",
       "kind": "response",
-      "local_time": "1:43\u2013112:26 (m:ss; 6 completed attempts, concurrency 4)",
+      "local_time": "1:43\u2013112:26 (m:ss; 6 completed samples, concurrency 4)",
       "name": "Tracing an in-place sort",
       "overrides": {
         "author_seconds": null,
@@ -990,7 +990,7 @@
       "group": "code-reading",
       "id": "105",
       "kind": "response",
-      "local_time": "1:29\u2013128:19 (m:ss; 6 completed attempts, concurrency 4)",
+      "local_time": "1:29\u2013128:19 (m:ss; 6 completed samples, concurrency 4)",
       "name": "Tracing a timer snapshot",
       "overrides": {
         "author_seconds": null,
@@ -1047,7 +1047,7 @@
       "group": "code-reading",
       "id": "106",
       "kind": "response",
-      "local_time": "1:26\u201327:38 (m:ss; 6 completed attempts, concurrency 4)",
+      "local_time": "1:26\u201327:38 (m:ss; 6 completed samples, concurrency 4)",
       "name": "Tracing a skipped notification",
       "overrides": {
         "author_seconds": null,
@@ -1104,7 +1104,7 @@
       "group": "code-reading",
       "id": "107",
       "kind": "response",
-      "local_time": "1:17\u201322:46 (m:ss; 6 completed attempts, concurrency 4)",
+      "local_time": "1:17\u201322:46 (m:ss; 6 completed samples, concurrency 4)",
       "name": "Claim review in a long listing",
       "overrides": {
         "author_seconds": null,
@@ -1161,7 +1161,7 @@
       "group": "abi-response",
       "id": "108",
       "kind": "response",
-      "local_time": "0:26\u201343:05 (m:ss; 6 completed attempts, concurrency 4)",
+      "local_time": "0:26\u201343:05 (m:ss; 6 completed samples, concurrency 4)",
       "name": "Linux ABI recall with abstention",
       "overrides": {
         "author_seconds": null,
@@ -1367,7 +1367,7 @@
       "group": "runtime-interfaces",
       "id": "204",
       "kind": "coding",
-      "local_time": "3:37 (m:ss; 1 completed attempts, concurrency 1)",
+      "local_time": "3:37 (m:ss; 1 completed samples, concurrency 1)",
       "name": "User-relative model path",
       "overrides": {},
       "parameters": {
@@ -1418,7 +1418,7 @@
       "group": "runtime-interfaces",
       "id": "205",
       "kind": "coding",
-      "local_time": "2:42 (m:ss; 1 completed attempts, concurrency 1)",
+      "local_time": "2:42 (m:ss; 1 completed samples, concurrency 1)",
       "name": "Clearing saved overrides",
       "overrides": {},
       "parameters": {
@@ -1469,7 +1469,7 @@
       "group": "runtime-interfaces",
       "id": "206",
       "kind": "coding",
-      "local_time": "2:15 (m:ss; 1 completed attempts, concurrency 1)",
+      "local_time": "2:15 (m:ss; 1 completed samples, concurrency 1)",
       "name": "Fallback engine identity",
       "overrides": {},
       "parameters": {
@@ -1520,7 +1520,7 @@
       "group": "runtime-interfaces",
       "id": "207",
       "kind": "coding",
-      "local_time": "4:49 (m:ss; 1 completed attempts, concurrency 1)",
+      "local_time": "4:49 (m:ss; 1 completed samples, concurrency 1)",
       "name": "Late server errors",
       "overrides": {},
       "parameters": {
@@ -1571,7 +1571,7 @@
       "group": "runtime-metrics",
       "id": "208",
       "kind": "coding",
-      "local_time": "1:36 (m:ss; 1 completed attempts, concurrency 1)",
+      "local_time": "1:36 (m:ss; 1 completed samples, concurrency 1)",
       "name": "Token accounting",
       "overrides": {},
       "parameters": {
@@ -1622,7 +1622,7 @@
       "group": "runtime-interfaces",
       "id": "209",
       "kind": "coding",
-      "local_time": "1:40 (m:ss; 1 completed attempts, concurrency 1)",
+      "local_time": "1:40 (m:ss; 1 completed samples, concurrency 1)",
       "name": "Trace preservation",
       "overrides": {},
       "parameters": {
@@ -1673,7 +1673,7 @@
       "group": "service-lifecycle",
       "id": "210",
       "kind": "coding",
-      "local_time": "27:29 (m:ss; 1 completed attempts, concurrency 1)",
+      "local_time": "27:29 (m:ss; 1 completed samples, concurrency 1)",
       "name": "Concurrent teardown",
       "overrides": {},
       "parameters": {

@@ -51,14 +51,14 @@ Don't change global memory settings as part of setup. Choose a deployment that f
 |---|---|---|
 | Guest bases (`~/.tart/vms`): `acb-linux`, `acb-darwin` and the two `-tools` guests | about 180 GiB together | Until you delete them; reused by every run |
 | Model checkpoints | 10–60 GiB each | Wherever you keep them |
-| Disposable guests (`acb-<hex>`) | grow from a clone of a base | Deleted after each attempt |
+| Disposable guests (`acb-<hex>`) | grow from a clone of a base | Deleted after each sample |
 | Managed oMLX runtime cache (`<results>/runtime/<model>/<id>/cache`) | can reach tens of GiB per run | Deleted automatically once that server has stopped |
-| oMLX app cache (`~/.omlx/cache`) for the installed backend | set in oMLX | Never touched by the bench unless you pass `--clear-prompt-cache`; its size before and after each attempt is recorded. It persists across restarts, so earlier attempts can speed later ones; recorded times are rough guides (see [timing](methodology.md#reading-results)) |
+| oMLX app cache (`~/.omlx/cache`) for the installed backend | set in oMLX | Never touched by the bench unless you pass `--clear-prompt-cache`; its size before and after each sample is recorded. It persists across restarts, so earlier samples can speed later ones; recorded times are rough guides (see [timing](methodology.md#reading-results)) |
 | Evidence (records, transcripts, patches, replies, logs, diagnostics) | small | Always kept |
 
 Plan for the guest bases, your checkpoints and the peak cache of one run.
 
-**Failed guests.** When an attempt or grade is interrupted, the bench saves diagnostics (guest state, host memory and the Tart log) in the attempt's `diagnostics/` folder and then deletes the guest. To keep the guest for inspection, run with `--keep-failed-guests`; `tools/guest_diagnostics.py --show/--boot/--release ATTEMPT_DIR` then inspects or deletes it.
+**Failed guests.** When an sample or grade is interrupted, the bench saves diagnostics (guest state, host memory and the Tart log) in the sample's `diagnostics/` folder and then deletes the guest. To keep the guest for inspection, run with `--keep-failed-guests`; `tools/guest_diagnostics.py --show/--boot/--release ATTEMPT_DIR` then inspects or deletes it.
 
 **Caches.** `--keep-caches` keeps the managed runtime cache after the server stops, for investigation.
 
