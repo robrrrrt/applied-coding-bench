@@ -3374,8 +3374,6 @@ Incremental builds must regenerate outputs when the actual dependency changes.
 | `top_k` | `20` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
-| `darwin_base` | `"acb-darwin-tools"` | Yes |
-| `linux_base` | `"acb-linux-tools"` | Yes |
 
 **Reference:** [CMake](https://cmake.org/cmake/help/latest/command/add_custom_command.html)
 
@@ -3424,8 +3422,6 @@ A Go reader may return useful bytes together with EOF; ignoring those bytes trun
 | `top_k` | `20` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
-| `darwin_base` | `"acb-darwin-tools"` | Yes |
-| `linux_base` | `"acb-linux-tools"` | Yes |
 
 **Reference:** [Go](https://pkg.go.dev/io#Reader)
 

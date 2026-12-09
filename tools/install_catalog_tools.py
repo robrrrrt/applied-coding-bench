@@ -1,4 +1,4 @@
-"""Install the pinned fixture toolchains inside a new derived guest only."""
+"""Install pinned fixture toolchains inside a guest. Run in the guest by tools/fixture_tools.py."""
 import hashlib
 import json
 import os
@@ -14,19 +14,23 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def main(spec):
+def main(spec, names=None, staged=False):
+    """Install `names` (default all). With `staged`, the archives are already in place and nothing is downloaded."""
     system = {"Darwin": "darwin", "Linux": "linux"}[platform.system()]
     if platform.machine() not in ("arm64", "aarch64"):
         raise ValueError("Expected an ARM64 guest")
     home = Path.home() / ".acb"
     destination = home / "catalog-toolchains"
-    destination.mkdir(exist_ok=False)
+    destination.mkdir(exist_ok=staged)
     commands = home / "venv/bin"
     measured = {}
     for name, pin in spec["platforms"][system].items():
+        if names is not None and name not in names:
+            continue
         archive = destination / pin["filename"]
-        subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location", "--retry", "2",
-                        "--output", str(archive), pin["url"]], check=True, timeout=600)
+        if not staged:
+            subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location", "--retry", "2",
+                            "--output", str(archive), pin["url"]], check=True, timeout=600)
         if archive.stat().st_size != pin["size"] or sha256(archive) != pin["sha256"]:
             raise ValueError("Archive does not match the release pin: " + name)
         target = destination / name

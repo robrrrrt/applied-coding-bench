@@ -3556,15 +3556,11 @@
       "kind": "coding",
       "local_time": "Not yet measured",
       "name": "CMake incremental rebuild",
-      "overrides": {
-        "darwin_base": "acb-darwin-tools",
-        "linux_base": "acb-linux-tools"
-      },
+      "overrides": {},
       "parameters": {
         "author_seconds": 1800,
         "concurrency": 4,
         "context_tokens": 131072,
-        "darwin_base": "acb-darwin-tools",
         "effort": "high",
         "fixture_id": "419",
         "fixture_version": 1,
@@ -3574,7 +3570,6 @@
         "internet": "on",
         "kind": "coding",
         "kv_compression": false,
-        "linux_base": "acb-linux-tools",
         "max_output_tokens": 65536,
         "mtp": false,
         "ngram_placement": "ssd_when_applicable",
@@ -3612,15 +3607,11 @@
       "kind": "coding",
       "local_time": "Not yet measured",
       "name": "Go reader returns bytes and EOF together",
-      "overrides": {
-        "darwin_base": "acb-darwin-tools",
-        "linux_base": "acb-linux-tools"
-      },
+      "overrides": {},
       "parameters": {
         "author_seconds": 1800,
         "concurrency": 4,
         "context_tokens": 131072,
-        "darwin_base": "acb-darwin-tools",
         "effort": "high",
         "fixture_id": "420",
         "fixture_version": 1,
@@ -3630,7 +3621,6 @@
         "internet": "on",
         "kind": "coding",
         "kv_compression": false,
-        "linux_base": "acb-linux-tools",
         "max_output_tokens": 65536,
         "mtp": false,
         "ngram_placement": "ssd_when_applicable",

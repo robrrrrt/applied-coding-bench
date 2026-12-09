@@ -3,6 +3,7 @@
 import contextlib
 from pathlib import Path
 import subprocess
+import threading
 import time
 import uuid
 
@@ -72,6 +73,9 @@ def running(tart, name, log_dir: Path, internet=True):
                 process.wait(timeout=20)
 
 
+# Set by fixture_tools.using(): the tools each guest started in this thread needs installed first.
+CONTEXT = threading.local()
+
 # Disposable guests this process is running: name -> tart executable.
 ACTIVE = {}
 
@@ -83,6 +87,9 @@ def disposable(tart, base, log_dir: Path, internet=True):
     ACTIVE[name] = tart
     try:
         with running(tart, name, log_dir, internet) as guest:
+            if getattr(CONTEXT, "tools", None):
+                import fixture_tools
+                fixture_tools.install(guest, CONTEXT.tools)
             yield guest
     finally:
         ACTIVE.pop(name, None)

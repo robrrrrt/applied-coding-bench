@@ -9,7 +9,7 @@
 - **Settings were not restored after a killed run:** the previous values are in `previous-settings-*.json` in the results directory.
 - **Disk is filling up:** preview with `python3.12 tools/storage.py --results runs`, then add `--apply`. See [Storage](environment.md#storage).
 - **Guest qualification fails:** inspect the starter and reference grader output. Do not begin scoring until the intended starter failure and reference success are verified on every target.
-- **An sample was interrupted:** preserve its directory. Resume only matching completed records automatically; unresolved evidence needs inspection and a fresh sample location.
+- **A sample was interrupted:** preserve its directory. Resume only matching completed records automatically; unresolved evidence needs inspection and a fresh sample location.
 - **No cloud timing is shown:** the fixture has no measured cloud completion in the result index.
 
 Inspect per-sample evidence and the effective policy before changing model or environment settings. Changed execution configurations belong in fresh result directories.

@@ -44,10 +44,10 @@ class PublicRunner(unittest.TestCase):
             with self.assertRaises(ValueError) as caught:runner.validate(cfg,[])
             self.assertNotIn('installed backend',str(caught.exception))
 
-    def test_fixtures_that_need_extra_compilers_use_their_guest(self):
+    def test_fixtures_that_need_extra_tools_use_the_plain_base(self):
         cfg={'environment':{'linux_base':'plain-linux','darwin_base':'plain-darwin'},'profile':{'name':'standard'}}
         tools=catalog.select(['419'])[0];plain=catalog.select(['004'])[0]
-        self.assertEqual(runner.effective(tools,cfg,'on',1)['linux_base'],'acb-linux-tools')
+        self.assertEqual(runner.effective(tools,cfg,'on',1)['linux_base'],'plain-linux')
         self.assertEqual(runner.effective(plain,cfg,'on',1)['linux_base'],'plain-linux')
 
     def test_default_profile_requires_endpoint_qualification(self):

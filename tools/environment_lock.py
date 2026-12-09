@@ -15,7 +15,7 @@ def main():
     if a.output.exists():raise FileExistsError('Choose a new environment lock; existing locks are immutable')
     cfg=load_config(a.config);env=cfg['environment'];root=Path(os.environ.get('TART_HOME',str(Path.home()/'.tart')))/'vms'
     record={'schema':1,'tart_version':subprocess.check_output([env.get('tart','tart'),'--version'],text=True).strip(),'guests':{},'qualifications':{}}
-    # Include the extra-compiler guests that some fixtures require, when they exist.
+    # Include any guest a fixture names in its overrides, when it exists.
     required={value for row in catalog()['fixtures'] for key,value in row.get('overrides',{}).items() if key.endswith('_base') and (root/value).is_dir()}
     for name in sorted({env['linux_base'],env['darwin_base']}|required):
         folder=root/name

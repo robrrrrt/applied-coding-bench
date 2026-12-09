@@ -1120,10 +1120,7 @@
       "id": "419",
       "kind": "coding",
       "name": "CMake incremental rebuild",
-      "overrides": {
-        "darwin_base": "acb-darwin-tools",
-        "linux_base": "acb-linux-tools"
-      },
+      "overrides": {},
       "slug": "cmake-incremental-rebuild",
       "source": "[CMake](https://cmake.org/cmake/help/latest/command/add_custom_command.html)",
       "status": "active",
@@ -1139,10 +1136,7 @@
       "id": "420",
       "kind": "coding",
       "name": "Go reader returns bytes and EOF together",
-      "overrides": {
-        "darwin_base": "acb-darwin-tools",
-        "linux_base": "acb-linux-tools"
-      },
+      "overrides": {},
       "slug": "go-reader-returns-bytes-and-eof-together",
       "source": "[Go](https://pkg.go.dev/io#Reader)",
       "status": "active",

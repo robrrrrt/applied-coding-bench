@@ -25,6 +25,7 @@ from fixture import ROOT, TARGETS, prepare, write_json, starter_id
 from inference import Endpoint, apply_policy
 from preflight import grade
 import responses
+import fixture_tools
 import server_config
 import storage
 import tart_guest
@@ -371,6 +372,11 @@ def usage_summary(limits, transcript):
 
 
 def coding(cfg, row, pol, ep, dest):
+    with fixture_tools.using(row['id']):
+        return _coding(cfg, row, pol, ep, dest)
+
+
+def _coding(cfg, row, pol, ep, dest):
     env = cfg['environment']; prepared = dest / 'fixture'; prepare(row['slug'], prepared, env.get('omlx_source'))
     q = qualification(cfg, row); qr = json.loads(q.read_text())
     if any(r['starter_sha256'] != starter_id(prepared) for r in qr):

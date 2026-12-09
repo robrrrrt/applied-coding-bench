@@ -13,11 +13,11 @@ Create the guests from the pinned images:
 ```sh
 python3.12 tools/provision.py linux --name acb-linux --results runs/setup/linux
 python3.12 tools/provision.py darwin --name acb-darwin --results runs/setup/darwin
-python3.12 tools/provision_catalog_tools.py linux --base acb-linux --name acb-linux-tools --results runs/setup/linux-tools
-python3.12 tools/provision_catalog_tools.py darwin --base acb-darwin --name acb-darwin-tools --results runs/setup/darwin-tools
 ```
 
-`acb-linux` and `acb-darwin` serve most fixtures; the `-tools` guests add compilers that a few fixtures need, and the catalog names them in those fixtures' overrides. Set `linux_base` and `darwin_base` in your configuration. Provisioning runs no inference.
+`acb-linux` and `acb-darwin` serve every fixture. Set `linux_base` and `darwin_base` in your configuration. Provisioning runs no inference.
+
+**Fixture tools.** F419 and F420 need CMake, Ninja and Go, which the base guests do not have. The bench downloads the pinned releases listed in [catalog-toolchains.json](../environment/catalog-toolchains.json) once into `~/.cache/applied-coding-bench/toolchains` (or `ACB_TOOLCHAIN_CACHE`), checks their hashes, and installs them into each disposable guest for those fixtures, through the guest channel, so the guest needs no network. Qualify these fixtures with `tools/qualify.py`, which takes the same arguments as `tools/preflight.py` and installs the tools first.
 
 If you already have guests under other names, rename them in place with `tart rename OLD NEW` rather than cloning them; a clone doubles their disk use.
 
@@ -49,7 +49,7 @@ Don't change global memory settings as part of setup. Choose a deployment that f
 
 | Item | Size | Kept |
 |---|---|---|
-| Guest bases (`~/.tart/vms`): `acb-linux`, `acb-darwin` and the two `-tools` guests | about 180 GiB together | Until you delete them; reused by every run |
+| Guest bases (`~/.tart/vms`): `acb-linux` and `acb-darwin` | about 90 GiB together | Until you delete them; reused by every run |
 | Model checkpoints | 10–60 GiB each | Wherever you keep them |
 | Disposable guests (`acb-<hex>`) | grow from a clone of a base | Deleted after each sample |
 | Managed oMLX runtime cache (`<results>/runtime/<model>/<id>/cache`) | can reach tens of GiB per run | Deleted automatically once that server has stopped |
@@ -58,7 +58,7 @@ Don't change global memory settings as part of setup. Choose a deployment that f
 
 Plan for the guest bases, your checkpoints and the peak cache of one run.
 
-**Failed guests.** When an sample or grade is interrupted, the bench saves diagnostics (guest state, host memory and the Tart log) in the sample's `diagnostics/` folder and then deletes the guest. To keep the guest for inspection, run with `--keep-failed-guests`; `tools/guest_diagnostics.py --show/--boot/--release ATTEMPT_DIR` then inspects or deletes it.
+**Failed guests.** When a sample or grade is interrupted, the bench saves diagnostics (guest state, host memory and the Tart log) in the sample's `diagnostics/` folder and then deletes the guest. To keep the guest for inspection, run with `--keep-failed-guests`; `tools/guest_diagnostics.py --show/--boot/--release ATTEMPT_DIR` then inspects or deletes it.
 
 **Caches.** `--keep-caches` keeps the managed runtime cache after the server stops, for investigation.
 
