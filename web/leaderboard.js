@@ -78,7 +78,7 @@ function barChart(rows, host) {
     for (const v of [lo, hi]) g.append(s('line', {x1: x(v), x2: x(v), y1: cy - 6, y2: cy + 6, class: 'whisker'}));
     g.append(s('text', {x: x(hi) + 8, y: cy + 5, class: 'value'}, pct(r.score)));
     g.append(s('rect', {x: 0, y: y - gap / 2, width: W, height: bar + gap, class: 'hit'}));
-    tooltip(g, [r.model.label, `Score ${pct(r.score)} (${r.k}/${r.n} samples passed)`, `95% range ${pct(lo)}–${pct(hi)}`, `${r.fixtures} fixtures`]);
+    tooltip(g, [r.model.label + (r.model.constrained_tool_calls ? ' (constrained tool calls)' : ''), `Score ${pct(r.score)} (${r.k}/${r.n} samples passed)`, `95% range ${pct(lo)}–${pct(hi)}`, `${r.fixtures} fixtures`]);
     svg.append(g);
   });
   host.append(svg);
@@ -124,7 +124,7 @@ function table(rows, byCat, host) {
     if (r.score !== last) {rank = i + 1; last = r.score;}
     const tr = h('tr');
     tr.append(h('td', String(rank), 'num'));
-    const name = h('td'); name.className = 'model'; name.append(h('div', r.model.label), h('div', r.model.deployment === 'local' ? 'Local (oMLX)' : r.model.deployment, 'muted')); tr.append(name);
+    const name = h('td'); name.className = 'model'; name.append(h('div', r.model.label), h('div', (r.model.deployment === 'local' ? 'Local (oMLX)' : r.model.deployment) + (r.model.constrained_tool_calls ? ' · constrained tool calls' : ''), 'muted')); tr.append(name);
     tr.append(h('td', pct(r.score), 'num strong'), h('td', `${pct(r.ci[0])}–${pct(r.ci[1])}`, 'num muted'));
     for (const c of Object.keys(CATEGORIES)) {const x = byCat[c].get(r.model.id); tr.append(h('td', x && x.score != null ? pct(x.score) : '—', 'num'));}
     tr.append(h('td', `${r.fixtures}`, 'num'), h('td', `${r.k}/${r.n} passed`, 'num'), h('td', compact(r.tokens), 'num'), h('td', duration(r.seconds), 'num'));

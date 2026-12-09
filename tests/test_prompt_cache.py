@@ -22,3 +22,17 @@ class PromptCache(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ConstrainedToolCalls(unittest.TestCase):
+    def test_model_definition_turns_it_on_and_default_keeps_it_off(self):
+        import server_config
+        pol = {'context_tokens': 1, 'max_output_tokens': 2, 'temperature': 0.6, 'top_p': 1, 'top_k': 20, 'thinking_tokens': None}
+        self.assertIs(server_config.expected_model(pol, 1, {})['constrained_tool_calls'], False)
+        want = server_config.expected_model(pol, 1, {}, True)
+        self.assertIs(want['constrained_tool_calls'], True)
+        self.assertIn('constrained_tool_calls', server_config.differences(want, {'constrained_tool_calls': False}))
+        self.assertNotIn('constrained_tool_calls', server_config.differences(want, {'constrained_tool_calls': True}))
+        off = server_config.expected_model(pol, 1, {})
+        self.assertNotIn('constrained_tool_calls', server_config.differences(off, {}))
+        self.assertIn('constrained_tool_calls', server_config.differences(off, {'constrained_tool_calls': True}))

@@ -80,6 +80,10 @@ def load_config(path):
             raise ValueError('Use api_key_env, never inline credentials')
         if not 0 < m.get('resident_fraction', 1) <= 1:
             raise ValueError('Resident fraction must be in (0,1]')
+        if type(m.get('constrained_tool_calls', False)) is not bool:
+            raise ValueError('constrained_tool_calls must be true or false')
+        if m.get('constrained_tool_calls') and m['backend'] == 'endpoint':
+            raise ValueError('constrained_tool_calls applies only to oMLX backends')
         if m['backend'] == 'endpoint':
             Endpoint(m['url'], m['model'], '', allow_remote=True, auth=m.get('auth', 'bearer'))
         elif m['backend'] == 'omlx':
@@ -151,7 +155,8 @@ def model_endpoint(model):
 
 def check_installed(model, policies, concurrency, configure):
     """Compare the running server with every configuration this selection needs, changing nothing."""
-    configuration = server_config.Configuration(model_endpoint(model), model.get('resident_fraction', 1), concurrency)
+    configuration = server_config.Configuration(model_endpoint(model), model.get('resident_fraction', 1), concurrency,
+                                                constrained_tool_calls=model.get('constrained_tool_calls', False))
     batches = {batch_key(p): p for p in policies}
     found = [(p, configuration.check(p)) for p in (batches.values() or [catalog.catalog()['defaults']])]
     differing = [(p, d) for p, d in found if d['server'] or d['model']]
@@ -254,10 +259,10 @@ def endpoint(model, dest, pol, keep_cache=False, configuration=None):
         from reserve_port import reserve
         from runtime_evidence import read_runtime_logs
         fraction = model.get('resident_fraction', 1)
-        with reserve(8000), fresh_server(Path(model['checkpoint']), fraction, dest, model['executable'], max_tokens=pol['max_output_tokens'], thinking_budget=pol['thinking_tokens'], keep_cache=keep_cache, concurrency=pol['concurrency']) as ep:
+        with reserve(8000), fresh_server(Path(model['checkpoint']), fraction, dest, model['executable'], max_tokens=pol['max_output_tokens'], thinking_budget=pol['thinking_tokens'], constrained_tool_calls=model.get('constrained_tool_calls', False), keep_cache=keep_cache, concurrency=pol['concurrency']) as ep:
             ep.request('/v1/models/' + quote(ep.model, safe='') + '/load', 'POST', timeout=900)
             # The same definition the installed server is held to.
-            server_config.Configuration(ep, fraction, pol['concurrency']).require(pol)
+            server_config.Configuration(ep, fraction, pol['concurrency'], constrained_tool_calls=model.get('constrained_tool_calls', False)).require(pol)
             settings = json.loads((dest / 'model_settings.json').read_text())['models'][ep.model]
             shape = json.loads((Path(model['checkpoint']) / 'config.json').read_text()); text = shape.get('text_config', shape)
             count = text.get('num_experts', text.get('num_local_experts'))
@@ -451,7 +456,8 @@ def deployment_receipt(model):
         cli = Path(model['app']) / 'Contents/MacOS/omlx-cli'
         return {'model': model['model'], 'app_sha256': deployment.app_fingerprint(cli),
                 'server_profile': deployment.environment()['server_profile'],
-                'resident_fraction': model.get('resident_fraction', 1)}
+                'resident_fraction': model.get('resident_fraction', 1),
+                'constrained_tool_calls': model.get('constrained_tool_calls', False)}
     return {'model': model['model'], 'revision': model.get('revision'),
             'qualification_sha256': sha(model['qualification']) if model.get('qualification') else None}
 
@@ -631,7 +637,8 @@ def main(argv=None):
                                 previous.admin.unload()
                     configuration = server_config.Configuration(
                         model_endpoint(model), model.get('resident_fraction', 1), a.concurrency, a.configure,
-                        record=a.results / f"previous-settings-{model['id']}-{time.time_ns()}.json")
+                        record=a.results / f"previous-settings-{model['id']}-{time.time_ns()}.json",
+                        constrained_tool_calls=model.get('constrained_tool_calls', False))
                     configurations.append(configuration)
                 batches = {}
                 for row in planned:

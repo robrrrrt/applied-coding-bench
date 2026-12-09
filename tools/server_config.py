@@ -45,8 +45,11 @@ def expected_server(concurrency):
     return {**environment()["server_profile"], "scheduler.max_concurrent_requests": concurrency}
 
 
-def expected_model(policy, fraction, entry):
-    """Required settings for one model under one fixture policy. `entry` is oMLX's model listing."""
+def expected_model(policy, fraction, entry, constrained_tool_calls=False):
+    """Required settings for one model under one fixture policy. `entry` is oMLX's model listing.
+
+    `constrained_tool_calls` comes from the model definition: on only for models whose native
+    tool-call format needs it to produce valid calls."""
     want = {key: False for key in OFF}
     want.update({key: None for key in UNSET})
     want.update(max_context_window=policy["context_tokens"], max_tokens=policy["max_output_tokens"],
@@ -54,6 +57,7 @@ def expected_model(policy, fraction, entry):
                 repetition_penalty=None, enable_thinking=True,
                 thinking_budget_enabled=policy.get("thinking_tokens") is not None,
                 moe_expert_offload_enabled=fraction < 1)
+    want["constrained_tool_calls"] = bool(constrained_tool_calls)
     if policy.get("thinking_tokens") is not None:
         want["thinking_budget_tokens"] = policy["thinking_tokens"]
     if fraction < 1:
@@ -71,8 +75,10 @@ def _path(value):
 
 
 def matches(key, want, have):
-    if key in OFF:
+    if key in OFF and want is False:
         return not have
+    if key in OFF:
+        return bool(have) == want
     if key == "trust_remote_code" or key == "thinking_budget_enabled" or key == "moe_expert_offload_enabled":
         return bool(have) == want
     if key == "repetition_penalty":
@@ -139,15 +145,16 @@ class Configuration:
     puts the previous values back when restore() is called.
     """
 
-    def __init__(self, endpoint, fraction, concurrency, mode=None, record=None, admin=None):
+    def __init__(self, endpoint, fraction, concurrency, mode=None, record=None, admin=None, constrained_tool_calls=False):
         self.admin = admin or Admin(endpoint)
         self.fraction, self.concurrency, self.mode, self.record = fraction, concurrency, mode, record
+        self.constrained_tool_calls = constrained_tool_calls
         self.original = {"server": {}, "model": {}}
 
     def check(self, policy):
         entry = self.admin.entry()
         server = differences(expected_server(self.concurrency), self.admin.server())
-        model = differences(expected_model(policy, self.fraction, entry), entry.get("settings") or {})
+        model = differences(expected_model(policy, self.fraction, entry, self.constrained_tool_calls), entry.get("settings") or {})
         return {"server": server, "model": model}
 
     @staticmethod

@@ -31,7 +31,8 @@ def trusted_code(checkpoint):
 
 
 @contextlib.contextmanager
-def fresh_server(checkpoint, fraction, base, cli, *, max_tokens=32768, thinking_budget=None, keep_cache=False, concurrency=1):
+def fresh_server(checkpoint, fraction, base, cli, *, max_tokens=32768, thinking_budget=None, keep_cache=False, concurrency=1,
+                 constrained_tool_calls=False):
     base.mkdir(parents=True, exist_ok=False, mode=0o700)
     storage.mark(base, "omlx-runtime")
     model = checkpoint.name
@@ -48,6 +49,7 @@ def fresh_server(checkpoint, fraction, base, cli, *, max_tokens=32768, thinking_
               "moe_expert_offload_enabled": fraction < 1, "moe_expert_offload_resident_fraction": fraction,
               "turboquant_kv_enabled": False, "moe_gate_up_fusion_enabled": False,
               "enable_thinking": True, "force_sampling": False}
+    policy["constrained_tool_calls"] = bool(constrained_tool_calls)
     if thinking_budget is not None:
         policy.update(thinking_budget_enabled=True, thinking_budget_tokens=thinking_budget)
     if trusted_code(checkpoint):

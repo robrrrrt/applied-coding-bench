@@ -120,7 +120,7 @@ def public_export(state):
     result={k:copy.deepcopy(state[k]) for k in ('schema','passes','internet_flag','fixtures') if k in state}
     result['models']=[]
     for m in state['models']:
-        row={k:copy.deepcopy(m[k]) for k in ('id','label','deployment','resident','experts','ple') if k in m}
+        row={k:copy.deepcopy(m[k]) for k in ('id','label','deployment','resident','experts','ple','constrained_tool_calls') if k in m}
         row['label']=label(m)
         result['models'].append(row)
     result['records']={}
@@ -148,6 +148,7 @@ def load_results(root=ROOT):
         state=json.loads(file.read_text()); sources.append(file.relative_to(root).as_posix())
         for m in state['models']:
             row={'id':m['id'],'label':label(m),'deployment':m.get('deployment','local')}
+            if m.get('constrained_tool_calls'):row['constrained_tool_calls']=True
             if m['id'] in models and row!=models[m['id']]:raise ValueError('Model ID describes different configurations: '+m['id'])
             models[m['id']]=row
         for key,r in state['records'].items():
