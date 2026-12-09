@@ -227,9 +227,8 @@ def cell(model,row,data):
 def build(root=ROOT):
     data=load_results(root); rows=fixtures(data)
     defaults=catalog()['defaults']
-    lines=['# Fixture catalog','','[Model results](results/README.md) · [Methodology](docs/methodology.md)','','## Defaults','', '| Parameter | Value |','|---|---|']
-    lines += [f'| `{k}` | `{json.dumps(v)}` |' for k,v in defaults.items()]
-    lines += ['', '## Groups', '']+[f'- [{title}](#'+re.sub(r'[^a-z0-9 -]','',title.lower()).replace(' ','-')+')' for title in TITLES.values()]
+    lines=['# Fixture catalog','','[Model results](results/README.md) · [Methodology](docs/methodology.md)']
+    lines += ['', '## Groups', '']+[f'- [{title}](#'+re.sub(r'[^a-z0-9 -]','',title.lower()).replace(' ','-')+')' for title in TITLES.values()]+['- [Defaults](#defaults)']
     lines += ['', 'Output budgets apply per request and include thinking. Mandatory offline settings override the CLI. Timing ranges cover completed answers or submissions, including failed grades; timeouts are separate outcomes. Local and cloud identify the inference deployment. Times do not include model startup or guest setup/grading. They are rough, indicative figures, not authoritative measurements.','']
     for group,title in TITLES.items():
         subset=[r for r in rows if r['group']==group]
@@ -242,6 +241,7 @@ def build(root=ROOT):
             lines += [f'| `{k}` | `{json.dumps(v)}` | '+('Yes' if k in r['overrides'] else '—')+' |' for k,v in r['parameters'].items() if k not in ('fixture_id','fixture_version','kind','group')]
             if r.get('source'):lines += ['', '**Reference:** '+r['source']]
             lines += ['',f'[Results](results/README.md) · [Run records](results/runs/)', '']
+    lines += ['## Defaults','','**Parameters**','','| Parameter | Value |','|---|---|']+[f'| `{k}` | `{json.dumps(v)}` |' for k,v in defaults.items()]
     (root/'FIXTURES.md').write_text('\n'.join(line.rstrip() for line in lines).rstrip()+'\n')
     score=['# Model results','','[Fixture catalog](../FIXTURES.md) · [Methodology](../docs/methodology.md) · [Comparison site](https://robrrrrt.github.io/applied-coding-bench/)','','Each cell shows the graded outcome. With several passes it shows how many passed, then each pass in order.','']
     for group,title in TITLES.items():
