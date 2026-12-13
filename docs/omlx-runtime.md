@@ -5,7 +5,7 @@ patches**. Unpatched upstream oMLX behaves differently in the ways listed
 below, so results from a stock build are not directly comparable for the
 configurations each patch affects.
 
-[Patch series](../environment/omlx-patches.patch) · [Apache 2.0 notice](../environment/OMLX-LICENSE) · [Pins](../environment/environment.json)
+[Patch series](../environment/omlx-patches.patch) · [Runtime epochs](campaigns.md#runtime-epochs) · [Apache 2.0 notice](../environment/OMLX-LICENSE) · [Pins](../environment/environment.json)
 
 ## Patches
 

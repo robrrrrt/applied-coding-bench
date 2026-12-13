@@ -33,7 +33,7 @@ The published local results were served by oMLX 0.8.5 with four local patches, t
 ## Documentation
 
 - [Environment setup](docs/environment.md), [model configuration](docs/configuration.md) and [oMLX runtime](docs/omlx-runtime.md)
-- [Evaluation methodology](docs/methodology.md) and [fixture authoring](docs/fixture-authoring.md)
+- [Evaluation methodology](docs/methodology.md), [running a campaign](docs/campaigns.md) and [fixture authoring](docs/fixture-authoring.md)
 - [Troubleshooting](docs/troubleshooting.md) and [publishing results](docs/publishing.md)
 - [Contributing](CONTRIBUTING.md) and [license](LICENSE)
 
