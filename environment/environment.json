@@ -115,6 +115,7 @@
       "openssh": "OpenSSH_10.5p1, LibreSSL 3.3.6"
     },
     "omlx": {
+      "epoch": "R2",
       "version": "0.8.6rc2+upstream.ac1c1889",
       "build": "4264",
       "bundled_python": "Python 3.11.18",

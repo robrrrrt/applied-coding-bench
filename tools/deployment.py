@@ -123,6 +123,22 @@ def source_pins():
             and (path.suffix in (".py", ".sh") or path.name in ("tart_author", "pinned_guest_tools"))}
 
 
+def runtime_epoch(omlx_cli):
+    """The pinned runtime epoch when the app is the pinned build, else `unpinned:<version>`.
+
+    The version string names the build (for example `0.8.6rc2+local.r2`); the full app
+    fingerprint is recorded separately in each deployment receipt.
+    """
+    contents = Path(omlx_cli).resolve().parents[1]
+    with (contents / "Info.plist").open("rb") as stream:
+        info = plistlib.load(stream)
+    found = f'{info["CFBundleShortVersionString"]} (build {info["CFBundleVersion"]})'
+    pinned = environment()["reference_runtime"]["omlx"]
+    if (pinned["version"], pinned["build"]) == (info["CFBundleShortVersionString"], info["CFBundleVersion"]):
+        return pinned["epoch"]
+    return "unpinned:" + found
+
+
 def app_fingerprint(omlx_cli):
     """Hash the whole installed oMLX app: launcher, native binary, backend and bundled packages."""
     contents = Path(omlx_cli).resolve().parents[1]

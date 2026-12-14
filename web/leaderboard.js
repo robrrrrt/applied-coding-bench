@@ -42,7 +42,7 @@ function build(data) {
   for (const r of data.records) {
     const f = fixtures.get(r.fixture_id);
     if (!f || r.fixture_version !== f.version || !counted(r)) continue;
-    const key = r.model_id + '|' + r.fixture_id;
+    const key = r.series + '|' + r.fixture_id;
     if (!cell.has(key)) cell.set(key, []);
     cell.get(key).push(r);
   }
@@ -159,10 +159,16 @@ window.renderLeaderboard = function (data) {
   const root = document.querySelector('#leaderboard'); if (!root) return;
   tip = h('div', undefined, 'tooltip'); tip.hidden = true; tip.setAttribute('role', 'tooltip'); document.body.append(tip);
   const {fixtures, cell} = build(data);
-  const cat = root.querySelector('#lb-category'), set = root.querySelector('#lb-set');
+  const cat = root.querySelector('#lb-category'), set = root.querySelector('#lb-set'), era = root.querySelector('#lb-epoch');
   for (const [id, title] of Object.entries(CATEGORIES)) {const o = h('option', title); o.value = id; cat.append(o);}
+  // Runtime epochs are not directly comparable, so the default view is the newest one with results.
+  const epochs = [...new Set(data.models.filter(m => m.epoch && [...cell.keys()].some(k => k.startsWith(m.id + '|'))).map(m => m.epoch))]
+    .sort((a, b) => b.localeCompare(a, undefined, {numeric: true}));
+  for (const e of epochs) {const o = h('option', 'oMLX runtime ' + e); o.value = e; era.append(o);}
+  const all = h('option', 'All epochs (not directly comparable)'); all.value = ''; era.append(all);
+  era.value = epochs[0] || '';
   const draw = () => {
-    const models = data.models.filter(m => [...cell.keys()].some(k => k.startsWith(m.id + '|')));
+    const models = data.models.filter(m => (!era.value || !m.epoch || m.epoch === era.value) && [...cell.keys()].some(k => k.startsWith(m.id + '|')));
     const inCat = c => [...fixtures.values()].filter(f => !c || category(f) === c).map(f => f.id).sort();
     const common = ids => ids.filter(id => models.every(m => cell.has(m.id + '|' + id)));
     const any = ids => ids.filter(id => models.some(m => cell.has(m.id + '|' + id)));
@@ -179,6 +185,6 @@ window.renderLeaderboard = function (data) {
     if (rows.length) {barChart(rows, root.querySelector('#lb-bars')); scatter(rows, root.querySelector('#lb-scatter')); table(rows, byCat, root.querySelector('#lb-table'));}
     grid(rows.length ? rows.map(r => r.model) : models, allIds, fixtures, cell, root.querySelector('#lb-grid'));
   };
-  cat.addEventListener('input', draw); set.addEventListener('input', draw); draw();
+  for (const control of [cat, set, era]) control.addEventListener('input', draw); draw();
 };
 })();

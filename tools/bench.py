@@ -40,6 +40,9 @@ STANDARD_CONTROLS = ('context_tokens', 'max_output_tokens', 'thinking_tokens', '
 # or request controls that would otherwise share one loaded model under different definitions.
 BATCH_KEYS = ('context_tokens', 'max_output_tokens', 'thinking_tokens', 'thinking_mode', 'effort',
               'temperature', 'top_p', 'top_k', 'mtp', 'kv_compression', 'ple_placement')
+# The only controls a named profile may change on the oMLX backends: requests carry them and the
+# server settings are checked against them. Other controls change what the server loads.
+SAMPLING_CONTROLS = ('temperature', 'top_p', 'top_k')
 SKIPPED = {'outcome': 'skipped', 'completed': False, 'passed': False}
 
 
@@ -88,14 +91,14 @@ def load_config(path):
             Endpoint(m['url'], m['model'], '', allow_remote=True, auth=m.get('auth', 'bearer'))
         elif m['backend'] == 'omlx':
             m['checkpoint'] = resolve(base, m['checkpoint']); m['executable'] = resolve(base, m['executable'])
-            if overrides:
-                raise ValueError('Managed oMLX uses standard runtime controls; use an endpoint for custom controls')
+            if set(overrides) - set(SAMPLING_CONTROLS):
+                raise ValueError('Managed oMLX profiles may change only temperature, top_p and top_k; use an endpoint for other controls')
         else:
             Endpoint(m['url'], m['model'], '', auth=m.get('auth', 'bearer'))
             m['app'] = resolve(base, m.get('app', INSTALLED_APP))
             m['base_path'] = resolve(base, m.get('base_path', '~/.omlx'))
-            if overrides:
-                raise ValueError('The installed oMLX backend checks the standard controls; use an endpoint for custom controls')
+            if set(overrides) - set(SAMPLING_CONTROLS):
+                raise ValueError('Installed oMLX profiles may change only temperature, top_p and top_k; use an endpoint for other controls')
         if m.get('qualification'):
             m['qualification'] = resolve(base, m['qualification'])
     env = cfg.setdefault('environment', {})
@@ -259,7 +262,8 @@ def endpoint(model, dest, pol, keep_cache=False, configuration=None):
         from reserve_port import reserve
         from runtime_evidence import read_runtime_logs
         fraction = model.get('resident_fraction', 1)
-        with reserve(8000), fresh_server(Path(model['checkpoint']), fraction, dest, model['executable'], max_tokens=pol['max_output_tokens'], thinking_budget=pol['thinking_tokens'], constrained_tool_calls=model.get('constrained_tool_calls', False), keep_cache=keep_cache, concurrency=pol['concurrency']) as ep:
+        with reserve(8000), fresh_server(Path(model['checkpoint']), fraction, dest, model['executable'], max_tokens=pol['max_output_tokens'], thinking_budget=pol['thinking_tokens'], constrained_tool_calls=model.get('constrained_tool_calls', False), keep_cache=keep_cache, concurrency=pol['concurrency'],
+                                                temperature=pol['temperature'], top_p=pol['top_p'], top_k=pol['top_k']) as ep:
             ep.request('/v1/models/' + quote(ep.model, safe='') + '/load', 'POST', timeout=900)
             # The same definition the installed server is held to.
             server_config.Configuration(ep, fraction, pol['concurrency'], constrained_tool_calls=model.get('constrained_tool_calls', False)).require(pol)
@@ -446,6 +450,14 @@ def same_fixture(a, b):
     return strip(a) == strip(b)
 
 
+def runtime_epoch(model):
+    """The oMLX runtime epoch a model's samples belong to; None for other inference servers."""
+    if model['backend'] == 'endpoint':
+        return None
+    cli = model['executable'] if model['backend'] == 'omlx' else Path(model['app']) / 'Contents/MacOS/omlx-cli'
+    return deployment.runtime_epoch(cli)
+
+
 def deployment_receipt(model):
     if model['backend'] == 'omlx':
         return {'weights': deployment.model_files(Path(model['checkpoint'])), 'executable_sha256': sha(model['executable']),
@@ -607,12 +619,17 @@ def main(argv=None):
             if model_id in pins and pins[model_id] != receipt:
                 raise ValueError('Deployment changed; use a fresh result directory')
             pins[model_id] = receipt
+        epochs = {m['id']: runtime_epoch(m) for m in cfg['models']}
+        for model_id, epoch in epochs.items():
+            if epoch and epoch.startswith('unpinned:'):
+                print(f'{model_id}: oMLX {epoch[9:]} is not the pinned runtime; samples are recorded as epoch {epoch}', flush=True)
         writing = threading.Lock()
 
         def save_result(model, row, attempt, key, result, persist=False):
             result.update(profile=cfg['profile'], controller_lock_sha256=state['controller_sha256'],
                           environment_sha256=sha(cfg['environment']['lock']) if cfg['environment'].get('lock') and Path(cfg['environment']['lock']).exists() else None,
-                          model_id=model['id'], fixture_id=row['id'], fixture_version=row['version'], pass_number=attempt, policy=row['policy'])
+                          model_id=model['id'], fixture_id=row['id'], fixture_version=row['version'], pass_number=attempt, policy=row['policy'],
+                          epoch=epochs[model['id']])
             result['pass'] = attempt
             result['deployment_sha256'] = catalog.policy_id(receipts[model['id']])
             with writing:
@@ -622,9 +639,8 @@ def main(argv=None):
 
         published = set()
         if a.skip_published:
-            from public_site import load_results
-            published = {(r['record']['model_id'], r['record']['fixture_id'], r['record']['fixture_version'], r['record'].get('pass', 1))
-                         for r in load_results()['records']}
+            from public_site import load_results, sample_identity
+            published = {sample_identity(r['record']) for r in load_results()['records']}
         configurations = []
         try:
             for model in cfg['models']:
@@ -644,7 +660,8 @@ def main(argv=None):
                 for row in planned:
                     for attempt in range(1, a.passes + 1):
                         key = f"{model['id']}/F{row['id']}-v{row['version']}/pass-{attempt:03}"
-                        if key in state['records'] or (model['id'], row['id'], row['version'], attempt) in published:
+                        if key in state['records'] or (model['id'], row['id'], row['version'], attempt,
+                                                       epochs[model['id']], cfg['profile']['name']) in published:
                             continue
                         if row['status'] == 'blocked':
                             save_result(model, row, attempt, key, dict(SKIPPED)); continue

@@ -32,7 +32,7 @@ def trusted_code(checkpoint):
 
 @contextlib.contextmanager
 def fresh_server(checkpoint, fraction, base, cli, *, max_tokens=32768, thinking_budget=None, keep_cache=False, concurrency=1,
-                 constrained_tool_calls=False):
+                 constrained_tool_calls=False, temperature=0.6, top_p=0.95, top_k=20):
     base.mkdir(parents=True, exist_ok=False, mode=0o700)
     storage.mark(base, "omlx-runtime")
     model = checkpoint.name
@@ -44,8 +44,8 @@ def fresh_server(checkpoint, fraction, base, cli, *, max_tokens=32768, thinking_
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     secret = secrets.token_hex(32)
-    policy = {"max_context_window": WINDOW, "max_tokens": max_tokens, "temperature": 0.6,
-              "top_p": 0.95, "top_k": 20, "mtp_enabled": False, "vlm_mtp_enabled": False,
+    policy = {"max_context_window": WINDOW, "max_tokens": max_tokens, "temperature": temperature,
+              "top_p": top_p, "top_k": top_k, "mtp_enabled": False, "vlm_mtp_enabled": False,
               "moe_expert_offload_enabled": fraction < 1, "moe_expert_offload_resident_fraction": fraction,
               "turboquant_kv_enabled": False, "moe_gate_up_fusion_enabled": False,
               "enable_thinking": True, "force_sampling": False}
@@ -66,7 +66,7 @@ def fresh_server(checkpoint, fraction, base, cli, *, max_tokens=32768, thinking_
               "memory": {"prefill_memory_guard": profile["memory.prefill_memory_guard"],
                          "memory_guard_tier": profile["memory.memory_guard_tier"]},
               "sampling": {"max_context_window": WINDOW, "max_tokens": max_tokens,
-                           "temperature": 0.6, "top_p": 0.95, "top_k": 20}}
+                           "temperature": temperature, "top_p": top_p, "top_k": top_k}}
     write_json(base / "settings.json", config)
     endpoint = Endpoint(f"http://127.0.0.1:{port}", model, secret)
     cmd = [cli, "serve", "--base-path", str(base), "--model-dir", str(weights),

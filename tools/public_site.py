@@ -125,7 +125,7 @@ def public_export(state):
         result['models'].append(row)
     result['records']={}
     for key,r in state['records'].items():
-        row={k:copy.deepcopy(r[k]) for k in ('model_id','fixture_id','fixture_version','pass','passed','outcome','completed','policy','source_sha256','environment_sha256','controller_lock_sha256','machine_seconds','prompt_cache_cleared','grades','grade','profile','deployment_sha256') if k in r}
+        row={k:copy.deepcopy(r[k]) for k in ('model_id','fixture_id','fixture_version','pass','passed','outcome','completed','policy','source_sha256','environment_sha256','controller_lock_sha256','machine_seconds','prompt_cache_cleared','grades','grade','profile','deployment_sha256','epoch') if k in r}
         row['attempt']={k:v for k,v in r.get('attempt',{}).items() if k in ('author_seconds','setup_seconds','capture_and_teardown_seconds','patch_sha256','starter_sha256','platform','outcome','usage')}
         row['limits']={k:r.get('limits',{}).get(k,0) for k in ('total_limit_hits','thinking_limit_hits')}
         row['limits'].update({k:r['limits'][k] for k in ('thinking_tokens','thinking_source','budget_hit') if k in r.get('limits',{})})
@@ -142,6 +142,26 @@ def label(model):
     return f'{name}, {weights}{residency}'
 
 
+def epoch_of(r):
+    """Runtime epoch of a sample. Records written before epochs were recorded all came from oMLX R1."""
+    return r['epoch'] if 'epoch' in r else 'R1'
+
+
+def profile_of(r):
+    return (r.get('profile') or {}).get('name','standard')
+
+
+def sample_identity(r):
+    """Samples from different runtime epochs or profiles are different samples, never duplicates."""
+    return (r['model_id'],r['fixture_id'],r['fixture_version'],r.get('pass',1),epoch_of(r),profile_of(r))
+
+
+def series_of(r):
+    """One results row per model, runtime epoch and profile."""
+    s=r['model_id']+('@'+epoch_of(r) if epoch_of(r) else '')
+    return s if profile_of(r)=='standard' else s+'+'+profile_of(r)
+
+
 def load_results(root=ROOT):
     models={}; records={}; sources=[]
     for file in sorted((root/'results/runs').glob('*/fixture-results.json')):
@@ -153,11 +173,20 @@ def load_results(root=ROOT):
             models[m['id']]=row
         for key,r in state['records'].items():
             # Same preserved evidence referenced by two exports is one attempt.
-            identity=(r['model_id'],r['fixture_id'],r['fixture_version'],r.get('pass',1))
+            identity=sample_identity(r)
             if identity in records and records[identity]['record']!=r:
                 raise ValueError('Conflicting sample identity: '+str(identity))
-            records[identity]={'record':r,'source':file.relative_to(root).as_posix()}
-    return {'models':list(models.values()),'records':list(records.values()),'sources':sources}
+            records[identity]={'record':r,'source':file.relative_to(root).as_posix(),'series':series_of(r)}
+    series={}
+    for item in records.values():
+        r=item['record']
+        if item['series'] in series:continue
+        base=models[r['model_id']]; epoch=epoch_of(r); profile=profile_of(r)
+        suffix=(' · '+epoch if epoch else '')+('' if profile=='standard' else ' · '+profile)
+        series[item['series']]=dict(base,id=item['series'],model_id=r['model_id'],label=base['label']+suffix,epoch=epoch,profile=profile)
+    order=list(models)
+    rows=sorted(series.values(),key=lambda s:(order.index(s['model_id']),s['epoch'] or '',s['profile']!='standard',s['profile']))
+    return {'models':rows,'records':list(records.values()),'sources':sources}
 
 
 def duration(seconds):
@@ -169,7 +198,7 @@ def times(row,data,deployment):
     for item in data['records']:
         r=item['record']
         if (r['fixture_id'],r['fixture_version'])!=(row['id'],row['version']):continue
-        if not r.get('completed') or models[r['model_id']]['deployment']!=deployment:continue
+        if not r.get('completed') or models[item['series']]['deployment']!=deployment:continue
         sec=r.get('attempt',{}).get('author_seconds',r.get('grade',{}).get('seconds'))
         if sec is not None:values.append(sec);together.add(r.get('policy',{}).get('concurrency',1))
     if not values:return 'Not yet measured'
@@ -216,7 +245,7 @@ def outcome(r):
 
 
 def cell(model,row,data):
-    items=[x['record'] for x in data['records'] if x['record']['model_id']==model['id'] and x['record']['fixture_id']==row['id'] and x['record']['fixture_version']==row['version']]
+    items=[x['record'] for x in data['records'] if x['series']==model['id'] and x['record']['fixture_id']==row['id'] and x['record']['fixture_version']==row['version']]
     if not items:return 'Unavailable' if row['status']=='blocked' else 'Not run'
     items.sort(key=lambda r:r.get('pass',1))
     if len(items)==1:return outcome(items[0])
@@ -243,7 +272,7 @@ def build(root=ROOT):
             lines += ['',f'[Results](results/README.md) · [Run records](results/runs/)', '']
     lines += ['## Defaults','','**Parameters**','','| Parameter | Value |','|---|---|']+[f'| `{k}` | `{json.dumps(v)}` |' for k,v in defaults.items()]
     (root/'FIXTURES.md').write_text('\n'.join(line.rstrip() for line in lines).rstrip()+'\n')
-    score=['# Model results','','[Fixture catalog](../FIXTURES.md) · [Methodology](../docs/methodology.md) · [Comparison site](https://robrrrrt.github.io/applied-coding-bench/)','','Each cell shows the graded outcome. With several passes it shows how many passed, then each pass in order.','']
+    score=['# Model results','','[Fixture catalog](../FIXTURES.md) · [Methodology](../docs/methodology.md) · [Comparison site](https://robrrrrt.github.io/applied-coding-bench/)','','Each cell shows the graded outcome. With several passes it shows how many passed, then each pass in order.','','Each row is one model under one [oMLX runtime epoch](../docs/omlx-runtime.md) (R1, R2, …) and, when it is not the standard profile, one named profile. Rows from different epochs are not directly comparable until a bridge run says so; see [Runtime epochs](../docs/campaigns.md#runtime-epochs).','']
     for group,title in TITLES.items():
         subset=[r for r in rows if r['group']==group]
         score += ['## '+title,'', '<details><summary>Show fixtures and model results</summary>','']
@@ -258,7 +287,7 @@ def build(root=ROOT):
     # One canonical site data source, without raw reasoning or connection data.
     safe_records=[]
     for item in data['records']:
-        r=item['record']; safe=public_export({'schema':1,'models':[],'records':{'r':r}})['records']['r'];safe['source']=item['source'];safe_records.append(safe)
+        r=item['record']; safe=public_export({'schema':1,'models':[],'records':{'r':r}})['records']['r'];safe['source']=item['source'];safe['series']=item['series'];safe['epoch']=epoch_of(r);safe_records.append(safe)
     payload={'schema':1,'models':data['models'],'fixtures':rows,'groups':TITLES,'group_order':list(TITLES),'records':safe_records}
     dump(root/'results/index.json',payload)
     site=root/'site';site.mkdir(exist_ok=True);dump(site/'data.json',payload)

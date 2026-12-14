@@ -86,7 +86,9 @@ Requests share the model's throughput, so each one is slower than when run alone
 
 ## Profiles
 
-The `standard` profile uses the catalog defaults. To change controls, give the profile another name, list changed settings in `overrides`, and list settings the server cannot enforce in `unverified_controls`. Endpoint models reference a qualification receipt that states the enforced controls and the evidence for them; HTTP acceptance alone does not show that a server enforces a hard thinking limit. The `installed` and `omlx` backends support only the standard controls.
+The `standard` profile uses the catalog defaults. To change controls, give the profile another name, list changed settings in `overrides`, and list settings the server cannot enforce in `unverified_controls`. Endpoint models reference a qualification receipt that states the enforced controls and the evidence for them; HTTP acceptance alone does not show that a server enforces a hard thinking limit. With the `installed` and `omlx` backends a named profile may change only `temperature`, `top_p` and `top_k`; the bench writes them into the server settings and checks them before each batch. Use an endpoint for other changed controls.
+
+Each sample records its profile and, for the oMLX backends, its runtime epoch. Samples that differ in either are separate rows in the results and are never treated as duplicates, so `--skip-published` adds only passes that the same model, epoch and profile do not have yet.
 
 Fixture overrides apply after profile defaults. Offline fixtures cannot be made online. The bench configures no model substitutions or provider fallbacks.
 

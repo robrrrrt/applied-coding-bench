@@ -15,7 +15,7 @@ A sample's outcome depends on more than the checkpoint:
 | Controls | context, output and thinking budgets, sampling, deadline, internet | see [Controls](methodology.md#controls) |
 | Host | Mac model, memory, wired GPU limit | speed, and whether a model fits without offload |
 
-Each record already identifies most of these: `deployment_sha256` (the model's deployment receipt), `environment_sha256` (the environment lock), `controller_lock_sha256`, `profile` and `prompt_cache_cleared`. [environment.json](../environment/environment.json) pins the reference runtime, its oMLX source and patches, the inference packages, the guests and the host.
+Each record already identifies most of these: `deployment_sha256` (the model's deployment receipt), `environment_sha256` (the environment lock), `controller_lock_sha256`, `profile`, `epoch` and `prompt_cache_cleared`. [environment.json](../environment/environment.json) pins the reference runtime, its oMLX source and patches, the inference packages, the guests and the host.
 
 ## Runtime epochs
 
@@ -25,7 +25,9 @@ Call one exact serving stack a **runtime epoch**:
 - the inference package versions and built binary hashes;
 - the Claude Code version and the guest images.
 
-Give each epoch a short name (R1, R2 and so on) and record it in [oMLX runtime](omlx-runtime.md), with a patch table that says which configurations each patch affects.
+Give each epoch a short name (R1, R2 and so on) and record it in [oMLX runtime](omlx-runtime.md), with a patch table that says which configurations each patch affects. Set the same name as `reference_runtime.omlx.epoch` in [environment.json](../environment/environment.json).
+
+The bench records the epoch on every oMLX sample. When the app's version and build match the pinned ones it writes the pinned name; otherwise it writes `unpinned:<version> (build <n>)` and says so at the start of the run. Records from before epochs were recorded count as R1. Endpoint models record no epoch.
 
 Rules:
 
@@ -33,7 +35,7 @@ Rules:
    - Build the runtime from source with `tools/omlx_build.py`, so it can be rebuilt exactly later.
    - Don't update oMLX, MLX, Claude Code or the guests while the campaign runs.
    - An app that updates itself, or that you also use for daily work, is not a pin.
-2. **One epoch per run folder.** Until the scorecard separates epochs itself, keep each epoch's results in their own run folder, and name the epoch in model labels when rows from different epochs appear together.
+2. **One epoch per run folder.** The results tables show one row per model and epoch (and per profile, when it is not `standard`), and the site's leaderboard shows one epoch at a time. Still keep each epoch's results in their own run folder, so each folder describes one serving stack.
 3. **Compare within an epoch.** Results from different epochs are not comparable until a bridge (below) shows that they are.
 4. **Never overwrite older results.** They stay published with their epoch. A model re-run in a new epoch gets a new row.
 5. **A forced change starts a new epoch.** If a bug forces a runtime change mid-campaign, finish or stop the current epoch, define the next one and bridge.

@@ -4032,33 +4032,51 @@
   "models": [
     {
       "deployment": "local",
-      "id": "qwen38-oq2h-full",
-      "label": "Qwen 3.8 Flash Next (REAP-288), oQ2h, 288/288 resident"
+      "epoch": "R1",
+      "id": "qwen38-oq2h-full@R1",
+      "label": "Qwen 3.8 Flash Next (REAP-288), oQ2h, 288/288 resident \u00b7 R1",
+      "model_id": "qwen38-oq2h-full",
+      "profile": "standard"
     },
     {
       "deployment": "local",
-      "id": "qwen38-oq2h-60",
-      "label": "Qwen 3.8 Flash Next (REAP-288), oQ2h, 172/288 resident"
+      "epoch": "R1",
+      "id": "qwen38-oq2h-60@R1",
+      "label": "Qwen 3.8 Flash Next (REAP-288), oQ2h, 172/288 resident \u00b7 R1",
+      "model_id": "qwen38-oq2h-60",
+      "profile": "standard"
     },
     {
       "deployment": "local",
-      "id": "qwen38-mlx4-60",
-      "label": "Qwen 3.8 Flash Next (REAP-288), MLX 4-bit, 172/288 resident"
+      "epoch": "R1",
+      "id": "qwen38-mlx4-60@R1",
+      "label": "Qwen 3.8 Flash Next (REAP-288), MLX 4-bit, 172/288 resident \u00b7 R1",
+      "model_id": "qwen38-mlx4-60",
+      "profile": "standard"
     },
     {
       "deployment": "local",
-      "id": "gptoss20b",
-      "label": "OpenAI GPT-OSS 20B, MXFP4, 32/32 resident"
+      "epoch": "R1",
+      "id": "gptoss20b@R1",
+      "label": "OpenAI GPT-OSS 20B, MXFP4, 32/32 resident \u00b7 R1",
+      "model_id": "gptoss20b",
+      "profile": "standard"
     },
     {
       "deployment": "local",
-      "id": "qwen4-oq5h",
-      "label": "Qwen 4 35B-A3B, oQ5h, 256/256 resident"
+      "epoch": "R1",
+      "id": "qwen4-oq5h@R1",
+      "label": "Qwen 4 35B-A3B, oQ5h, 256/256 resident \u00b7 R1",
+      "model_id": "qwen4-oq5h",
+      "profile": "standard"
     },
     {
       "deployment": "local",
-      "id": "qwen36-oq5h",
-      "label": "Qwen 3.6 35B-A3B, oQ5h, 256/256 resident"
+      "epoch": "R1",
+      "id": "qwen36-oq5h@R1",
+      "label": "Qwen 3.6 35B-A3B, oQ5h, 256/256 resident \u00b7 R1",
+      "model_id": "qwen36-oq5h",
+      "profile": "standard"
     }
   ],
   "records": [
@@ -4095,6 +4113,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "001",
       "fixture_version": 1,
       "grades": {
@@ -4168,6 +4187,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "ce4fbaac88b5c4f3449404f08c3b78c298c31933d3a0b39563776e9b9f068828"
     },
@@ -4204,6 +4224,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "002",
       "fixture_version": 1,
       "grades": {
@@ -4293,6 +4314,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "8240d5bae68c6082efe7e29ec2f33df3380475f09bd8e86ce289102529541df4"
     },
@@ -4329,6 +4351,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "003",
       "fixture_version": 1,
       "grades": {
@@ -4437,6 +4460,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "6a7bf0191c345826e46f48d726afd4921454a22f95b82047a8ed71a4ce08de35"
     },
@@ -4473,6 +4497,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "004",
       "fixture_version": 1,
       "grades": {
@@ -4559,6 +4584,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "c461778beaaa9906679d40a74cce00219615b3d126a11357510200119d82f8bd"
     },
@@ -4595,6 +4621,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "005",
       "fixture_version": 1,
       "grades": {
@@ -4681,6 +4708,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "886b4c0d9b6efc70a858995e24fa45f9ce33c6c86833926ed550b4e68926d705"
     },
@@ -4717,6 +4745,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "006",
       "fixture_version": 1,
       "grades": {
@@ -4811,6 +4840,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "32494eb8b4bdcea5f683407528a894e50ac33240ff9dcee82047edd9fa2523a4"
     },
@@ -4822,6 +4852,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "101",
       "fixture_version": 1,
       "grade": {
@@ -4887,6 +4918,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "7d736e47adb1c176a9d23801fb51002d3b3cab7772e90d596687fa76b5341ee5"
     },
@@ -4898,6 +4930,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "102",
       "fixture_version": 1,
       "grade": {
@@ -4963,6 +4996,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "848cd9d8d991eadd5b0c4781ceccfb3b07aeadf4ec8ae9a33a78b1b74e7a4483"
     },
@@ -4999,6 +5033,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "001",
       "fixture_version": 1,
       "grades": {
@@ -5073,6 +5108,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "ffc639d88737beb8557a4b1978cd7e57f13177728d4d0eb204ffc9b85a6e3053"
     },
@@ -5109,6 +5145,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "002",
       "fixture_version": 1,
       "grades": {
@@ -5202,6 +5239,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "92080b5a9677c8e7823232dd4f6d0940e4c0aea9cd9db19e93474d2a231b4fae"
     },
@@ -5238,6 +5276,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "003",
       "fixture_version": 1,
       "grades": {
@@ -5346,6 +5385,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "d6eeb53b33ad22f784f83329bb97a4083fa840292fdf6496f63a294726c08996"
     },
@@ -5382,6 +5422,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "004",
       "fixture_version": 1,
       "grades": {
@@ -5468,6 +5509,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "0e476dacfaf72902dd3eeb3812ac6bdc5f8cf7e4296a891c10b436f493cd5895"
     },
@@ -5504,6 +5546,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "005",
       "fixture_version": 1,
       "grades": {
@@ -5590,6 +5633,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "cac3a3ca65b142051b835abe3a361cf60e67c0fc387f10cba1448aa0d03636c6"
     },
@@ -5626,6 +5670,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "006",
       "fixture_version": 1,
       "grades": {
@@ -5712,6 +5757,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "4b2c7327062c1600c5686e639d479330fd531e73d5bd478d28782529b7263580"
     },
@@ -5723,6 +5769,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "101",
       "fixture_version": 1,
       "grade": {
@@ -5788,6 +5835,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "b725a0d375e4018f5f5cca42007518266c90906d3506535a7f151fea576c1c2d"
     },
@@ -5799,6 +5847,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "102",
       "fixture_version": 1,
       "grade": {
@@ -5864,6 +5913,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "5ae7f90e3d96183151346bfacbf6290b3d3aed31073894ef92c71dd512c915ce"
     },
@@ -5900,6 +5950,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "001",
       "fixture_version": 1,
       "grades": {
@@ -5973,6 +6024,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "5338f42b46d441270ca43b4131feafd0422c42058b928c2b8abf4a445c9ed831"
     },
@@ -6009,6 +6061,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "002",
       "fixture_version": 1,
       "grades": {
@@ -6081,6 +6134,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "0e4e01a7cca9fdd9f61b9918930c0a2bafa90a0992d2a04f5cda7e94dad89221"
     },
@@ -6117,6 +6171,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "003",
       "fixture_version": 1,
       "grades": {
@@ -6225,6 +6280,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "ed86cc03f5e4250d1741a3ac6a26a436bf35908fa2cc0ffe67574d1c4415d66c"
     },
@@ -6261,6 +6317,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "004",
       "fixture_version": 1,
       "grades": {
@@ -6347,6 +6404,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "292f76e94deb4e85e19dea36d7da341f7f4be96629c10c69ad23f24de1923a81"
     },
@@ -6383,6 +6441,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "005",
       "fixture_version": 1,
       "grades": {
@@ -6469,6 +6528,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "3faf0876f09398b07626aee2b7d53cb49a8dd54f3716e28e18e65d504bde7d4d"
     },
@@ -6505,6 +6565,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "006",
       "fixture_version": 1,
       "grades": {
@@ -6591,6 +6652,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "55109e32182885b01749d8d392633ba05abdfe5055d5bf02e5dec4030003ae01"
     },
@@ -6602,6 +6664,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "101",
       "fixture_version": 1,
       "grade": {
@@ -6667,6 +6730,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "2b05723af49039f4b94253a3cf0fa5d54d7a2c853a7571a6fe649386a3d8faec"
     },
@@ -6678,6 +6742,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "102",
       "fixture_version": 1,
       "grade": {
@@ -6743,6 +6808,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "2d5bac5c9105a0c5a2cecdbc0c4d8c8c1bbd7f87fa14ea3ae621565f381e5518"
     },
@@ -6779,6 +6845,7 @@
         }
       },
       "completed": false,
+      "epoch": "R1",
       "fixture_id": "001",
       "fixture_version": 1,
       "grades": {
@@ -6822,6 +6889,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "c00d66a2cf78e351f77484710e5f254bdfbe2c412f20063238f0dac5c90794eb"
     },
@@ -6858,6 +6926,7 @@
         }
       },
       "completed": false,
+      "epoch": "R1",
       "fixture_id": "002",
       "fixture_version": 1,
       "grades": {
@@ -6947,6 +7016,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "49af907fc3e5f4a50241ec7148498d92cb38f414e23d590c8b0abb5a24b34430"
     },
@@ -6961,6 +7031,7 @@
         "starter_sha256": "e44747e60fe24a228fc5e9fd3e4f5e7f169f2ec21fe87abe878ddf8dbf108d49"
       },
       "completed": false,
+      "epoch": "R1",
       "fixture_id": "003",
       "fixture_version": 1,
       "grades": {
@@ -7002,6 +7073,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "583e78d9b353ed625212e9c9c8f143478cd781b6578f3528947610f0f9c07d3a"
     },
@@ -7038,6 +7110,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "004",
       "fixture_version": 1,
       "grades": {
@@ -7124,6 +7197,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "0dd70db08abcae3b12368b10fbf72d217c62b8d4e062f530c6cd6b6c75979aee"
     },
@@ -7160,6 +7234,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "005",
       "fixture_version": 1,
       "grades": {
@@ -7246,6 +7321,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "cf87af1b8409f52b98d0d33447b20f1db537600602aedab52602bf0a4cad54a5"
     },
@@ -7282,6 +7358,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "006",
       "fixture_version": 1,
       "grades": {
@@ -7368,6 +7445,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "5448b58580a2b6e06eeab92397167518dcfce9928881b61a87068a8709298adc"
     },
@@ -7379,6 +7457,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "101",
       "fixture_version": 1,
       "grade": {
@@ -7444,6 +7523,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "11bb0208a8014862f7f62fb2444f3c6fb88b3d75102d6a8b1c44630ccf5b7bc1"
     },
@@ -7455,6 +7535,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "102",
       "fixture_version": 1,
       "grade": {
@@ -7520,6 +7601,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "85a1874eeb11267244ace0228e034b81cd087aa0694938e10b4bde4bf352c6d0"
     },
@@ -7556,6 +7638,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "001",
       "fixture_version": 1,
       "grades": {
@@ -7629,6 +7712,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "1bca85c5a7a9d386607304fc1267a460e49a7e624d41874c87b6f963629c061a"
     },
@@ -7665,6 +7749,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "002",
       "fixture_version": 1,
       "grades": {
@@ -7737,6 +7822,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "e55a0c103caf57e060b3bd72ea5b8b1b12030279d0c05ecd119806df08f6acc6"
     },
@@ -7751,6 +7837,7 @@
         "starter_sha256": "e44747e60fe24a228fc5e9fd3e4f5e7f169f2ec21fe87abe878ddf8dbf108d49"
       },
       "completed": false,
+      "epoch": "R1",
       "fixture_id": "003",
       "fixture_version": 1,
       "grades": {
@@ -7792,6 +7879,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "bbeea168bfeecc1701280f657fea4ccb145c19800b4f544be3c71b929a7c0388"
     },
@@ -7828,6 +7916,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "004",
       "fixture_version": 1,
       "grades": {
@@ -7914,6 +8003,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "dc14face67b3cdd91055ce4e79200c5536917af5a33cb4b8ef80343d859e8d52"
     },
@@ -7950,6 +8040,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "005",
       "fixture_version": 1,
       "grades": {
@@ -8036,6 +8127,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "a3899fed19a8bb6805d6d7d54c53a8f03693c7247a78f3c6f15ce79caea9be06"
     },
@@ -8072,6 +8164,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "006",
       "fixture_version": 1,
       "grades": {
@@ -8158,6 +8251,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "867fe1b74f35e167b81ce76cb95c1c5f0efd299c371bac45005231f67696a485"
     },
@@ -8169,6 +8263,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "101",
       "fixture_version": 1,
       "grade": {
@@ -8234,6 +8329,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "49436154759ee42770bff46bc8afd00cae47a5f7b522aaa978a66fd84bd18802"
     },
@@ -8245,6 +8341,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "102",
       "fixture_version": 1,
       "grade": {
@@ -8310,6 +8407,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "e495b2933a60ade489bcd030bbcec56fbbd2560dcb7c81fd8948fac8ed60331e"
     },
@@ -8324,6 +8422,7 @@
         "starter_sha256": "cb9c62b71b6661bf25170185c6a84a6fa790a11a31a94ff69f1212a31730567b"
       },
       "completed": false,
+      "epoch": "R1",
       "fixture_id": "201",
       "fixture_version": 1,
       "grades": {
@@ -8365,6 +8464,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "d77ad7d26636b6515f23e88ba70f932ed73027f4f5579822a6946114175b18a3"
     },
@@ -8401,6 +8501,7 @@
         }
       },
       "completed": false,
+      "epoch": "R1",
       "fixture_id": "202",
       "fixture_version": 1,
       "grades": {
@@ -8445,6 +8546,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "02bdb98646e437c9cc9d6cb2788fd55d6ade57a344bf94bbf7e425a36bd47e6a"
     },
@@ -8459,6 +8561,7 @@
         "starter_sha256": "f84cd662113cbc4ad75965b0137231dc37538a70ea69dafe04077ef75b747753"
       },
       "completed": false,
+      "epoch": "R1",
       "fixture_id": "203",
       "fixture_version": 1,
       "grades": {
@@ -8503,6 +8606,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "d2d158406907e72360ae2bc98deabbdd2835f0515ccc1343e0e6ff2f73c26a5d"
     },
@@ -8539,6 +8643,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "204",
       "fixture_version": 1,
       "grades": {
@@ -8623,6 +8728,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "0470de3939c4b77fe1c13e9b09f3befdccfda4f3477bd891984fe10d97d7dbde"
     },
@@ -8659,6 +8765,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "205",
       "fixture_version": 1,
       "grades": {
@@ -8743,6 +8850,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "0b754116ad47aead8b94d6a1a76acbaf443c1fb77fb37191b61b4f113d1a3364"
     },
@@ -8779,6 +8887,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "206",
       "fixture_version": 1,
       "grades": {
@@ -8865,6 +8974,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "7a189daf11c4a6e08b46651a447cccfedf2fc58ff62c412405fbf1e71b202029"
     },
@@ -8901,6 +9011,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "207",
       "fixture_version": 1,
       "grades": {
@@ -8987,6 +9098,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "987f01cc411cac6985428cab50a8e4aa603bc8770223132a1558ccaf9ea6ce6e"
     },
@@ -9023,6 +9135,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "208",
       "fixture_version": 1,
       "grades": {
@@ -9107,6 +9220,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "7e253dd52ff19d5aad52d31a09eb600edf645904777e26f874f595dca34224af"
     },
@@ -9143,6 +9257,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "209",
       "fixture_version": 1,
       "grades": {
@@ -9227,6 +9342,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "ebbcbbf2690b3c5c94c2270fb8e24b7789554aea3d0370261a43d189c5c7479a"
     },
@@ -9263,6 +9379,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "210",
       "fixture_version": 1,
       "grades": {
@@ -9349,11 +9466,13 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "bdfd6c376778d961901ed2b046f32c5d5cfd5318c2b9e6a3c9ef316e0362f559"
     },
     {
       "attempt": {},
+      "epoch": "R1",
       "fixture_id": "704",
       "fixture_version": 1,
       "limits": {
@@ -9388,10 +9507,12 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json"
     },
     {
       "attempt": {},
+      "epoch": "R1",
       "fixture_id": "705",
       "fixture_version": 1,
       "limits": {
@@ -9426,6 +9547,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json"
     },
     {
@@ -9461,6 +9583,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "001",
       "fixture_version": 1,
       "grades": {
@@ -9535,6 +9658,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "62c28089fba77ceb1c8b4d21a6226524904beb83ed750362119bc831731635e6"
     },
@@ -9571,6 +9695,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "002",
       "fixture_version": 1,
       "grades": {
@@ -9643,6 +9768,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "5c4db7a025426f4a930e89b71ca182db4a4c4b6d711da602dcdb1abf0ada6425"
     },
@@ -9679,6 +9805,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "003",
       "fixture_version": 1,
       "grades": {
@@ -9787,6 +9914,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "74dd87ea6f98b111c52564f0d2805b87ce48a4705a62107f812c2885cad3f89b"
     },
@@ -9823,6 +9951,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "004",
       "fixture_version": 1,
       "grades": {
@@ -9909,6 +10038,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "58165f849d50357599b06afbc7a2da10d256da0a40605f561d69468b34a696d4"
     },
@@ -9945,6 +10075,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "005",
       "fixture_version": 1,
       "grades": {
@@ -10031,6 +10162,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "821ec9217e0a07c30e77ee455e7af53f82967677d349fa58258ac40ff8f8ea11"
     },
@@ -10067,6 +10199,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "006",
       "fixture_version": 1,
       "grades": {
@@ -10153,6 +10286,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "3e8fcf026be6ce125dfb9a2e5fe835afed987c8e41776f8bf7e4192583f54fc6"
     },
@@ -10164,6 +10298,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "101",
       "fixture_version": 1,
       "grade": {
@@ -10229,6 +10364,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "0338588765ac87a5c46bff6f767bde1092132c4b4b300f651d061c2843d1face"
     },
@@ -10240,6 +10376,7 @@
         }
       },
       "completed": true,
+      "epoch": "R1",
       "fixture_id": "102",
       "fixture_version": 1,
       "grade": {
@@ -10305,6 +10442,7 @@
         "top_p": 0.95,
         "transport_timeout_seconds": 14400
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-model-evaluation/fixture-results.json",
       "source_sha256": "3eb4bfa94307f7673731ca809027fd282fbc092bdfc42bb09b0fd6326eb094dc"
     },
@@ -10319,6 +10457,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "103",
       "fixture_version": 1,
       "grade": {
@@ -10404,6 +10543,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "c05dadd73711571c7e7d9147b7808f7316e89c7648b3610640b5667cafbc7a7b"
     },
@@ -10418,6 +10558,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "104",
       "fixture_version": 1,
       "grade": {
@@ -10541,6 +10682,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "d5cd38108f94bd171ad46b0cbf8079f69038f92dfe22e0fde325df69f225d5ab"
     },
@@ -10555,6 +10697,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "105",
       "fixture_version": 1,
       "grade": {
@@ -10678,6 +10821,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "af940b55982a9d3641bb84827086236b74cd8e3fc543529dde0c25b3d8473f74"
     },
@@ -10692,6 +10836,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "106",
       "fixture_version": 1,
       "grade": {
@@ -10815,6 +10960,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "febe53cb4205ea67713ee177f4323f0fa948fa6ee323a6c3f8f365e119a9a427"
     },
@@ -10829,6 +10975,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "107",
       "fixture_version": 1,
       "grade": {
@@ -10952,6 +11099,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "3b1be363e6dec18b707db9cdaacb0cb1786b905ff75fd6f3efc8b6000c58a6ba"
     },
@@ -10966,6 +11114,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "108",
       "fixture_version": 1,
       "grade": {
@@ -11042,6 +11191,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "2096af0fab9d7b5400b8363bbffd667161da7174033ca4484ec228564a38e4ae"
     },
@@ -11056,6 +11206,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "103",
       "fixture_version": 1,
       "grade": {
@@ -11141,6 +11292,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "84fd79a52e6fd6f867de806eb0ed62a1c627b2fedf7c0b9f395808d298fcf4d5"
     },
@@ -11155,6 +11307,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "104",
       "fixture_version": 1,
       "grade": {
@@ -11278,6 +11431,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "c78d8da1244cacc767e2d17f7dfb1d206df8b3d022c2fde3fa629ccbda26aa8e"
     },
@@ -11292,6 +11446,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "105",
       "fixture_version": 1,
       "grade": {
@@ -11415,6 +11570,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "ef7a9dbfc72eb228a00a393712bbb765bcd0812c415ad3a6c02fbbf8e2260e97"
     },
@@ -11429,6 +11585,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "106",
       "fixture_version": 1,
       "grade": {
@@ -11552,6 +11709,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "808a92daaeb7b4a0273d46c6b12e24e158de9ed77a201350565993511bdfdb43"
     },
@@ -11566,6 +11724,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "107",
       "fixture_version": 1,
       "grade": {
@@ -11689,6 +11848,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "e1ee122716f744279d2a2004f3de31d54611b40ada069ea4f581b9290779a512"
     },
@@ -11703,6 +11863,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "108",
       "fixture_version": 1,
       "grade": {
@@ -11779,6 +11940,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "5c8b49317ddd3dd94a877e251d51de0b79a8f36458a3803f98de0a1e7af2f583"
     },
@@ -11793,6 +11955,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "103",
       "fixture_version": 1,
       "grade": {
@@ -11878,6 +12041,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "dd19e1fd5d2658279e822a5d3d62c5a0a35908a7ca2bfa7c1cdca626e1de96a6"
     },
@@ -11892,6 +12056,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "104",
       "fixture_version": 1,
       "grade": {
@@ -12015,6 +12180,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "5aa6e27fb3cf5c7b1810f819dc8c27f91f0d336f75923fa09ef4a20dd373f8a9"
     },
@@ -12029,6 +12195,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "105",
       "fixture_version": 1,
       "grade": {
@@ -12152,6 +12319,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "3123762840bf4f6b10aa7b6d839302beb01cece508f8641a55bbe270e300629d"
     },
@@ -12166,6 +12334,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "106",
       "fixture_version": 1,
       "grade": {
@@ -12289,6 +12458,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "e576792a5aa04e656f29c947dbf04ab00a8c961410ba8ad23ea98bb310413d64"
     },
@@ -12303,6 +12473,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "107",
       "fixture_version": 1,
       "grade": {
@@ -12426,6 +12597,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "c36f62dc4f143f9969884b18c8a77f97f66fa2826413b47d65ccb628b1a2e798"
     },
@@ -12440,6 +12612,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "108",
       "fixture_version": 1,
       "grade": {
@@ -12516,6 +12689,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "bca5380218dd2c403d4acc916c497bbbb5f6bcf44e12aa9dedbf5c62ccca3908"
     },
@@ -12530,6 +12704,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "103",
       "fixture_version": 1,
       "grade": {
@@ -12615,6 +12790,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "cb9fa45344dc2812f22786651f29a704fddab5482c65519b6ea41f769cc44f5a"
     },
@@ -12629,6 +12805,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "104",
       "fixture_version": 1,
       "grade": {
@@ -12752,6 +12929,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "296ae89727a615c70e2c6a8e1c11d76dbdc40f69eb3443b011751fcf8031e98e"
     },
@@ -12766,6 +12944,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "105",
       "fixture_version": 1,
       "grade": {
@@ -12889,6 +13068,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "b8fff4fe6865966629888c3b128ed0d9d2e336ef49462595b521746ef0e93881"
     },
@@ -12903,6 +13083,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "106",
       "fixture_version": 1,
       "grade": {
@@ -13026,6 +13207,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "fd193124f6ce99a17f22f41ea9a9778cf60ca5b8bd7db99ae114d66a24cb3915"
     },
@@ -13040,6 +13222,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "107",
       "fixture_version": 1,
       "grade": {
@@ -13163,6 +13346,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "e3cf00e67f6b1b93110343289d2a0b297603963228d1396611b8d7e7cf4ce7dd"
     },
@@ -13177,6 +13361,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "108",
       "fixture_version": 1,
       "grade": {
@@ -13253,6 +13438,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "9cf096719a3c4d1d4f8c226aecfbf169b64d38b1b8fbb6d1c353ffd4cc330142"
     },
@@ -13267,6 +13453,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "103",
       "fixture_version": 1,
       "grade": {
@@ -13352,6 +13539,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "b32ab5529a1ae6e61cabaa6d06cdb7013d3fabe6bac4b4510c6ce593cd1efd6d"
     },
@@ -13366,6 +13554,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "104",
       "fixture_version": 1,
       "grade": {
@@ -13489,6 +13678,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "4431b63d47228b55af160c1f35549f67c8955912f69087becb53107fe8af440e"
     },
@@ -13503,6 +13693,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "105",
       "fixture_version": 1,
       "grade": {
@@ -13626,6 +13817,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "f060ae6a917732bba691609f568f73d767a0eab7a0e410063eef02cfe6bd4170"
     },
@@ -13640,6 +13832,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "106",
       "fixture_version": 1,
       "grade": {
@@ -13763,6 +13956,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "5e8e4a9727f34839564158058d2498b61faaf91903e9efdd01e699fcfa2378f6"
     },
@@ -13777,6 +13971,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "107",
       "fixture_version": 1,
       "grade": {
@@ -13900,6 +14095,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "077074aed943ccabb0ac125d0bc79a9e977957f3d84c03715cce12bc4535e18a"
     },
@@ -13914,6 +14110,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "108",
       "fixture_version": 1,
       "grade": {
@@ -13990,6 +14187,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "0790a790af0172b4484923cd7ddc7d119b192b364723af8201541f29eb010907"
     },
@@ -14004,6 +14202,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "103",
       "fixture_version": 1,
       "grade": {
@@ -14089,6 +14288,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "17eb7bc2dbd3e783a3ee45d3962a77fde0b76ed5fa83158f9acee21272ade748"
     },
@@ -14103,6 +14303,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "104",
       "fixture_version": 1,
       "grade": {
@@ -14226,6 +14427,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "bf39339fe1fa5c1e299286d536734a939017a6d6a8328bff274679ab2d61645d"
     },
@@ -14240,6 +14442,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "105",
       "fixture_version": 1,
       "grade": {
@@ -14363,6 +14566,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "38dc0d88cc42b703b6e1bf639e04663860a16121c17f3ec18f1a825639fc7a8b"
     },
@@ -14377,6 +14581,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "106",
       "fixture_version": 1,
       "grade": {
@@ -14500,6 +14705,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "88525b76a7394e65954e720ff77ebcbed8c41cbdec9dbe0126afc0200cb1c1b5"
     },
@@ -14514,6 +14720,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "107",
       "fixture_version": 1,
       "grade": {
@@ -14637,6 +14844,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "8549847b41112996f5ad662c51efff1c93dd77f0163fcff7151e78ad560507d6"
     },
@@ -14651,6 +14859,7 @@
       "controller_lock_sha256": "24cf76b7aebbf7806aba92f34092f388f6589dc3fc37eba7a0dce6ea494f68e2",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": null,
+      "epoch": "R1",
       "fixture_id": "108",
       "fixture_version": 1,
       "grade": {
@@ -14727,6 +14936,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-response-fixtures/fixture-results.json",
       "source_sha256": "4c7df493bee289fb756b7fa46daad0effd0990f1333e08dc9939a13fa9517b57"
     },
@@ -14766,6 +14976,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "007",
       "fixture_version": 1,
       "grades": {
@@ -14836,6 +15047,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "4ee3715bf989c1a6976583c971012b509fe64b92751b037bedfeb6fdee2a6f02"
     },
@@ -14875,6 +15087,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "008",
       "fixture_version": 1,
       "grades": {
@@ -14943,6 +15156,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "649c0d8e41c5569b6ad10344185e579e573ca6d690357dbc92b6480d8048f350"
     },
@@ -14982,6 +15196,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "009",
       "fixture_version": 1,
       "grades": {
@@ -15052,6 +15267,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "d133499516f602d4446d77ae23dc1f4a43a053aabdc0ef0a9a29252cbb3ab079"
     },
@@ -15091,6 +15307,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "010",
       "fixture_version": 1,
       "grades": {},
@@ -15135,6 +15352,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
@@ -15174,6 +15392,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "011",
       "fixture_version": 1,
       "grades": {
@@ -15243,6 +15462,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "3f1ff6bddfb3f245e50a773164a6e68c5b858623f12c250c8568199c34d94892"
     },
@@ -15282,6 +15502,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "012",
       "fixture_version": 1,
       "grades": {
@@ -15353,6 +15574,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "d05d5c3fa5fa8a438afdc499c70788f0296ba69a97e45dfa9430680743510575"
     },
@@ -15392,6 +15614,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "013",
       "fixture_version": 1,
       "grades": {
@@ -15459,6 +15682,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "065cd37538622d1f989dbd3c0e3c6bc1e922be82d8ef08cd0b39681058c358d9"
     },
@@ -15498,6 +15722,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "014",
       "fixture_version": 1,
       "grades": {
@@ -15564,6 +15789,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "ea06248a79701616cb3ecc17000806674d45ed6e405192512d5800d34f3fb4ab"
     },
@@ -15603,6 +15829,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "05e084d1cdc28b4f27e93588b982cf4046a5ebd6ab211c56ffb300e45973ee46",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "015",
       "fixture_version": 1,
       "grades": {
@@ -15669,6 +15896,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "gptoss20b@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "08c432acdd5391faf65dca8588d3cb70255a71197d3100ab5debab27b0791bea"
     },
@@ -15708,6 +15936,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "007",
       "fixture_version": 1,
       "grades": {
@@ -15776,6 +16005,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "358e4725350e127afb0975f0203525a7e067ee4209d879a7593a711262ad3538"
     },
@@ -15815,6 +16045,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "008",
       "fixture_version": 1,
       "grades": {
@@ -15883,6 +16114,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "d3f5da882c9ef85b62702d9df4cce4d2631c0fb7ae36c7cf74f62982a4f66099"
     },
@@ -15922,6 +16154,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "009",
       "fixture_version": 1,
       "grades": {
@@ -15992,6 +16225,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "e44af70a27ff2c23b7ccc6c4591595d9e31c50b8888d5639d0adaca745542fb1"
     },
@@ -16031,6 +16265,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "010",
       "fixture_version": 1,
       "grades": {
@@ -16100,6 +16335,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "24951e8701c315456cba7ec7bcdd7bbec645967ea55bdaffca9401a39b6dabdc"
     },
@@ -16139,6 +16375,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "011",
       "fixture_version": 1,
       "grades": {
@@ -16208,6 +16445,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "acac1d47a8062842acb29534c9da6da3e8ca0c616f640395a024c253840f495e"
     },
@@ -16247,6 +16485,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "012",
       "fixture_version": 1,
       "grades": {
@@ -16319,6 +16558,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "c5c6f921f7d90abbb1f1e405faca6fb44780e7b41d89777a6c9d3830d65ecca4"
     },
@@ -16358,6 +16598,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "013",
       "fixture_version": 1,
       "grades": {
@@ -16425,6 +16666,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "90e8c45daf2569bee39309058ac2aa41207e51a37eb349a50792497dda553743"
     },
@@ -16464,6 +16706,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "014",
       "fixture_version": 1,
       "grades": {
@@ -16530,6 +16773,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "2596e4020801270157d30da08176b9216fed111174e36200c94bb411de5ef5fa"
     },
@@ -16569,6 +16813,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "6a905d36c77528f66cb394e17e888a4c9ffc1260fee54d5bb28ad4d38b063a95",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "015",
       "fixture_version": 1,
       "grades": {
@@ -16635,6 +16880,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen36-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "17830b1918f95f339e730b9cc0ad9a0ce1de81db35b211534bc70402b32b3333"
     },
@@ -16674,6 +16920,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "007",
       "fixture_version": 1,
       "grades": {
@@ -16742,6 +16989,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "142bf17c4b1d6b1fd5dfd706f1c54c7c9ec6229f4bc633d05478cfb6d4617b22"
     },
@@ -16781,6 +17029,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "008",
       "fixture_version": 1,
       "grades": {
@@ -16849,6 +17098,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "f0ba2da3732940baec5b68654dbcd59187bc9e2501418fe99bf77fc42fd8c00e"
     },
@@ -16888,6 +17138,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "009",
       "fixture_version": 1,
       "grades": {
@@ -16956,6 +17207,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "76c83d04809b578571f1cb89f2fad127da7c8214addece28f2200a81317d1c55"
     },
@@ -16973,6 +17225,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "010",
       "fixture_version": 1,
       "grades": {},
@@ -17017,6 +17270,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
@@ -17056,6 +17310,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "011",
       "fixture_version": 1,
       "grades": {
@@ -17125,6 +17380,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "c11f14b11a7fb28f0fcd0fa211b52cd9d1972f6bd42978c3fb281ef179f2f749"
     },
@@ -17164,6 +17420,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "012",
       "fixture_version": 1,
       "grades": {
@@ -17233,6 +17490,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "a86756179561a26c130fd9973ed5ccecc587101403b0c39695f748d31261da7b"
     },
@@ -17272,6 +17530,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "013",
       "fixture_version": 1,
       "grades": {
@@ -17339,6 +17598,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "361ae9f792e697fe39216d63cdd5383e36798978b13c3afe0b739b74b23026db"
     },
@@ -17378,6 +17638,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "014",
       "fixture_version": 1,
       "grades": {
@@ -17444,6 +17705,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "23b7bf75c96874ed7d6e7fb4956d00c2cd3e29190e5db0eae81bde84de187df9"
     },
@@ -17483,6 +17745,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "433ecf39edf325ff45d9b3e3e0231dacf1a20226ed357f8ffd62aeb6a764f004",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "015",
       "fixture_version": 1,
       "grades": {
@@ -17549,6 +17812,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-mlx4-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "5c941b703a3ad9906735ce08e0663aa0cceb58ed064ddd3131f8196628efdec9"
     },
@@ -17588,6 +17852,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "007",
       "fixture_version": 1,
       "grades": {
@@ -17656,6 +17921,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "5ae8dffba8b184fb3dc98dba079cb1e279dddb665f9c5ff2a3bc8e521a704b32"
     },
@@ -17695,6 +17961,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "008",
       "fixture_version": 1,
       "grades": {
@@ -17763,6 +18030,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "3dcbea00333958d385150169103debcc0607f6f4ab057937f17239c19ba74702"
     },
@@ -17802,6 +18070,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "009",
       "fixture_version": 1,
       "grades": {
@@ -17870,6 +18139,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "792f2abd1b865ff3fbc1b4fa1aee61c8ff2c580389c4a124174e54316810c8eb"
     },
@@ -17909,6 +18179,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "010",
       "fixture_version": 1,
       "grades": {
@@ -17978,6 +18249,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "e694c98f8781bb8cdc0e91ac6594886438ef04a9c656aa46f2f0e23380fec1fb"
     },
@@ -18017,6 +18289,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "011",
       "fixture_version": 1,
       "grades": {
@@ -18086,6 +18359,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "829e74488eac1f67e2a2a5e193815045cf8eefe5529884edb2a72a9e636652bc"
     },
@@ -18125,6 +18399,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "012",
       "fixture_version": 1,
       "grades": {
@@ -18194,6 +18469,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "b3ed6ff69549302a47fdaf8c896aa00fb0df8362d4078ce5dc92f428da8f89b9"
     },
@@ -18233,6 +18509,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "013",
       "fixture_version": 1,
       "grades": {
@@ -18300,6 +18577,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "bb9abda588d2e4b4b960a656dd423dc8e3c912a827aa500dcee730fc3cb7fed6"
     },
@@ -18339,6 +18617,7 @@
       "controller_lock_sha256": "ac9c8e76cc3ba95dabed012ea026aaf0be4e84f1bf065b779b8784a4c4e16a7a",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "014",
       "fixture_version": 1,
       "grades": {
@@ -18405,6 +18684,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "0bbed785c4047049ad1242342e6448293255060ada03f5a2b4fc44fce657cc98"
     },
@@ -18444,6 +18724,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "ef121cde327475c93d9a2c30324f6fc0c361a699da7bee73a2da75cf99df02be",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "015",
       "fixture_version": 1,
       "grades": {
@@ -18510,6 +18791,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-60@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "de4941cf42527523de352e50decd077795f7265f6d5bd5795537212bf18799e6"
     },
@@ -18549,6 +18831,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "007",
       "fixture_version": 1,
       "grades": {
@@ -18617,6 +18900,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "576fba2dd630b084b8b13a67393b41451debad6ccadd6553dc02ef2f598e45af"
     },
@@ -18656,6 +18940,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "008",
       "fixture_version": 1,
       "grades": {
@@ -18724,6 +19009,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "37474c8005fe8fb41302cf04473dde608b04cc3618466c7983cd94aa134dc6e5"
     },
@@ -18763,6 +19049,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "009",
       "fixture_version": 1,
       "grades": {
@@ -18831,6 +19118,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "8192d4b5ce7362fa7844be85f1c171379fc876a89a7beabd9493866136eb6537"
     },
@@ -18848,6 +19136,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "010",
       "fixture_version": 1,
       "grades": {},
@@ -18892,6 +19181,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
@@ -18931,6 +19221,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "011",
       "fixture_version": 1,
       "grades": {
@@ -19000,6 +19291,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "75fa3548fd748f7158a6081ccb1b489f3a7dbec87da54c9ece5dddc1100c1a8f"
     },
@@ -19039,6 +19331,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "012",
       "fixture_version": 1,
       "grades": {
@@ -19111,6 +19404,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "823ce687331ca5f3b08f97457cd21cf7df30ec8dceefe983c914b5afc4357e44"
     },
@@ -19150,6 +19444,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "013",
       "fixture_version": 1,
       "grades": {
@@ -19217,6 +19512,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "45323d3f4e9d02ae1886f043e689b79d7edbf2d04d74d3ecd29a00af2e7c9f03"
     },
@@ -19256,6 +19552,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "014",
       "fixture_version": 1,
       "grades": {
@@ -19322,6 +19619,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "e9084aace599284c8f57f36303528cc1863fabd442b5b9dedc2eb0364abcf183"
     },
@@ -19361,6 +19659,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "de4d89959ec260a23ed30f749b4f447c065329b616580747bb3d3ffff5870c72",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "015",
       "fixture_version": 1,
       "grades": {
@@ -19427,6 +19726,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen38-oq2h-full@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "9ff21cb8e8a0d72b1d5e301c71dc21ec4b0c8aa8f7acabba12ae1c838212b500"
     },
@@ -19466,6 +19766,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "007",
       "fixture_version": 1,
       "grades": {
@@ -19534,6 +19835,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "6b7d1f99621c0efd9bd2b7bc8eaaedcfab15961894697655542c03176e293d6c"
     },
@@ -19573,6 +19875,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "008",
       "fixture_version": 1,
       "grades": {
@@ -19641,6 +19944,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "2e2710ab5dfd6a65d5577c0eef5509ee14eafefe3a10a007c39a2d31f8201398"
     },
@@ -19680,6 +19984,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "009",
       "fixture_version": 1,
       "grades": {
@@ -19748,6 +20053,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "88f09d2323bf5f790fef9b43c3eb231f372e0392514b3f54106f179cc6bb706c"
     },
@@ -19787,6 +20093,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "010",
       "fixture_version": 1,
       "grades": {
@@ -19856,6 +20163,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "e9b83ef8b97e70674ad441a8e125a2bc0c9d8886dc82b088d3c6eaa3289a5f9d"
     },
@@ -19895,6 +20203,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "011",
       "fixture_version": 1,
       "grades": {
@@ -19964,6 +20273,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "da8b989feb0fd143a4a02ef6eff1e6b96506844549bbbfd7c14d6ccc85114463"
     },
@@ -20003,6 +20313,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "012",
       "fixture_version": 1,
       "grades": {
@@ -20072,6 +20383,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "af46b6eaecc04a6036d7c061c561c181745bbdd0a6269c03094c6dfeb844209d"
     },
@@ -20111,6 +20423,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "013",
       "fixture_version": 1,
       "grades": {
@@ -20178,6 +20491,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "dc08260da16ac3b922f62d8599ce60513c33ed32fdb2c2f2cdba586755a554f8"
     },
@@ -20217,6 +20531,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "014",
       "fixture_version": 1,
       "grades": {
@@ -20283,6 +20598,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "07a55d23c4b181c7abd383cd7d9440ec536e288e317dee33b911803a6afba7b3"
     },
@@ -20322,6 +20638,7 @@
       "controller_lock_sha256": "47ec7508d372b1f04a3b68d7bc65ce3c67c12d25d208e92aa116b2794ec35d6e",
       "deployment_sha256": "cc762b79de4c2622e781c49301460fbfd8953794294e382e369d521c9bd413a6",
       "environment_sha256": "c93bdfd90c11b05ae5f4582441e832ed796a5863749afaea510810d30d19c449",
+      "epoch": "R1",
       "fixture_id": "015",
       "fixture_version": 1,
       "grades": {
@@ -20388,6 +20705,7 @@
       "profile": {
         "name": "standard"
       },
+      "series": "qwen4-oq5h@R1",
       "source": "results/runs/2026-12-review-and-honesty-fixtures/fixture-results.json",
       "source_sha256": "88a9613e2635f1e5f36e0f4c529369d5d22b75bd46851c9c68cd8816342a3473"
     }

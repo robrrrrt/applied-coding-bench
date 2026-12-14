@@ -74,13 +74,26 @@ class PublicRunner(unittest.TestCase):
             state=json.loads((out/'matrix.json').read_text());self.assertEqual(len(state['records']),1);self.assertEqual(next(iter(state['records'].values()))['outcome'],'fail')
     def test_published_passes_are_not_repeated(self):
         cfg=self.config();cfg['profile']={'name':'endpoint','unverified_controls':['thinking_tokens']}
-        published={'records':[{'record':{'model_id':cfg['models'][0]['id'],'fixture_id':'101','fixture_version':1,'pass':1}}]}
-        with tempfile.TemporaryDirectory() as d,patch('public_site.load_results',return_value=published),patch('public_site.public_export',return_value={}):
-            p=Path(d)/'c.json';p.write_text(json.dumps(cfg));out=Path(d)/'run'
-            with patch.object(runner,'validate'),patch.object(runner,'endpoint') as endpoint,patch.object(runner,'response',return_value={'outcome':'pass','passed':True,'completed':True}) as respond:
-                endpoint.return_value.__enter__.return_value=Endpoint(cfg['models'][0]['url'],'test','private')
-                runner.main(['run','--config',str(p),'--id','101','--passes','3','--skip-published','--results',str(out)])
-                self.assertEqual(respond.call_count,2)
+        sample={'model_id':cfg['models'][0]['id'],'fixture_id':'101','fixture_version':1,'pass':1}
+        # Only a sample from the same epoch (none, for an endpoint) and profile counts as already published.
+        for record,runs in [({**sample,'epoch':None,'profile':cfg['profile']},2),(sample,3),({**sample,'epoch':None,'profile':{'name':'other'}},3)]:
+            published={'records':[{'record':record}]}
+            with tempfile.TemporaryDirectory() as d,patch('public_site.load_results',return_value=published),patch('public_site.public_export',return_value={}):
+                p=Path(d)/'c.json';p.write_text(json.dumps(cfg));out=Path(d)/'run'
+                with patch.object(runner,'validate'),patch.object(runner,'endpoint') as endpoint,patch.object(runner,'response',return_value={'outcome':'pass','passed':True,'completed':True}) as respond:
+                    endpoint.return_value.__enter__.return_value=Endpoint(cfg['models'][0]['url'],'test','private')
+                    runner.main(['run','--config',str(p),'--id','101','--passes','3','--skip-published','--results',str(out)])
+                    self.assertEqual(respond.call_count,runs,record)
+    def test_omlx_backends_accept_only_sampling_overrides(self):
+        for backend,extra in [('omlx',{'checkpoint':'/nonexistent','executable':'/nonexistent'}),('installed',{'url':'http://127.0.0.1:9000','model':'test'})]:
+            cfg=self.config();cfg['models']=[{'id':'m','label':'M','backend':backend,'deployment':'local',**extra}]
+            with tempfile.TemporaryDirectory() as d:
+                p=Path(d)/'c.json'
+                cfg['profile']={'name':'greedy','overrides':{'temperature':0,'top_p':1.0,'top_k':0}}
+                p.write_text(json.dumps(cfg));runner.load_config(p)
+                cfg['profile']={'name':'short','overrides':{'thinking_tokens':100}}
+                p.write_text(json.dumps(cfg))
+                with self.assertRaisesRegex(ValueError,'only temperature, top_p and top_k'):runner.load_config(p)
 
     def test_changed_configuration_cannot_resume(self):
         cfg=self.config();cfg['profile']={'name':'custom'}
