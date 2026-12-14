@@ -47,6 +47,9 @@ SAMPLING_CONTROLS = ('temperature', 'top_p', 'top_k')
 # experts stream from SSD and run several times slower, which would otherwise turn work into timeouts.
 DEADLINE_CONTROLS = ('author_seconds', 'transport_timeout_seconds')
 OMLX_PROFILE_CONTROLS = SAMPLING_CONTROLS + DEADLINE_CONTROLS
+# oMLX memory guard tiers a named profile may select (installed backend). The guard only admits or
+# refuses work; it does not change what the model generates.
+MEMORY_GUARD_TIERS = ('safe', 'balanced', 'aggressive', 'custom')
 SKIPPED = {'outcome': 'skipped', 'completed': False, 'passed': False}
 
 
@@ -76,7 +79,17 @@ def load_config(path):
         raise ValueError('Profile watchdog must be observe or enforce')
     if not isinstance(profile.get('stall_seconds', 1800), int) or profile.get('stall_seconds', 1800) < 60:
         raise ValueError('Profile stall_seconds must be an integer of at least 60')
-    if profile['name'] == 'standard' and (overrides or profile.get('unverified_controls') or 'watchdog' in profile or 'stall_seconds' in profile):
+    guard = profile.get('memory_guard')
+    if guard is not None:
+        if not isinstance(guard, dict) or guard.get('tier') not in MEMORY_GUARD_TIERS or set(guard) - {'tier', 'ceiling_gb'}:
+            raise ValueError('Profile memory_guard needs a tier: ' + ', '.join(MEMORY_GUARD_TIERS))
+        custom = guard['tier'] == 'custom'
+        ceiling = guard.get('ceiling_gb')
+        if custom != (ceiling is not None) or (custom and (isinstance(ceiling, bool) or not isinstance(ceiling, (int, float)) or ceiling <= 0)):
+            raise ValueError('Profile memory_guard sets ceiling_gb (GB, above 0) exactly when the tier is custom')
+        if any(m.get('backend') != 'installed' for m in cfg['models']):
+            raise ValueError('Profile memory_guard applies only to the installed oMLX backend')
+    if profile['name'] == 'standard' and (overrides or profile.get('unverified_controls') or 'watchdog' in profile or 'stall_seconds' in profile or guard is not None):
         raise ValueError('Changed controls require an explicitly named profile')
     ids = set()
     for m in cfg['models']:
@@ -133,6 +146,8 @@ def effective(row, cfg, internet, passes, concurrency=4):
     p['internet'] = 'off' if internet == 'off' or p['internet'] == 'off' else 'on'
     if cfg['profile'].get('watchdog') == 'enforce':
         p.update(watchdog='enforce', stall_seconds=cfg['profile'].get('stall_seconds', 1800))
+    if cfg['profile'].get('memory_guard'):
+        p['memory_guard'] = dict(cfg['profile']['memory_guard'])
     if p.get('thinking_tokens') is not None and not 0 <= p['thinking_tokens'] < p['max_output_tokens']:
         raise ValueError('Thinking budget must leave answer tokens')
     if p['max_output_tokens'] < 1 or p['context_tokens'] < p['max_output_tokens']:
@@ -166,10 +181,11 @@ def model_endpoint(model):
     return Endpoint(model['url'], model['model'], os.environ.get(model.get('api_key_env', ''), ''), auth=model.get('auth', 'bearer'))
 
 
-def check_installed(model, policies, concurrency, configure):
+def check_installed(model, policies, concurrency, configure, memory_guard=None):
     """Compare the running server with every configuration this selection needs, changing nothing."""
     configuration = server_config.Configuration(model_endpoint(model), model.get('resident_fraction', 1), concurrency,
-                                                constrained_tool_calls=model.get('constrained_tool_calls', False))
+                                                constrained_tool_calls=model.get('constrained_tool_calls', False),
+                                                memory_guard=memory_guard)
     batches = {batch_key(p): p for p in policies}
     found = [(p, configuration.check(p)) for p in (batches.values() or [catalog.catalog()['defaults']])]
     differing = [(p, d) for p, d in found if d['server'] or d['model']]
@@ -202,7 +218,8 @@ def validate(cfg, rows, planned=None, concurrency=4, configure=None):
             if m.get('api_key_env') and not os.environ.get(m['api_key_env']):
                 errors.append(m['id'] + ': credential environment variable is unset')
             try:
-                check_installed(m, [r['policy'] for r in planned or [] if r['status'] != 'blocked'], concurrency, configure)
+                check_installed(m, [r['policy'] for r in planned or [] if r['status'] != 'blocked'], concurrency, configure,
+                                cfg['profile'].get('memory_guard'))
             except (OSError, KeyError, ValueError) as exc:
                 errors.append(m['id'] + ': ' + str(exc))
         else:
@@ -664,7 +681,8 @@ def main(argv=None):
                     configuration = server_config.Configuration(
                         model_endpoint(model), model.get('resident_fraction', 1), a.concurrency, a.configure,
                         record=a.results / f"previous-settings-{model['id']}-{time.time_ns()}.json",
-                        constrained_tool_calls=model.get('constrained_tool_calls', False))
+                        constrained_tool_calls=model.get('constrained_tool_calls', False),
+                        memory_guard=cfg['profile'].get('memory_guard'))
                     configurations.append(configuration)
                 batches = {}
                 for row in planned:

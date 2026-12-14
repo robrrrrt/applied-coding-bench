@@ -106,6 +106,25 @@ class PublicRunner(unittest.TestCase):
             for profile,message in [({'name':'standard','watchdog':'enforce'},'named profile'),({'name':'x','watchdog':'kill'},'observe or enforce'),({'name':'x','stall_seconds':5},'at least 60')]:
                 cfg['profile']=profile;p.write_text(json.dumps(cfg))
                 with self.assertRaisesRegex(ValueError,message):runner.load_config(p)
+    def test_memory_guard_profile(self):
+        cfg=self.config();cfg['models']=[{'id':'m','label':'M','backend':'installed','deployment':'local','url':'http://127.0.0.1:9000','model':'test'}]
+        row={'id':'001','version':1,'kind':'coding','group':'g','targets':[]}
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'c.json'
+            cfg['profile']={'name':'guard-38','memory_guard':{'tier':'custom','ceiling_gb':38}}
+            p.write_text(json.dumps(cfg));loaded=runner.load_config(p)
+            self.assertEqual(runner.effective(row,loaded,'off',1)['memory_guard'],{'tier':'custom','ceiling_gb':38})
+            for profile,message in [({'name':'standard','memory_guard':{'tier':'safe'}},'named profile'),
+                                    ({'name':'x','memory_guard':{'tier':'huge'}},'needs a tier'),
+                                    ({'name':'x','memory_guard':{'tier':'custom'}},'exactly when'),
+                                    ({'name':'x','memory_guard':{'tier':'balanced','ceiling_gb':40}},'exactly when'),
+                                    ({'name':'x','memory_guard':{'tier':'custom','ceiling_gb':0}},'exactly when')]:
+                cfg['profile']=profile;p.write_text(json.dumps(cfg))
+                with self.assertRaisesRegex(ValueError,message):runner.load_config(p)
+            cfg['models']=[{'id':'m','label':'M','backend':'omlx','deployment':'local','checkpoint':'/nonexistent','executable':'/nonexistent'}]
+            cfg['profile']={'name':'guard-38','memory_guard':{'tier':'custom','ceiling_gb':38}};p.write_text(json.dumps(cfg))
+            with self.assertRaisesRegex(ValueError,'installed oMLX backend'):runner.load_config(p)
+        self.assertNotIn('memory_guard',runner.effective(row,self.config(),'off',1))
     def test_standard_profile_policy_has_no_watchdog_keys(self):
         cfg=self.config();row={'id':'001','version':1,'kind':'coding','group':'g','targets':[]}
         self.assertNotIn('watchdog',runner.effective(row,cfg,'off',1))

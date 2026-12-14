@@ -56,7 +56,24 @@ def matching():
 
 class ConfigurationTest(unittest.TestCase):
     def test_every_server_setting_can_be_written(self):
-        self.assertEqual(set(server_config.expected_server(4)), set(server_config.SERVER_FIELDS))
+        custom = {"tier": "custom", "ceiling_gb": 38}
+        self.assertEqual(set(server_config.expected_server(4, custom)), set(server_config.SERVER_FIELDS))
+
+    def test_profile_memory_guard_is_applied_then_reverted(self):
+        server, model = matching()
+        original = {**server, "memory.memory_guard_custom_ceiling_gb": 0.0}
+        admin = FakeAdmin(original, model)
+        custom = {"tier": "custom", "ceiling_gb": 38}
+        with tempfile.TemporaryDirectory() as folder:
+            configuration = server_config.Configuration(None, 1, 4, "revert", Path(folder) / "previous.json",
+                                                        admin=admin, memory_guard=custom)
+            configuration.apply(policy())
+            self.assertEqual((admin.values["memory.memory_guard_tier"], admin.values["memory.memory_guard_custom_ceiling_gb"]),
+                             ("custom", 38.0))
+            configuration.restore()
+        self.assertEqual(admin.values, original)
+        # The standard definition does not pin the custom ceiling, so a leftover value is not a difference.
+        self.assertEqual(server_config.Configuration(None, 1, 4, admin=FakeAdmin(original, model)).check(policy())["server"], {})
 
     def test_default_rejects_a_difference_and_changes_nothing(self):
         server, model = matching()

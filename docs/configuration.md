@@ -97,6 +97,14 @@ The `standard` profile uses the catalog defaults. To change controls, give the p
 
 The watchdog (`tools/watchdog.py`) reads every streamed reply in the gateway. It fires when the output ends in a long, short-period repetition (16,000 characters repeating with a period of at most 2,000), when the same reply arrives four times, when three replies in a row are empty, or, in `enforce` mode, when a stream sends nothing for `stall_seconds`. In `enforce` mode it then stops the agent and records the sample as `loop` or `stall`: not graded, like `timeout`. In the default `observe` mode, used by the standard profile, it only records what fired in the private attempt record, so standard results stay comparable with runs made before the watchdog existed. Rows from a deadline profile are labeled with it; compare them with standard rows on the pass rate over finished samples.
 
+**Large configurations.** oMLX's memory guard refuses a prompt whose prefill would not fit under its ceiling. On the `balanced` tier that ceiling also tracks the memory other processes hold, the coding guest included, so a model that nearly fills the machine can have long prompts refused even though it runs. Such samples end as infrastructure errors, not graded results. On the installed backend a named profile may select another guard tier, or pin a ceiling with the `custom` tier:
+
+```json
+"profile": {"name": "guard-38", "memory_guard": {"tier": "custom", "ceiling_gb": 38}}
+```
+
+`--configure revert` applies it with the other settings and restores the previous tier and ceiling afterward. The guard only admits or refuses work; it does not change what the model generates. A pinned ceiling no longer shrinks when other processes grow, so choose one that leaves room for the guest and the host. Prefer this to offloading experts, which slows the model.
+
 Each sample records its profile and, for the oMLX backends, its runtime epoch. Samples that differ in either are separate rows in the results and are never treated as duplicates, so `--skip-published` adds only passes that the same model, epoch and profile do not have yet.
 
 Fixture overrides apply after profile defaults. Offline fixtures cannot be made online. The bench configures no model substitutions or provider fallbacks.

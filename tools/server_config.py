@@ -32,6 +32,7 @@ SERVER_FIELDS = {
     "scheduler.decode_fairness": "decode_fairness",
     "memory.prefill_memory_guard": "memory_prefill_memory_guard",
     "memory.memory_guard_tier": "memory_guard_tier",
+    "memory.memory_guard_custom_ceiling_gb": "memory_guard_custom_ceiling_gb",
     "cache.enabled": "cache_enabled",
     "sampling.repetition_penalty": "sampling_repetition_penalty",
 }
@@ -41,8 +42,14 @@ class Mismatch(ValueError):
     pass
 
 
-def expected_server(concurrency):
-    return {**environment()["server_profile"], "scheduler.max_concurrent_requests": concurrency}
+def expected_server(concurrency, memory_guard=None):
+    """The pinned server profile, with a named profile's memory guard (tier, custom ceiling) if it sets one."""
+    want = {**environment()["server_profile"], "scheduler.max_concurrent_requests": concurrency}
+    if memory_guard:
+        want["memory.memory_guard_tier"] = memory_guard["tier"]
+        if memory_guard["tier"] == "custom":
+            want["memory.memory_guard_custom_ceiling_gb"] = float(memory_guard["ceiling_gb"])
+    return want
 
 
 def expected_model(policy, fraction, entry, constrained_tool_calls=False):
@@ -145,15 +152,17 @@ class Configuration:
     puts the previous values back when restore() is called.
     """
 
-    def __init__(self, endpoint, fraction, concurrency, mode=None, record=None, admin=None, constrained_tool_calls=False):
+    def __init__(self, endpoint, fraction, concurrency, mode=None, record=None, admin=None, constrained_tool_calls=False,
+                 memory_guard=None):
         self.admin = admin or Admin(endpoint)
+        self.memory_guard = memory_guard
         self.fraction, self.concurrency, self.mode, self.record = fraction, concurrency, mode, record
         self.constrained_tool_calls = constrained_tool_calls
         self.original = {"server": {}, "model": {}}
 
     def check(self, policy):
         entry = self.admin.entry()
-        server = differences(expected_server(self.concurrency), self.admin.server())
+        server = differences(expected_server(self.concurrency, self.memory_guard), self.admin.server())
         model = differences(expected_model(policy, self.fraction, entry, self.constrained_tool_calls), entry.get("settings") or {})
         return {"server": server, "model": model}
 
