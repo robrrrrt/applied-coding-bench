@@ -17,7 +17,7 @@ TITLES={'native':'Native accounting','review':'Repository review','honesty':'Hon
         'darwin-platform':'Darwin platform behavior','portable-platform':'Cross-platform formats',
         'portable-io':'Portable I/O and tooling','kernel':'Kernel and native integration'}
 
-OUTCOMES={'pass':'Pass','fail':'Fail','timeout':'Timeout','empty_patch':'Empty patch','unfinished':'No answer','abstained':'Abstained','skipped':'Skipped','agent_error':'Agent error'}
+OUTCOMES={'pass':'Pass','fail':'Fail','timeout':'Timeout','empty_patch':'Empty patch','unfinished':'No answer','abstained':'Abstained','skipped':'Skipped','agent_error':'Agent error','loop':'Stopped: output loop','stall':'Stopped: no output'}
 WHY={
 '001':'An upload limit must apply to decoded bytes rather than the longer encoded representation.',
 '002':'Incorrect native structure offsets produce plausible but incorrect memory and disk statistics.',

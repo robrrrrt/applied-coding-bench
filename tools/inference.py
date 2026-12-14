@@ -73,7 +73,7 @@ def apply_policy(data, policy):
 
 
 @contextlib.contextmanager
-def gateway(endpoint, directory, internet, policy=None):
+def gateway(endpoint, directory, internet, policy=None, watchdog=None):
     policy = policy or {"max_output_tokens": 32768, "thinking_tokens": None, "thinking_mode": "adaptive", "effort": "high"}
     token = secrets.token_hex(24)
     log_lock = threading.Lock()
@@ -111,6 +111,10 @@ def gateway(endpoint, directory, internet, policy=None):
             ):
                 self.send_error(403, "remote web tools disabled for offline run")
                 return
+            if watchdog is not None and watchdog.stopped.is_set():
+                # The watchdog ended this sample; refuse the agent's further requests.
+                self.send_error(503, "sample stopped by the watchdog")
+                return
             agent_max_tokens = data.get("max_tokens")
             if path == "/v1/messages":
                 data = apply_policy(data, policy)
@@ -136,6 +140,10 @@ def gateway(endpoint, directory, internet, policy=None):
                     headers["anthropic-beta"] = self.headers["anthropic-beta"]
                 connection.request("POST", endpoint.prefix + path, body, headers)
                 response = connection.getresponse()
+                if watchdog is not None and watchdog.enforcing and connection.sock is not None:
+                    # A stream that sends nothing for this long is treated as stalled.
+                    connection.sock.settimeout(watchdog.stall_seconds)
+                stream = watchdog.stream() if watchdog is not None and path == "/v1/messages" else None
                 record["status"] = response.status
                 self.send_response(response.status)
                 self.send_header("Content-Type", response.getheader("Content-Type", "application/json"))
@@ -150,13 +158,22 @@ def gateway(endpoint, directory, internet, policy=None):
                     capture.flush()
                     self.wfile.write(chunk)
                     self.wfile.flush()
+                    if stream is not None:
+                        stream.feed(chunk)
+                        if watchdog.stopped.is_set():
+                            record["watchdog_stopped"] = watchdog.reason
+                            break
             except (OSError, http.client.HTTPException) as exc:
                 record["transport_error"] = type(exc).__name__
+                if isinstance(exc, TimeoutError) and watchdog is not None and watchdog.enforcing and sent:
+                    watchdog.fire("stall", {"silent_seconds": watchdog.stall_seconds})
                 if not sent:
                     self.send_error(502, "local inference unavailable")
             finally:
                 if "capture" in locals():
                     capture.close()
+                if locals().get("stream") is not None:
+                    stream.close()
                 connection.close()
                 slot.__exit__(None, None, None)
                 record["elapsed_seconds"] = time.monotonic() - started

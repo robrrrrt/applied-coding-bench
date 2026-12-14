@@ -3,11 +3,13 @@
 import json
 from pathlib import Path
 import re
+import threading
 import time
 
 from fixture import ROOT, archive, digest, starter_id, write_json
 from inference import gateway, guest_tunnel
 from tart_guest import disposable
+from watchdog import Watchdog
 
 
 def author(args, endpoint, directory, name, prepared, platform, seconds):
@@ -25,7 +27,9 @@ def author(args, endpoint, directory, name, prepared, platform, seconds):
         if not re.fullmatch(r"[a-f0-9]{40,64}", base_rev):
             raise RuntimeError("Missing baseline commit in guest")
         guest.run("/bin/sh", "-ec", 'cat > "$HOME/acb/author.py"', data=(ROOT / "tools/author.py").read_bytes())
-        with gateway(endpoint, directory, internet, getattr(args, "fixture_policy", None)) as (port, token), guest_tunnel(guest, port, directory) as url:
+        policy = getattr(args, "fixture_policy", None) or {}
+        dog = Watchdog(policy.get("watchdog", "observe"), policy.get("stall_seconds", 1800))
+        with gateway(endpoint, directory, internet, getattr(args, "fixture_policy", None), dog) as (port, token), guest_tunnel(guest, port, directory) as url:
             network = guest.run("/usr/bin/curl", "-fsS", "-o", "/dev/null", "--max-time", "10",
                                 "https://example.com/", timeout=15, check=False)
             if (network.returncode == 0) != internet:
@@ -36,8 +40,23 @@ def author(args, endpoint, directory, name, prepared, platform, seconds):
             setup_end = time.monotonic()
             write_json(directory / "started.json", {"fixture": name, "base_revision": base_rev,
                        "internet": args.internet, "deadline_seconds": seconds})
-            result = guest.run("/bin/sh", "-ec", 'exec "$HOME/.acb/venv/bin/python" "$HOME/acb/author.py"',
-                               data=json.dumps(config).encode(), timeout=seconds + 60, check=False)
+            finished = threading.Event()
+
+            def stop_agent():
+                # Ends the agent when the watchdog stops the sample; author.py then reports its exit.
+                while not finished.is_set():
+                    if dog.stopped.wait(5):
+                        guest.run("/bin/sh", "-c", 'pkill -TERM -f "\\.acb/bin/claude -p" || true', timeout=60, check=False)
+                        return
+
+            watcher = threading.Thread(target=stop_agent, daemon=True)
+            watcher.start()
+            try:
+                result = guest.run("/bin/sh", "-ec", 'exec "$HOME/.acb/venv/bin/python" "$HOME/acb/author.py"',
+                                   data=json.dumps(config).encode(), timeout=seconds + 60, check=False)
+            finally:
+                finished.set()
+                watcher.join(timeout=90)
             if result.returncode:
                 (directory / "worker-error.log").write_bytes(result.stderr)
                 raise RuntimeError("Guest author worker failed; a new first attempt must not be inferred")
@@ -78,6 +97,9 @@ def author(args, endpoint, directory, name, prepared, platform, seconds):
                     record["outcome"] = "agent_error"
                 elif not patch:
                     record["outcome"] = "empty_patch"
+            record["watchdog"] = dog.summary()
+            if dog.reason:
+                record["outcome"] = dog.reason
             record.update(fixture=name, platform=platform, setup_seconds=setup_end - start,
                           starter_sha256=starter_id(prepared), patch_sha256=digest(patch))
     record["capture_and_teardown_seconds"] = time.monotonic() - start - record["setup_seconds"] - record["author_seconds"]

@@ -84,7 +84,7 @@ class PublicRunner(unittest.TestCase):
                     endpoint.return_value.__enter__.return_value=Endpoint(cfg['models'][0]['url'],'test','private')
                     runner.main(['run','--config',str(p),'--id','101','--passes','3','--skip-published','--results',str(out)])
                     self.assertEqual(respond.call_count,runs,record)
-    def test_omlx_backends_accept_only_sampling_overrides(self):
+    def test_omlx_backends_accept_only_sampling_and_deadline_overrides(self):
         for backend,extra in [('omlx',{'checkpoint':'/nonexistent','executable':'/nonexistent'}),('installed',{'url':'http://127.0.0.1:9000','model':'test'})]:
             cfg=self.config();cfg['models']=[{'id':'m','label':'M','backend':backend,'deployment':'local',**extra}]
             with tempfile.TemporaryDirectory() as d:
@@ -93,7 +93,22 @@ class PublicRunner(unittest.TestCase):
                 p.write_text(json.dumps(cfg));runner.load_config(p)
                 cfg['profile']={'name':'short','overrides':{'thinking_tokens':100}}
                 p.write_text(json.dumps(cfg))
-                with self.assertRaisesRegex(ValueError,'only temperature, top_p and top_k'):runner.load_config(p)
+                with self.assertRaisesRegex(ValueError,'only sampling'):runner.load_config(p)
+                cfg['profile']={'name':'offload-deadline','overrides':{'author_seconds':14400,'transport_timeout_seconds':14400},'watchdog':'enforce','stall_seconds':1800}
+                p.write_text(json.dumps(cfg));loaded=runner.load_config(p)
+                row={'id':'001','version':1,'kind':'coding','group':'g','targets':[]}
+                pol=runner.effective(row,loaded,'off',1)
+                self.assertEqual((pol['author_seconds'],pol['watchdog'],pol['stall_seconds']),(14400,'enforce',1800))
+    def test_watchdog_settings_need_a_named_profile(self):
+        cfg=self.config()
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'c.json'
+            for profile,message in [({'name':'standard','watchdog':'enforce'},'named profile'),({'name':'x','watchdog':'kill'},'observe or enforce'),({'name':'x','stall_seconds':5},'at least 60')]:
+                cfg['profile']=profile;p.write_text(json.dumps(cfg))
+                with self.assertRaisesRegex(ValueError,message):runner.load_config(p)
+    def test_standard_profile_policy_has_no_watchdog_keys(self):
+        cfg=self.config();row={'id':'001','version':1,'kind':'coding','group':'g','targets':[]}
+        self.assertNotIn('watchdog',runner.effective(row,cfg,'off',1))
 
     def test_changed_configuration_cannot_resume(self):
         cfg=self.config();cfg['profile']={'name':'custom'}

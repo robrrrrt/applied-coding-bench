@@ -43,6 +43,10 @@ BATCH_KEYS = ('context_tokens', 'max_output_tokens', 'thinking_tokens', 'thinkin
 # The only controls a named profile may change on the oMLX backends: requests carry them and the
 # server settings are checked against them. Other controls change what the server loads.
 SAMPLING_CONTROLS = ('temperature', 'top_p', 'top_k')
+# The bench, not the server, enforces deadlines, so a named profile may also lengthen them: offloaded
+# experts stream from SSD and run several times slower, which would otherwise turn work into timeouts.
+DEADLINE_CONTROLS = ('author_seconds', 'transport_timeout_seconds')
+OMLX_PROFILE_CONTROLS = SAMPLING_CONTROLS + DEADLINE_CONTROLS
 SKIPPED = {'outcome': 'skipped', 'completed': False, 'passed': False}
 
 
@@ -68,7 +72,11 @@ def load_config(path):
     allowed = set(catalog.catalog()['defaults']) - {'passes', 'concurrency', 'guest_cpus', 'guest_mib', 'sudo'}
     if set(overrides) - allowed:
         raise ValueError('Unknown or unsupported profile overrides')
-    if profile['name'] == 'standard' and (overrides or profile.get('unverified_controls')):
+    if profile.get('watchdog', 'observe') not in ('observe', 'enforce'):
+        raise ValueError('Profile watchdog must be observe or enforce')
+    if not isinstance(profile.get('stall_seconds', 1800), int) or profile.get('stall_seconds', 1800) < 60:
+        raise ValueError('Profile stall_seconds must be an integer of at least 60')
+    if profile['name'] == 'standard' and (overrides or profile.get('unverified_controls') or 'watchdog' in profile or 'stall_seconds' in profile):
         raise ValueError('Changed controls require an explicitly named profile')
     ids = set()
     for m in cfg['models']:
@@ -91,14 +99,14 @@ def load_config(path):
             Endpoint(m['url'], m['model'], '', allow_remote=True, auth=m.get('auth', 'bearer'))
         elif m['backend'] == 'omlx':
             m['checkpoint'] = resolve(base, m['checkpoint']); m['executable'] = resolve(base, m['executable'])
-            if set(overrides) - set(SAMPLING_CONTROLS):
-                raise ValueError('Managed oMLX profiles may change only temperature, top_p and top_k; use an endpoint for other controls')
+            if set(overrides) - set(OMLX_PROFILE_CONTROLS):
+                raise ValueError('Managed oMLX profiles may change only sampling (temperature, top_p, top_k) and deadlines (author_seconds, transport_timeout_seconds); use an endpoint for other controls')
         else:
             Endpoint(m['url'], m['model'], '', auth=m.get('auth', 'bearer'))
             m['app'] = resolve(base, m.get('app', INSTALLED_APP))
             m['base_path'] = resolve(base, m.get('base_path', '~/.omlx'))
-            if set(overrides) - set(SAMPLING_CONTROLS):
-                raise ValueError('Installed oMLX profiles may change only temperature, top_p and top_k; use an endpoint for other controls')
+            if set(overrides) - set(OMLX_PROFILE_CONTROLS):
+                raise ValueError('Installed oMLX profiles may change only sampling (temperature, top_p, top_k) and deadlines (author_seconds, transport_timeout_seconds); use an endpoint for other controls')
         if m.get('qualification'):
             m['qualification'] = resolve(base, m['qualification'])
     env = cfg.setdefault('environment', {})
@@ -123,6 +131,8 @@ def effective(row, cfg, internet, passes, concurrency=4):
             if guest_base(cfg, row, target):
                 p[target + '_base'] = guest_base(cfg, row, target)
     p['internet'] = 'off' if internet == 'off' or p['internet'] == 'off' else 'on'
+    if cfg['profile'].get('watchdog') == 'enforce':
+        p.update(watchdog='enforce', stall_seconds=cfg['profile'].get('stall_seconds', 1800))
     if p.get('thinking_tokens') is not None and not 0 <= p['thinking_tokens'] < p['max_output_tokens']:
         raise ValueError('Thinking budget must leave answer tokens')
     if p['max_output_tokens'] < 1 or p['context_tokens'] < p['max_output_tokens']:

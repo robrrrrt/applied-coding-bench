@@ -65,7 +65,7 @@ Do this whenever the runtime changes and you want older rows to stay comparable.
 
 **Checkpoints change too.** If a checkpoint file is rewritten, even a tensor the measured configuration never loads, its hashes no longer match the lock. Restore the measured files for a bridge, or record the change and run the numerics check.
 
-**Speed changes.** Timeouts are already reported as their own outcome. When comparing across epochs, also compare the pass rate over finished samples, since that part does not depend on speed. Keep the deadline unchanged, so rows stay comparable with earlier epochs.
+**Speed changes.** Timeouts are already reported as their own outcome. Configurations that offload experts to SSD run several times slower; run them under a named deadline profile with the watchdog enforcing (see [Profiles](configuration.md#profiles)) rather than let the standard deadline turn slow work into timeouts. When comparing across epochs, also compare the pass rate over finished samples, since that part does not depend on speed. Keep the deadline unchanged, so rows stay comparable with earlier epochs.
 
 **When to start a new epoch.** Not for every release. Start one when a release changes kernels, parsers, loaders or sampling for models you report, when you need a fix, or on a fixed cadence. The numerics check makes it cheap to carry forward every model whose answers did not change.
 

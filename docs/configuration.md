@@ -86,7 +86,16 @@ Requests share the model's throughput, so each one is slower than when run alone
 
 ## Profiles
 
-The `standard` profile uses the catalog defaults. To change controls, give the profile another name, list changed settings in `overrides`, and list settings the server cannot enforce in `unverified_controls`. Endpoint models reference a qualification receipt that states the enforced controls and the evidence for them; HTTP acceptance alone does not show that a server enforces a hard thinking limit. With the `installed` and `omlx` backends a named profile may change only `temperature`, `top_p` and `top_k`; the bench writes them into the server settings and checks them before each batch. Use an endpoint for other changed controls.
+The `standard` profile uses the catalog defaults. To change controls, give the profile another name, list changed settings in `overrides`, and list settings the server cannot enforce in `unverified_controls`. Endpoint models reference a qualification receipt that states the enforced controls and the evidence for them; HTTP acceptance alone does not show that a server enforces a hard thinking limit. With the `installed` and `omlx` backends a named profile may change only sampling (`temperature`, `top_p`, `top_k`), which the bench writes into the server settings and checks before each batch, and deadlines (`author_seconds`, `transport_timeout_seconds`), which the bench enforces itself. Use an endpoint for other changed controls.
+
+**Slow configurations.** Experts offloaded to SSD can make a model several times slower, so the standard 30-minute coding deadline would turn work into timeouts. Give such configurations a named profile with a longer deadline and the watchdog in `enforce` mode:
+
+```json
+"profile": {"name": "offload-deadline", "overrides": {"author_seconds": 14400, "transport_timeout_seconds": 14400},
+            "watchdog": "enforce", "stall_seconds": 1800}
+```
+
+The watchdog (`tools/watchdog.py`) reads every streamed reply in the gateway. It fires when the output ends in a long, short-period repetition (16,000 characters repeating with a period of at most 2,000), when the same reply arrives four times, when three replies in a row are empty, or, in `enforce` mode, when a stream sends nothing for `stall_seconds`. In `enforce` mode it then stops the agent and records the sample as `loop` or `stall`: not graded, like `timeout`. In the default `observe` mode, used by the standard profile, it only records what fired in the private attempt record, so standard results stay comparable with runs made before the watchdog existed. Rows from a deadline profile are labeled with it; compare them with standard rows on the pass rate over finished samples.
 
 Each sample records its profile and, for the oMLX backends, its runtime epoch. Samples that differ in either are separate rows in the results and are never treated as duplicates, so `--skip-published` adds only passes that the same model, epoch and profile do not have yet.
 
