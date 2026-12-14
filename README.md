@@ -2,7 +2,7 @@
 
 Applied Coding Bench measures how coding models handle practical software defects, operating-system interfaces and precise technical claims. Models repair small repositories with pinned Claude Code, and independent tests grade the resulting patches in disposable macOS and Linux virtual machines. Response fixtures ask fixed questions with no tools or internet access.
 
-[Get started](docs/getting-started.md) · [Fixture catalog](FIXTURES.md) · [Model results](results/README.md) · [Comparison site](https://robrrrrt.github.io/applied-coding-bench/) · [Methodology](docs/methodology.md)
+[Get started](docs/getting-started.md) · [Fixture catalog](FIXTURES.md) · [Model results](https://robrrrrt.github.io/applied-coding-bench-results/) · [Results repository](https://github.com/robrrrrt/applied-coding-bench-results) · [Methodology](docs/methodology.md)
 
 ## Run a model
 

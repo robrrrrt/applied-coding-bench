@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import unittest.mock
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import public_site as site
 
@@ -26,7 +27,7 @@ class PublicSite(unittest.TestCase):
     def test_external_results_folder_with_campaigns(self):
         r={'model_id':'m','fixture_id':'101','fixture_version':1,'pass':1,'outcome':'pass','passed':True,'completed':True,'epoch':'R2'}
         state={'schema':1,'models':[{'id':'m','label':'Model M'}],'records':{'m/F101-v1/pass-001':r}}
-        catalog_before=(site.ROOT/'FIXTURES.md').read_text();readme_before=(site.ROOT/'results/README.md').read_text()
+        catalog_before=(site.ROOT/'FIXTURES.md').read_text()
         with tempfile.TemporaryDirectory() as d:
             results=Path(d)/'res';run=results/'campaigns/c1/R2/runs/x';run.mkdir(parents=True)
             (run/'fixture-results.json').write_text(json.dumps(state))
@@ -40,9 +41,16 @@ class PublicSite(unittest.TestCase):
             text=(results/'RESULTS.md').read_text()
             self.assertIn('Model M · R2',text);self.assertIn(site.HARNESS+'FIXTURES.md',text)
             self.assertIn('(campaigns/c1/R2/runs/x/fixture-results.json)',text)
-        # This repository's catalog and results are left alone.
+        # This repository's catalog is left alone.
         self.assertEqual((site.ROOT/'FIXTURES.md').read_text(),catalog_before)
-        self.assertEqual((site.ROOT/'results/README.md').read_text(),readme_before)
+    def test_default_build_writes_catalog_and_forwarding_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/'site').mkdir();(root/'site/stale.js').write_text('old')
+            with unittest.mock.patch.object(site,'fixtures',return_value=[]):site.build(root)
+            self.assertIn(site.RESULTS_SITE,(root/'FIXTURES.md').read_text())
+            self.assertEqual(sorted(p.name for p in (root/'site').iterdir()),['.nojekyll','index.html'])
+            self.assertIn('url='+site.RESULTS_SITE,(root/'site/index.html').read_text())
+            self.assertFalse((root/'results').exists())
     def test_catalog_has_complete_sections_and_real_prompt_links(self):
         data=site.load_results();rows=site.fixtures(data)
         self.assertEqual(len(rows),len(site.catalog()['fixtures']))

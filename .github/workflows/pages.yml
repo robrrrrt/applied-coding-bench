@@ -2,7 +2,7 @@ name: Build and publish benchmark
 on:
   push:
     branches: [main]
-    paths: ['results/**', 'fixtures/**', 'tools/**', 'web/**', 'docs/**', '.github/workflows/pages.yml']
+    paths: ['fixtures/**', 'tools/**', 'web/**', 'docs/**', '.github/workflows/pages.yml']
   pull_request:
   workflow_dispatch:
 permissions:

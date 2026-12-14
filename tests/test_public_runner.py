@@ -82,8 +82,14 @@ class PublicRunner(unittest.TestCase):
                 p=Path(d)/'c.json';p.write_text(json.dumps(cfg));out=Path(d)/'run'
                 with patch.object(runner,'validate'),patch.object(runner,'endpoint') as endpoint,patch.object(runner,'response',return_value={'outcome':'pass','passed':True,'completed':True}) as respond:
                     endpoint.return_value.__enter__.return_value=Endpoint(cfg['models'][0]['url'],'test','private')
-                    runner.main(['run','--config',str(p),'--id','101','--passes','3','--skip-published','--results',str(out)])
+                    runner.main(['run','--config',str(p),'--id','101','--passes','3','--skip-published','--published',d,'--results',str(out)])
                     self.assertEqual(respond.call_count,runs,record)
+    def test_skip_published_needs_a_results_folder(self):
+        cfg=self.config();cfg['profile']={'name':'endpoint','unverified_controls':['thinking_tokens']}
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'c.json';p.write_text(json.dumps(cfg))
+            with patch.object(runner,'validate'),self.assertRaisesRegex(ValueError,'needs --published'):
+                runner.main(['run','--config',str(p),'--id','101','--skip-published','--results',str(Path(d)/'run')])
     def test_published_folder_is_passed_through(self):
         cfg=self.config();cfg['profile']={'name':'endpoint','unverified_controls':['thinking_tokens']}
         with tempfile.TemporaryDirectory() as d,patch('public_site.load_results',return_value={'records':[]}) as load,patch('public_site.public_export',return_value={}):

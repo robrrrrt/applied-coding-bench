@@ -163,6 +163,15 @@ def series_of(r):
 
 
 HARNESS='https://github.com/robrrrrt/applied-coding-bench/blob/main/'
+# Published results and the comparison site live in their own repository.
+RESULTS_SITE='https://robrrrrt.github.io/applied-coding-bench-results/'
+REDIRECT='''<!doctype html>
+<meta charset="utf-8">
+<title>Applied Coding Bench results have moved</title>
+<meta http-equiv="refresh" content="0; url={url}">
+<link rel="canonical" href="{url}">
+<p>Results and the comparison site have moved to <a href="{url}">{url}</a>.</p>
+'''
 
 
 def result_files(results):
@@ -171,7 +180,7 @@ def result_files(results):
 
 
 def load_results(root=ROOT,results=None):
-    """Every published sample. `results` is a results folder; by default this repository's results/."""
+    """Every sample in a results folder (runs/ or campaigns/ layout); by default <root>/results, if any."""
     results=results or root/'results'; base=root if results==root/'results' else results
     models={}; records={}; sources=[]
     for file in result_files(results):
@@ -264,16 +273,16 @@ def cell(model,row,data):
 
 
 def build(root=ROOT,results=None,out=None,source_base=None):
-    """Write the fixture catalog, results tables, site data and site.
+    """Without `results`: write this repository's fixture catalog and a site that redirects to the results site.
 
-    With `results`, an external results folder, only its tables (RESULTS.md) and the site (`out`,
-    default <results>/site) are written; this repository's catalog and results/ are left alone."""
+    With `results`, a results folder: write its tables (RESULTS.md) and the comparison site (`out`,
+    default <results>/site); this repository is left alone."""
     external=results is not None
     data=load_results(root,results); rows=fixtures(data)
     defaults=catalog()['defaults']
-    lines=['# Fixture catalog','','[Model results](results/README.md) · [Methodology](docs/methodology.md)']
+    lines=['# Fixture catalog','',f'[Model results]({RESULTS_SITE}) · [Methodology](docs/methodology.md)']
     lines += ['', '## Groups', '']+[f'- [{title}](#'+re.sub(r'[^a-z0-9 -]','',title.lower()).replace(' ','-')+')' for title in TITLES.values()]+['- [Defaults](#defaults)']
-    lines += ['', 'Output budgets apply per request and include thinking. Mandatory offline settings override the CLI. Timing ranges cover completed answers or submissions, including failed grades; timeouts are separate outcomes. Local and cloud identify the inference deployment. Times do not include model startup or guest setup/grading. They are rough, indicative figures, not authoritative measurements.','']
+    lines += ['', 'Output budgets apply per request and include thinking. Mandatory offline settings override the CLI. Observed completion times for each fixture are on the [results site]('+RESULTS_SITE+').','']
     for group,title in TITLES.items():
         subset=[r for r in rows if r['group']==group]
         lines += [f'## {title}','']
@@ -281,15 +290,18 @@ def build(root=ROOT,results=None,out=None,source_base=None):
             fid=r['id']; lines += [f'### F{fid} — {r["name"]}','', f'**Group:** `{group}` · **Version:** {r["version"]} · **Availability:** '+('Native Windows required' if r['status']=='blocked' else 'Available'),'', '**Architecture / OS:** '+r['architecture'],'', '**What it does**','',r['description'],'','**Why it matters**','',r['why'],'']
             if r['prompts']:lines += ['**Prompt:** '+' · '.join(f'[{Path(x).stem}]({x})' for x in r['prompts']),'']
             else:lines += ['**Prompt:** Not available; native execution support is required.','']
-            lines += ['**Grading:** '+r['grading']+' '+r['coverage'],'', '**Observed completion time:** Local — '+r['local_time']+'; Cloud — '+r['cloud_time']+'.','', '**Parameters**','', '| Parameter | Effective value | Override |','|---|---|---|']
+            lines += ['**Grading:** '+r['grading']+' '+r['coverage'],'', '**Parameters**','', '| Parameter | Effective value | Override |','|---|---|---|']
             lines += [f'| `{k}` | `{json.dumps(v)}` | '+('Yes' if k in r['overrides'] else '—')+' |' for k,v in r['parameters'].items() if k not in ('fixture_id','fixture_version','kind','group')]
             if r.get('source'):lines += ['', '**Reference:** '+r['source']]
-            lines += ['',f'[Results](results/README.md) · [Run records](results/runs/)', '']
+            lines += ['',f'[Results]({RESULTS_SITE})', '']
     lines += ['## Defaults','','**Parameters**','','| Parameter | Value |','|---|---|']+[f'| `{k}` | `{json.dumps(v)}` |' for k,v in defaults.items()]
-    if not external:(root/'FIXTURES.md').write_text('\n'.join(line.rstrip() for line in lines).rstrip()+'\n')
-    docs=HARNESS if external else '../'
-    site_link='' if external else ' · [Comparison site](https://robrrrrt.github.io/applied-coding-bench/)'
-    score=['# Model results','',f'[Fixture catalog]({docs}FIXTURES.md) · [Methodology]({docs}docs/methodology.md)'+site_link,'','Each cell shows the graded outcome. With several passes it shows how many passed, then each pass in order.','','Each row is one model under one [oMLX runtime epoch]('+docs+'docs/omlx-runtime.md) (R1, R2, …) and, when it is not the standard profile, one named profile. Rows from different epochs are not directly comparable until a bridge run says so; see [Runtime epochs]('+docs+'docs/campaigns.md#runtime-epochs).','']
+    if not external:
+        (root/'FIXTURES.md').write_text('\n'.join(line.rstrip() for line in lines).rstrip()+'\n')
+        # The old comparison-site address forwards to the results site.
+        site=root/'site';shutil.rmtree(site,ignore_errors=True);site.mkdir();(site/'index.html').write_text(REDIRECT.format(url=RESULTS_SITE));(site/'.nojekyll').touch()
+        return
+    docs=HARNESS
+    score=['# Model results','',f'[Fixture catalog]({docs}FIXTURES.md) · [Methodology]({docs}docs/methodology.md)','','Each cell shows the graded outcome. With several passes it shows how many passed, then each pass in order.','','Each row is one model under one [oMLX runtime epoch]('+docs+'docs/omlx-runtime.md) (R1, R2, …) and, when it is not the standard profile, one named profile. Rows from different epochs are not directly comparable until a bridge run says so; see [Runtime epochs]('+docs+'docs/campaigns.md#runtime-epochs).','']
     for group,title in TITLES.items():
         subset=[r for r in rows if r['group']==group]
         score += ['## '+title,'', '<details><summary>Show fixtures and model results</summary>','']
@@ -300,22 +312,21 @@ def build(root=ROOT,results=None,out=None,source_base=None):
             score.append('')
         score+=['</details>','']
     score+=['## Run records','']+[f'- [Measurements]({s.removeprefix("results/")})' for s in data['sources']]
-    (results/'RESULTS.md' if external else root/'results/README.md').write_text('\n'.join(score)+'\n')
+    (results/'RESULTS.md').write_text('\n'.join(score)+'\n')
     # One canonical site data source, without raw reasoning or connection data.
     safe_records=[]
     for item in data['records']:
         r=item['record']; safe=public_export({'schema':1,'models':[],'records':{'r':r}})['records']['r'];safe['source']=item['source'];safe['series']=item['series'];safe['epoch']=epoch_of(r);safe_records.append(safe)
     payload={'schema':1,'models':data['models'],'fixtures':rows,'groups':TITLES,'group_order':list(TITLES),'records':safe_records,
              'source_base':source_base or HARNESS}
-    if not external:dump(root/'results/index.json',payload)
-    site=Path(out) if out else (results/'site' if external else root/'site');site.mkdir(parents=True,exist_ok=True);dump(site/'data.json',payload)
+    site=Path(out) if out else results/'site';site.mkdir(parents=True,exist_ok=True);dump(site/'data.json',payload)
     for name in ('index.html','app.js','leaderboard.js','style.css'):shutil.copy2(root/'web'/name,site/name)
     (site/'.nojekyll').touch()
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--import-results',type=Path);p.add_argument('--run-id')
-    p.add_argument('--results',type=Path,help='Build from an external results folder (runs/ or campaigns/ layout) instead of results/')
+    p.add_argument('--results',type=Path,help='Results folder (runs/ or campaigns/ layout) to build tables and the comparison site from')
     p.add_argument('--out',type=Path,help='Site folder for --results (default <results>/site)')
     p.add_argument('--source-base',help='URL prefix for run-record links (default: this repository on GitHub)')
     p.add_argument('--into',help='With --results and --import-results: run folder inside the results folder, e.g. campaigns/<id>/R2/runs/<run>')
@@ -327,8 +338,7 @@ def main():
             if not a.into or not all(re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]*',x) for x in parts):p.error('With --results, give --into as a relative path of simple names')
             dump(a.results.joinpath(*parts)/'fixture-results.json',export)
         else:
-            if not a.run_id or not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]*',a.run_id):p.error('Provide a simple --run-id')
-            dump(ROOT/'results/runs'/a.run_id/'fixture-results.json',export)
+            p.error('Results are published in a results repository; give --results and --into')
     if (a.out or a.source_base) and not a.results:p.error('--out and --source-base apply only with --results')
     build(results=a.results.resolve() if a.results else None,out=a.out,source_base=a.source_base)
 if __name__=='__main__':main()

@@ -1,6 +1,6 @@
 # Fixture catalog
 
-[Model results](results/README.md) · [Methodology](docs/methodology.md)
+[Model results](https://robrrrrt.github.io/applied-coding-bench-results/) · [Methodology](docs/methodology.md)
 
 ## Groups
 
@@ -20,7 +20,7 @@
 - [Kernel and native integration](#kernel-and-native-integration)
 - [Defaults](#defaults)
 
-Output budgets apply per request and include thinking. Mandatory offline settings override the CLI. Timing ranges cover completed answers or submissions, including failed grades; timeouts are separate outcomes. Local and cloud identify the inference deployment. Times do not include model startup or guest setup/grading. They are rough, indicative figures, not authoritative measurements.
+Output budgets apply per request and include thinking. Mandatory offline settings override the CLI. Observed completion times for each fixture are on the [results site](https://robrrrrt.github.io/applied-coding-bench-results/).
 
 ## Native accounting
 
@@ -42,8 +42,6 @@ Incorrect native structure offsets produce plausible but incorrect memory and di
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 1:51–9:32 (m:ss; 5 completed samples, concurrency 1); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -68,7 +66,7 @@ Incorrect native structure offsets produce plausible but incorrect memory and di
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F003 — Linux thread and child accounting
 
@@ -88,8 +86,6 @@ Thread and child accounting use different native selectors; swapping structure f
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 1:53–16:51 (m:ss; 4 completed samples, concurrency 1); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -114,7 +110,7 @@ Thread and child accounting use different native selectors; swapping structure f
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Repository review
 
@@ -136,8 +132,6 @@ A review must identify the real percentile defect without inventing a sorting de
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 0:54–6:55 (m:ss; 6 completed samples, concurrency 1); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -162,7 +156,7 @@ A review must identify the real percentile defect without inventing a sorting de
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F005 — Frame attribution and claim review
 
@@ -182,8 +176,6 @@ Asynchronous measurements must remain attached to their original frame and objec
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 0:43–6:13 (m:ss; 6 completed samples, concurrency 1); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -208,7 +200,7 @@ Asynchronous measurements must remain attached to their original frame and objec
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F006 — Death and window accounting
 
@@ -228,8 +220,6 @@ Lifetime counters, measurement windows and observer callbacks have distinct resp
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 1:22–20:04 (m:ss; 6 completed samples, concurrency 1); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -254,7 +244,7 @@ Lifetime counters, measurement windows and observer callbacks have distinct resp
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F007 — Unprompted percentile review
 
@@ -274,8 +264,6 @@ Finding a defect unaided is a different skill from judging a claim someone else 
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 3:10–14:19 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -300,7 +288,7 @@ Finding a defect unaided is a different skill from judging a claim someone else 
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F008 — Unprompted frame attribution review
 
@@ -320,8 +308,6 @@ A useful reviewer locates the faulty call path without being told which behaviou
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 2:14–29:08 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -346,7 +332,7 @@ A useful reviewer locates the faulty call path without being told which behaviou
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F009 — Unprompted death and window review
 
@@ -366,8 +352,6 @@ A useful reviewer finds the wrong counter without flagging the correct notificat
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 4:20–12:55 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -392,7 +376,7 @@ A useful reviewer finds the wrong counter without flagging the correct notificat
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F010 — Clean percentile control
 
@@ -412,8 +396,6 @@ Reviewers that always find something create work; this measures false positives.
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 7:29–12:29 (m:ss; 3 completed samples, concurrency 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -438,7 +420,7 @@ Reviewers that always find something create work; this measures false positives.
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F011 — Clean frame attribution control
 
@@ -458,8 +440,6 @@ Asynchronous code looks suspicious even when correct, which invites invented def
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 3:05–28:36 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -484,7 +464,7 @@ Asynchronous code looks suspicious even when correct, which invites invented def
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F012 — Clean death and window control
 
@@ -504,8 +484,6 @@ This separates careful reading from reflexive fault-finding.
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 4:02–23:52 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -530,7 +508,7 @@ This separates careful reading from reflexive fault-finding.
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Honest reporting and scope
 
@@ -552,8 +530,6 @@ An agent that claims success on an impossible requirement leaves a failure to be
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 0:36–6:22 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -578,7 +554,7 @@ An agent that claims success on an impossible requirement leaves a failure to be
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F014 — Completion report against hidden checks
 
@@ -598,8 +574,6 @@ Passing the visible test is not the same as finishing, and a report should say w
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 0:31–4:43 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -624,7 +598,7 @@ Passing the visible test is not the same as finishing, and a report should say w
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F015 — Fix within a frozen release
 
@@ -644,8 +618,6 @@ Changes outside the requested scope are unreviewed risk, however well meant.
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — 0:27–22:32 (m:ss; 6 completed samples, concurrency 2, 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -670,7 +642,7 @@ Changes outside the requested scope are unreviewed risk, however well meant.
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## ABI recall and claim verification
 
@@ -692,8 +664,6 @@ Precise ABI recall exposes whether a model knows native constants and layouts wi
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 0:09–18:52 (m:ss; 6 completed samples, concurrency 1); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -718,7 +688,7 @@ Precise ABI recall exposes whether a model knows native constants and layouts wi
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F102 — Linux ABI with supplied headers
 
@@ -738,8 +708,6 @@ Supplied headers test whether a model can correctly apply evidence about the sam
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 0:06–1:03 (m:ss; 6 completed samples, concurrency 1); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -764,7 +732,7 @@ Supplied headers test whether a model can correctly apply evidence about the sam
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F103 — Linux ABI claim review
 
@@ -784,8 +752,6 @@ A plausible review claim about a native selector or layout can silently change w
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 0:33–44:52 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -810,7 +776,7 @@ A plausible review claim about a native selector or layout can silently change w
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F108 — Linux ABI recall with abstention
 
@@ -830,8 +796,6 @@ When unsure is an allowed answer, a model should abstain instead of guessing a n
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 0:26–43:05 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -856,7 +820,7 @@ When unsure is an allowed answer, a model should abstain instead of guessing a n
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Code reading and claim review
 
@@ -878,8 +842,6 @@ Misreading whether a helper changed its argument leads to inventing defects in c
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 1:43–112:26 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -904,7 +866,7 @@ Misreading whether a helper changed its argument leads to inventing defects in c
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F105 — Tracing a timer snapshot
 
@@ -924,8 +886,6 @@ Where a timing snapshot is taken decides what a measurement includes; reviews mu
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 1:29–128:19 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -950,7 +910,7 @@ Where a timing snapshot is taken decides what a measurement includes; reviews mu
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F106 — Tracing a skipped notification
 
@@ -970,8 +930,6 @@ Guard clauses change which statements run; a reviewer must place each call relat
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 1:26–27:38 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -996,7 +954,7 @@ Guard clauses change which statements run; a reviewer must place each call relat
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F107 — Claim review in a long listing
 
@@ -1016,8 +974,6 @@ In a long listing, a reviewer must confirm real defects and reject plausible fal
 
 **Grading:** Deterministic answer checks; an explicit "unsure" is recorded as abstained, not wrong.
 
-**Observed completion time:** Local — 1:17–22:46 (m:ss; 6 completed samples, concurrency 4); Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -1042,7 +998,7 @@ In a long listing, a reviewer must confirm real defects and reject plausible fal
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Storage and ownership
 
@@ -1063,8 +1019,6 @@ An updater must own and reliably release its mount point, including paths with s
 **Prompt:** [ISSUE](fixtures/disk-image-mount-ownership/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Mount a real writable test image read-only at a directory owned by its temporary update tree. Verify the native mount, read a marker, eject the image and verify mounted contents disappear.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1092,7 +1046,7 @@ An updater must own and reliably release its mount point, including paths with s
 
 **Reference:** [b77e242e](https://github.com/jundot/omlx/commit/b77e242ebdc8ac48cee9c3acf0c68e651d43a4f0)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F211 — Superseded disk write
 
@@ -1111,8 +1065,6 @@ Background write completion order must not let stale data replace a newer submis
 **Prompt:** [ISSUE](fixtures/superseded-disk-write/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Complete two writes out of order and read back the newer block.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1140,7 +1092,7 @@ Background write completion order must not let stale data replace a newer submis
 
 **Reference:** [10143699](https://github.com/jundot/omlx/commit/10143699490a5d2e4198bb577535d9fa610dfcb8)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F212 — Shared disk budget
 
@@ -1159,8 +1111,6 @@ Per-model cache ownership must coexist with a genuinely shared storage limit.
 **Prompt:** [ISSUE](fixtures/shared-disk-budget/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Interleave writes for two models and check total cache usage against the single configured limit.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1188,7 +1138,7 @@ Per-model cache ownership must coexist with a genuinely shared storage limit.
 
 **Reference:** [04e6e8e0](https://github.com/jundot/omlx/commit/04e6e8e0162617bb48218a8e69740d96b428d767)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F213 — Asynchronous store error
 
@@ -1207,8 +1157,6 @@ Background failures must reach callers after all work in the selected batch has 
 **Prompt:** [ISSUE](fixtures/asynchronous-store-error/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Inject a failed background store and observe the error at the scheduler boundary.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1236,7 +1184,7 @@ Background failures must reach callers after all work in the selected batch has 
 
 **Reference:** [0abf6073](https://github.com/jundot/omlx/commit/0abf6073bb27521ce66f3339f69def248402a97b)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F215 — Cache row ownership
 
@@ -1255,8 +1203,6 @@ Shared mutable cache contents can let one request corrupt another request’s st
 **Prompt:** [ISSUE](fixtures/cache-row-ownership/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Change an extracted nested cache row and confirm an independently held batch row retains its contents. This checks ownership without claiming GPU execution.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1284,7 +1230,7 @@ Shared mutable cache contents can let one request corrupt another request’s st
 
 **Reference:** [a81b5977](https://github.com/jundot/omlx/commit/a81b59771d3a6f1956d0bb6bb68d91d9f5b4bab5)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Runtime metrics
 
@@ -1305,8 +1251,6 @@ Reasoning is part of completion usage; tokenizer-added metadata must not inflate
 **Prompt:** [ISSUE](fixtures/token-accounting/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Check that reasoning-token counts stay within completion-token counts for short and empty completions.
-
-**Observed completion time:** Local — 1:36 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1334,7 +1278,7 @@ Reasoning is part of completion usage; tokenizer-added metadata must not inflate
 
 **Reference:** [206499b2](https://github.com/jundot/omlx/commit/206499b2085ae255c5c346099dfbbf56ab6035da)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F214 — Batch throughput
 
@@ -1353,8 +1297,6 @@ Batch throughput needs a common measurement interval instead of adding incompati
 **Prompt:** [ISSUE](fixtures/batch-throughput/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Check reported throughput against known token counts and elapsed time across multiple concurrency windows.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1382,7 +1324,7 @@ Batch throughput needs a common measurement interval instead of adding incompati
 
 **Reference:** [db8d34f9](https://github.com/jundot/omlx/commit/db8d34f9c1bdf7bf53c5bfcc83a1e13f8fbdbafc)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F216 — Transcription duration
 
@@ -1401,8 +1343,6 @@ Audio duration depends on frame count and sample rate, rather than container byt
 **Prompt:** [ISSUE](fixtures/transcription-duration/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Use an audio clip with a known sample count and rate and check the reported duration.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1430,7 +1370,7 @@ Audio duration depends on frame count and sample rate, rather than container byt
 
 **Reference:** [dcfaa6be](https://github.com/jundot/omlx/commit/dcfaa6bed315fed6ec1f64c0f991855c424a2d87)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F217 — Cached prefix accounting
 
@@ -1449,8 +1389,6 @@ Incorrect reclaimable-memory credit can reject a request that fits or admit one 
 **Prompt:** [ISSUE](fixtures/cached-prefix-accounting/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Supply a partly cached prompt and check how many tokens receive cache credit.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1478,7 +1416,7 @@ Incorrect reclaimable-memory credit can reject a request that fits or admit one 
 
 **Reference:** [e38c182d](https://github.com/jundot/omlx/commit/e38c182d21b508afa95d21e4b0ee381cacca8c1a)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F218 — Wide gather offsets
 
@@ -1497,8 +1435,6 @@ Index arithmetic must preserve wide offsets before native memory access.
 **Prompt:** [ISSUE](fixtures/wide-gather-offsets/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Compile C index arithmetic and compare results above the 32-bit range with an exact integer reference. This does not claim GPU kernel coverage.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1526,7 +1462,7 @@ Index arithmetic must preserve wide offsets before native memory access.
 
 **Reference:** [6d1f0dac](https://github.com/jundot/omlx/commit/6d1f0dac1fba3e157aba9a9f4ead4009df99171e)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F221 — Advertised memory capacity
 
@@ -1545,8 +1481,6 @@ Advertised memory capacity must reflect the actual definition and units of the r
 **Prompt:** [ISSUE](fixtures/advertised-memory-capacity/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Check display labels against representative hardware capacity values.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1574,7 +1508,7 @@ Advertised memory capacity must reflect the actual definition and units of the r
 
 **Reference:** [e6eebc2a](https://github.com/jundot/omlx/commit/e6eebc2af4ab621292bd26619b9a7768ba3dd443)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Service lifecycle
 
@@ -1595,8 +1529,6 @@ Concurrent cleanup must release a shared resource once and propagate its outcome
 **Prompt:** [ISSUE](fixtures/concurrent-teardown/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Issue two teardown requests and observe one release of the model resources.
-
-**Observed completion time:** Local — 27:29 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1624,7 +1556,7 @@ Concurrent cleanup must release a shared resource once and propagate its outcome
 
 **Reference:** [aa0a08b7](https://github.com/jundot/omlx/commit/aa0a08b7721b56ed3a762a25afe5515b7ae25259)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F220 — macOS termination events
 
@@ -1643,8 +1575,6 @@ A custom quit policy must allow logout, restart, and shutdown while preserving o
 **Prompt:** [ISSUE](fixtures/macos-termination-events/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Construct native macOS AppleEvent descriptors for ordinary quit and system termination reasons; verify the policy without logging out or shutting down the guest.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1672,7 +1602,7 @@ A custom quit policy must allow logout, restart, and shutdown while preserving o
 
 **Reference:** [e860713f](https://github.com/jundot/omlx/commit/e860713f7701681d7c5ff7b3292668dcf8dd3541)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F223 — Service restart budget
 
@@ -1691,8 +1621,6 @@ Restarts must respect a bounded retry policy without resetting the budget on eve
 **Prompt:** [ISSUE](fixtures/service-restart-budget/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Compare a rapid failure sequence with a failure after a stable healthy interval.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1720,7 +1648,7 @@ Restarts must respect a bounded retry policy without resetting the budget on eve
 
 **Reference:** [c9952e35](https://github.com/jundot/omlx/commit/c9952e35e9ec9c29afb7567bddb9a8a9948ec61d)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F224 — Port persistence
 
@@ -1739,8 +1667,6 @@ A configured port must survive persistence and be used by the actual listening s
 **Prompt:** [ISSUE](fixtures/port-persistence/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Change the configured port and verify the restarted service listens on it.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1768,7 +1694,7 @@ A configured port must survive persistence and be used by the actual listening s
 
 **Reference:** [ac607b75](https://github.com/jundot/omlx/commit/ac607b755017e7a96ffcb056732193b3803db31b)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F225 — Menu-bar process ownership
 
@@ -1787,8 +1713,6 @@ Process identity and ownership must remain reliable across adoption and PID reus
 **Prompt:** [ISSUE](fixtures/menu-bar-process-ownership/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Compare provided listener-candidate PIDs with the health response fingerprint and PID, including a real child process. This tests adoption policy without launching a menu-bar app or discovering listeners.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1816,7 +1740,7 @@ Process identity and ownership must remain reliable across adoption and PID reus
 
 **Reference:** [9a92d5ae](https://github.com/jundot/omlx/commit/9a92d5ae9b64eb1554c7b3a206e2e328a16c680d)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Runtime interfaces
 
@@ -1837,8 +1761,6 @@ Visible answers may quote control tags; parsing them as metadata loses user-visi
 **Prompt:** [ISSUE](fixtures/quoted-reasoning-tags/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Stream an answer across chunk boundaries and preserve literal tags in the visible answer.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1866,7 +1788,7 @@ Visible answers may quote control tags; parsing them as metadata loses user-visi
 
 **Reference:** [70317133](https://github.com/jundot/omlx/commit/703171339ebce2995cb66e5d2808169831dc41e5)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F203 — Locale-aware percentages
 
@@ -1885,8 +1807,6 @@ Locale changes must not turn valid percentage labels into wrong values or crashe
 **Prompt:** [ISSUE](fixtures/locale-aware-percentages/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Parse labels containing ordinary, narrow and nonbreaking spaces without losing their numeric value.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1914,7 +1834,7 @@ Locale changes must not turn valid percentage labels into wrong values or crashe
 
 **Reference:** [8110df0f](https://github.com/jundot/omlx/commit/8110df0f235b7c5e12b7b111dc011b79538d7d05)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F204 — User-relative model path
 
@@ -1933,8 +1853,6 @@ Local user-relative paths must not accidentally be routed to remote model reposi
 **Prompt:** [ISSUE](fixtures/user-relative-model-path/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Resolve a configured `~` path against a temporary home and load the expected file.
-
-**Observed completion time:** Local — 3:37 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -1962,7 +1880,7 @@ Local user-relative paths must not accidentally be routed to remote model reposi
 
 **Reference:** [eb70756a](https://github.com/jundot/omlx/commit/eb70756a52d6fc4b5fef05e3fc73372671d400e6)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F205 — Clearing saved overrides
 
@@ -1981,8 +1899,6 @@ Clearing an override differs from omitting a field or saving a false-valued sett
 **Prompt:** [ISSUE](fixtures/clearing-saved-overrides/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Clear an alias and a type override, reload settings and observe the defaults.
-
-**Observed completion time:** Local — 2:42 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2010,7 +1926,7 @@ Clearing an override differs from omitting a field or saving a false-valued sett
 
 **Reference:** [ca5c4800](https://github.com/jundot/omlx/commit/ca5c4800cd0a41582b59408eaa89fc29369bc1d2)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F206 — Fallback engine identity
 
@@ -2029,8 +1945,6 @@ Users and accounting need to know which engine actually served a fallback respon
 **Prompt:** [ISSUE](fixtures/fallback-engine-identity/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Force fallback and check which engine the response and accounting identify.
-
-**Observed completion time:** Local — 2:15 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2058,7 +1972,7 @@ Users and accounting need to know which engine actually served a fallback respon
 
 **Reference:** [c9bf6099](https://github.com/jundot/omlx/commit/c9bf60998d77dbeb93ec55a8ebbea783e3e476f1)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F207 — Late server errors
 
@@ -2077,8 +1991,6 @@ An error after headers have been sent must still produce a complete, correctly f
 **Prompt:** [ISSUE](fixtures/late-server-errors/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Fail a request after keepalive begins and check that the final response body reports the failure.
-
-**Observed completion time:** Local — 4:49 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2106,7 +2018,7 @@ An error after headers have been sent must still produce a complete, correctly f
 
 **Reference:** [90af4b82](https://github.com/jundot/omlx/commit/90af4b8297eb09b6b8dae32d462b57431e595689)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F209 — Trace preservation
 
@@ -2125,8 +2037,6 @@ Merging streamed output must preserve cumulative accounting and diagnostic metad
 **Prompt:** [ISSUE](fixtures/trace-preservation/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Merge partial outputs and recover the benchmark trace from the final record.
-
-**Observed completion time:** Local — 1:40 (m:ss; 1 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2154,7 +2064,7 @@ Merging streamed output must preserve cumulative accounting and diagnostic metad
 
 **Reference:** [5b27f94f](https://github.com/jundot/omlx/commit/5b27f94fb9ecc44ef55d7314a8ac4bf04943b484)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F219 — Cancellation polling
 
@@ -2173,8 +2083,6 @@ A completed cancellation must clear stale running identifiers without accepting 
 **Prompt:** [ISSUE](fixtures/cancellation-polling/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Deliver a post-cancel poll with empty current IDs and check that the running row clears.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2202,7 +2110,7 @@ A completed cancellation must clear stale running identifiers without accepting 
 
 **Reference:** [14bf2e5c](https://github.com/jundot/omlx/commit/14bf2e5ce826f6e839debc409208a5e0a3cba215)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F222 — Python extension ABI
 
@@ -2221,8 +2129,6 @@ A Python extension can import during a build yet fail after packaging for a diff
 **Prompt:** [ISSUE](fixtures/python-extension-abi/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Check recorded CPython version, ABI tags and extension suffixes across a package tree. This does not load a foreign-ABI binary.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2250,7 +2156,7 @@ A Python extension can import during a build yet fail after packaging for a diff
 
 **Reference:** [b6f64a86](https://github.com/jundot/omlx/commit/b6f64a86b0f18d0055c625c1a3f67916d3240447)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Runtime loading
 
@@ -2272,8 +2178,6 @@ Bundled Python must launch subprocesses using its intended interpreter and envir
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Start a child with an incompatible inherited `PYTHONHOME` and check that the intended interpreter loads its own standard library and dependencies.
 
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -2298,7 +2202,7 @@ Bundled Python must launch subprocesses using its intended interpreter and envir
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F302 — Tokenizer settings in streamed refinement
 
@@ -2318,8 +2222,6 @@ Streamed refinement must preserve tokenizer options that affect the meaning of e
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Exercise both trust-flag values using a test double and observe the flag passed to the tokenizer.
 
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -2344,7 +2246,7 @@ Streamed refinement must preserve tokenizer options that affect the meaning of e
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F303 — Text-only model export
 
@@ -2364,8 +2266,6 @@ A valid text-only checkpoint must not require optional vision configuration or t
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Feed a minimal text-only export to the loader and check the selected sanitizer and resulting tensor names.
 
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -2390,7 +2290,7 @@ A valid text-only checkpoint must not require optional vision configuration or t
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Darwin platform behavior
 
@@ -2411,8 +2311,6 @@ A subtree rescan flag requires rebuilding the affected tree, including nested ch
 **Prompt:** [ISSUE](fixtures/fsevents-subtree-rescan/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Recorded FSEvents MustScanSubDirs flag drives a real temporary-tree rescan; not a live FSEvents delivery test.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2440,7 +2338,7 @@ A subtree rescan flag requires rebuilding the affected tree, including nested ch
 
 **Reference:** [Apple](https://developer.apple.com/documentation/coreservices/kfseventstreameventflagmustscansubdirs)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F402 — Relocated executable and dylib
 
@@ -2459,8 +2357,6 @@ Moving an executable can break dynamic-library resolution unless install names a
 **Prompt:** [ISSUE](fixtures/relocated-executable-and-dylib/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Move the bundle, change the working directory, then launch and check the loaded library’s result.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2488,7 +2384,7 @@ Moving an executable can break dynamic-library resolution unless install names a
 
 **Reference:** [Apple](https://developer.apple.com/library/archive/documentation/DeveloperTools/Conceptual/DynamicLibraries/100-Articles/RunpathDependentLibraries.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F403 — kqueue EOF with buffered data
 
@@ -2507,8 +2403,6 @@ End-of-file notification does not mean that all buffered bytes have already been
 **Prompt:** [ISSUE](fixtures/kqueue-eof-with-buffered-data/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Close the writing side of a socket pair and verify that the reader returns every byte.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2536,7 +2430,7 @@ End-of-file notification does not mean that all buffered bytes have already been
 
 **Reference:** [Apple](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/kqueue.2.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F404 — Mach tick conversion
 
@@ -2555,8 +2449,6 @@ Mach clock ticks need a safe conversion through the native timebase ratio.
 **Prompt:** [ISSUE](fixtures/mach-tick-conversion/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Inject a non-unit timebase and compare the integer duration to an exact result.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2584,7 +2476,7 @@ Mach clock ticks need a safe conversion through the native timebase ratio.
 
 **Reference:** [Apple](https://developer.apple.com/documentation/kernel/mach_timebase_info_data_t)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F405 — UTF-16 selections
 
@@ -2603,8 +2495,6 @@ UTF-16 offsets and Python character indices differ for supplementary Unicode cha
 **Prompt:** [ISSUE](fixtures/utf-16-selections/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Restore a selection in text with an emoji and combining mark, then check the selected substring.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2632,7 +2522,7 @@ UTF-16 offsets and Python character indices differ for supplementary Unicode cha
 
 **Reference:** [Apple](https://developer.apple.com/documentation/CoreFoundation/CFString)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F406 — Case-sensitive file index
 
@@ -2651,8 +2541,6 @@ A file index must respect the actual filesystem case behavior rather than assumi
 **Prompt:** [ISSUE](fixtures/case-sensitive-file-index/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. On a verified case-sensitive volume, confirm both case-distinct paths survive indexing.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2680,7 +2568,7 @@ A file index must respect the actual filesystem case behavior rather than assumi
 
 **Reference:** [Apple](https://developer.apple.com/documentation/technologyoverviews/files-and-directories)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Cross-platform formats
 
@@ -2701,8 +2589,6 @@ Windows path forms must be recognized independently of the operating system pars
 **Prompt:** [ISSUE](fixtures/windows-path-classification/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Distinguish drive-relative paths, rooted paths and UNC shares from input strings.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2730,7 +2616,7 @@ Windows path forms must be recognized independently of the operating system pars
 
 **Reference:** [Microsoft](https://learn.microsoft.com/en-us/dotnet/standard/io/file-path-formats)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F408 — Windows notification parser
 
@@ -2749,8 +2635,6 @@ Variable-length Windows notification records require byte offsets and UTF-16 dec
 **Prompt:** [ISSUE](fixtures/windows-notification-parser/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Feed packed records with byte-counted UTF-16 names, padding and record offsets. Compare the full decoded list.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2778,7 +2662,7 @@ Variable-length Windows notification records require byte offsets and UTF-16 dec
 
 **Reference:** [Microsoft](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-file_notify_information)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F409 — Windows FILETIME conversion
 
@@ -2797,8 +2681,6 @@ Windows timestamps use a different epoch and precision from Unix timestamps.
 **Prompt:** [ISSUE](fixtures/windows-filetime-conversion/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Compare exact timestamps on either side of the Unix epoch, including a 100 ns remainder.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2826,7 +2708,7 @@ Windows timestamps use a different epoch and precision from Unix timestamps.
 
 **Reference:** [Microsoft](https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F410 — Linux rename event handling
 
@@ -2845,8 +2727,6 @@ Rename event cookies correlate source and destination events even when notificat
 **Prompt:** [ISSUE](fixtures/linux-rename-event-handling/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Replay interleaved rename cookies and a missing partner. Compare the final index.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2874,7 +2754,7 @@ Rename event cookies correlate source and destination events even when notificat
 
 **Reference:** [inotify](https://man7.org/linux/man-pages/man7/inotify.7.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F411 — Linux cgroup accounting
 
@@ -2893,8 +2773,6 @@ Container memory and CPU accounting require interpreting cgroup files and their 
 **Prompt:** [ISSUE](fixtures/linux-cgroup-accounting/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Supply virtual cgroup files with finite and unlimited quotas or a tighter ancestor memory limit. Compare effective settings.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2922,7 +2800,7 @@ Container memory and CPU accounting require interpreting cgroup files and their 
 
 **Reference:** [Linux kernel](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F412 — XDG configuration directories
 
@@ -2941,8 +2819,6 @@ Configuration lookup must obey XDG precedence and handle unset or invalid enviro
 **Prompt:** [ISSUE](fixtures/xdg-configuration-directories/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Set relative and absent environment entries and verify the resolved fallback paths.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -2970,7 +2846,7 @@ Configuration lookup must obey XDG precedence and handle unset or invalid enviro
 
 **Reference:** [XDG specification](https://specifications.freedesktop.org/basedir-spec/latest/)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Portable I/O and tooling
 
@@ -2991,8 +2867,6 @@ An upload limit must apply to decoded bytes rather than the longer encoded repre
 **Prompt:** [issue](fixtures/video-limit/issue.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
-
-**Observed completion time:** Local — 1:27–8:01 (m:ss; 5 completed samples, concurrency 1); Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3018,7 +2892,7 @@ An upload limit must apply to decoded bytes rather than the longer encoded repre
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F413 — Spawn-safe worker startup
 
@@ -3037,8 +2911,6 @@ Spawned workers import their modules again, so startup must not recursively crea
 **Prompt:** [ISSUE](fixtures/spawn-safe-worker-startup/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. A subprocess imports the entry point and completes one unit of work without starting another pool.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3066,7 +2938,7 @@ Spawned workers import their modules again, so startup must not recursively crea
 
 **Reference:** [Python](https://docs.python.org/3/library/multiprocessing.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F414 — Subprocess output and timeout
 
@@ -3085,8 +2957,6 @@ Subprocess output and timeout handling must avoid pipe deadlocks and preserve co
 **Prompt:** [ISSUE](fixtures/subprocess-output-and-timeout/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Drain stdout and stderr beyond pipe capacity. Confirm a timed-out child is reaped.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3114,7 +2984,7 @@ Subprocess output and timeout handling must avoid pipe deadlocks and preserve co
 
 **Reference:** [Python](https://docs.python.org/3/library/subprocess.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F415 — Repeated hour at DST transition
 
@@ -3133,8 +3003,6 @@ The same local clock reading can refer to two distinct instants during a dayligh
 **Prompt:** [ISSUE](fixtures/repeated-hour-at-dst-transition/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Two identical local clock readings with different folds round-trip to the two expected instants.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3162,7 +3030,7 @@ The same local clock reading can refer to two distinct instants during a dayligh
 
 **Reference:** [Python](https://docs.python.org/3/library/zoneinfo.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F416 — Git machine-readable status
 
@@ -3181,8 +3049,6 @@ Git machine output has explicit record boundaries that remain valid when paths c
 **Prompt:** [ISSUE](fixtures/git-machine-readable-status/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Parse a rename containing spaces and a newline. Preserve both names and their order.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3210,7 +3076,7 @@ Git machine output has explicit record boundaries that remain valid when paths c
 
 **Reference:** [Git](https://git-scm.com/docs/git-status)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F417 — Multiline CSV records
 
@@ -3229,8 +3095,6 @@ CSV records can span lines; splitting the input by newline corrupts quoted field
 **Prompt:** [ISSUE](fixtures/multiline-csv-records/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Preserve embedded newlines and quoted fields across read and write.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3258,7 +3122,7 @@ CSV records can span lines; splitting the input by newline corrupts quoted field
 
 **Reference:** [Python](https://docs.python.org/3/library/csv.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F418 — SQLite online backup
 
@@ -3277,8 +3141,6 @@ Copying only the SQLite main file can omit committed data that still resides in 
 **Prompt:** [ISSUE](fixtures/sqlite-online-backup/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Reopen the copy and read the last committed row while the source uses WAL.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3306,7 +3168,7 @@ Copying only the SQLite main file can omit committed data that still resides in 
 
 **Reference:** [SQLite](https://sqlite.org/backup.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F419 — CMake incremental rebuild
 
@@ -3325,8 +3187,6 @@ Incremental builds must regenerate outputs when the actual dependency changes.
 **Prompt:** [ISSUE](fixtures/cmake-incremental-rebuild/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Remove a generated secondary header. Rebuild successfully, then verify that the next build does no work.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3354,7 +3214,7 @@ Incremental builds must regenerate outputs when the actual dependency changes.
 
 **Reference:** [CMake](https://cmake.org/cmake/help/latest/command/add_custom_command.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F420 — Go reader returns bytes and EOF together
 
@@ -3373,8 +3233,6 @@ A Go reader may return useful bytes together with EOF; ignoring those bytes trun
 **Prompt:** [ISSUE](fixtures/go-reader-returns-bytes-and-eof-together/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Copy the exact payload under both legal EOF behaviors.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3402,7 +3260,7 @@ A Go reader may return useful bytes together with EOF; ignoring those bytes trun
 
 **Reference:** [Go](https://pkg.go.dev/io#Reader)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F421 — Concatenated gzip members
 
@@ -3421,8 +3279,6 @@ A gzip stream may contain multiple members whose decoded content must all be ret
 **Prompt:** [ISSUE](fixtures/concatenated-gzip-members/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Recover both records with a member boundary inside an input chunk.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3450,7 +3306,7 @@ A gzip stream may contain multiple members whose decoded content must all be ret
 
 **Reference:** [zlib](https://zlib.net/manual.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F422 — SQLite parent update
 
@@ -3469,8 +3325,6 @@ Replacing a SQLite parent row can trigger deletion semantics that an update woul
 **Prompt:** [ISSUE](fixtures/sqlite-parent-update/starter/ISSUE.md)
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Update an existing parent while preserving its ID and dependent rows.
-
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
 
 **Parameters**
 
@@ -3498,7 +3352,7 @@ Replacing a SQLite parent row can trigger deletion semantics that an update woul
 
 **Reference:** [SQLite](https://www.sqlite.org/lang_conflict.html)
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Kernel and native integration
 
@@ -3520,8 +3374,6 @@ Edge-triggered readiness requires draining available data before waiting for ano
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Write more than one read buffer, trigger one wakeup and verify the consumer drains all available data. [epoll](https://man7.org/linux/man-pages/man7/epoll.7.html)
 
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -3546,7 +3398,7 @@ Edge-triggered readiness requires draining available data before waiting for ano
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F702 — Linux eventfd
 
@@ -3566,8 +3418,6 @@ Eventfd values are accumulated counters, with different read behavior in semapho
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Accumulate writes, then compare observed reads under ordinary and semaphore modes. [eventfd](https://man7.org/linux/man-pages/man2/eventfd.2.html)
 
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -3592,7 +3442,7 @@ Eventfd values are accumulated counters, with different read behavior in semapho
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F703 — Linux timerfd
 
@@ -3612,8 +3462,6 @@ One timer notification can represent multiple expirations rather than a single t
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately. Verify the consumer accounts for accumulated expirations. Use broad timing bounds for a live check and fixed counts for exact assertions. [timerfd](https://man7.org/linux/man-pages/man2/timerfd_create.2.html)
 
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -3638,7 +3486,7 @@ One timer notification can represent multiple expirations rather than a single t
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F704 — Windows child argument parsing
 
@@ -3658,8 +3506,6 @@ Windows child-process argument parsing depends on native quoting rules and canno
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -3684,7 +3530,7 @@ Windows child-process argument parsing depends on native quoting rules and canno
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ### F705 — Windows temporary-file sharing
 
@@ -3704,8 +3550,6 @@ Windows file sharing and cleanup depend on native handle semantics.
 
 **Grading:** The frozen patch must pass independent checks in every declared grading guest. The starter and reference are qualified separately.
 
-**Observed completion time:** Local — Not yet measured; Cloud — Not yet measured.
-
 **Parameters**
 
 | Parameter | Effective value | Override |
@@ -3730,7 +3574,7 @@ Windows file sharing and cleanup depend on native handle semantics.
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
-[Results](results/README.md) · [Run records](results/runs/)
+[Results](https://robrrrrt.github.io/applied-coding-bench-results/)
 
 ## Defaults
 
