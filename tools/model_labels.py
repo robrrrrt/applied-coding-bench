@@ -8,13 +8,6 @@ CHECKPOINTS = {
     "gpt-oss-20b": ("OpenAI GPT-OSS 20B", "MXFP4"),
     "Qwen4-35B-A3B-oQ5h-mtp": ("Qwen 4 35B-A3B", "oQ5h"),
     "Qwen3.6-35B-A3B-oQ5h-mtp": ("Qwen 3.6 35B-A3B", "oQ5h"),
-    "Qwen4-35B-A3B-oQ2h-v2-mtp": ("Qwen 4 35B-A3B", "oQ2h, CUDA-built"),
-    "Qwen4-35B-A3B-oQ3.5h-v2-mtp": ("Qwen 4 35B-A3B", "oQ3.5h, CUDA-built"),
-    "Qwen4-35B-A3B-oQ6e-mtp": ("Qwen 4 35B-A3B", "oQ6e, CUDA-built"),
-    "Qwen4-35B-A3B-oQ2h-mtp": ("Qwen 4 35B-A3B", "oQ2h v1, Metal-built"),
-    "flint-oQ2h": ("RecursiveSI Flint", "oQ2h, CUDA-built"),
-    "flint-oQ3.5h": ("RecursiveSI Flint", "oQ3.5h, CUDA-built"),
-    "flint-oQ6e": ("RecursiveSI Flint", "oQ6e, CUDA-built"),
 }
 
 
