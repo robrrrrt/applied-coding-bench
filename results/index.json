@@ -20710,5 +20710,6 @@
       "source_sha256": "88a9613e2635f1e5f36e0f4c529369d5d22b75bd46851c9c68cd8816342a3473"
     }
   ],
-  "schema": 1
+  "schema": 1,
+  "source_base": "https://github.com/robrrrrt/applied-coding-bench/blob/main/"
 }

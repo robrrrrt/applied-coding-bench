@@ -580,7 +580,8 @@ def main(argv=None):
     p.add_argument('--max-concurrent-requests', dest='concurrency', metavar='N', type=int, default=4, help='Most model requests in flight, as configured in oMLX (default 4); only fixtures with identical settings run together')
     p.add_argument('--max-guests', type=int, default=1, help='Most virtual machines at once for coding fixtures (default 1; macOS allows two macOS guests); does not limit requests per guest')
     p.add_argument('--configure', choices=['revert', 'keep'], help='Change the installed oMLX settings to match the run, then restore them or leave them. Without this flag a mismatch rejects the run')
-    p.add_argument('--skip-published', action='store_true', help='Skip passes that results/runs already records, so only missing ones are added')
+    p.add_argument('--skip-published', action='store_true', help='Skip passes that published results already record, so only missing ones are added')
+    p.add_argument('--published', type=Path, help='Results folder for --skip-published (runs/ or campaigns/ layout); default results/')
     p.add_argument('--internet', choices=['on', 'off'], default='on', help='off keeps every fixture offline; on (default) allows internet only where a custom profile turns it on')
     p.add_argument('--results', type=Path, default=ROOT / 'runs/results')
     p.add_argument('--keep-caches', action='store_true', help='Keep managed oMLX runtime caches after the server stops (for investigation)')
@@ -667,7 +668,7 @@ def main(argv=None):
         published = set()
         if a.skip_published:
             from public_site import load_results, sample_identity
-            published = {sample_identity(r['record']) for r in load_results()['records']}
+            published = {sample_identity(r['record']) for r in load_results(results=a.published.resolve() if a.published else None)['records']}
         configurations = []
         try:
             for model in cfg['models']:

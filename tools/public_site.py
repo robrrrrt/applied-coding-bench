@@ -162,10 +162,20 @@ def series_of(r):
     return s if profile_of(r)=='standard' else s+'+'+profile_of(r)
 
 
-def load_results(root=ROOT):
+HARNESS='https://github.com/robrrrrt/applied-coding-bench/blob/main/'
+
+
+def result_files(results):
+    """Run records in a results folder: runs/<run>/ (this repository's layout) or campaigns/<campaign>/.../ (a results repository's)."""
+    return sorted(results.glob('runs/*/fixture-results.json'))+sorted(results.glob('campaigns/*/**/fixture-results.json'))
+
+
+def load_results(root=ROOT,results=None):
+    """Every published sample. `results` is a results folder; by default this repository's results/."""
+    results=results or root/'results'; base=root if results==root/'results' else results
     models={}; records={}; sources=[]
-    for file in sorted((root/'results/runs').glob('*/fixture-results.json')):
-        state=json.loads(file.read_text()); sources.append(file.relative_to(root).as_posix())
+    for file in result_files(results):
+        state=json.loads(file.read_text()); sources.append(file.relative_to(base).as_posix())
         for m in state['models']:
             row={'id':m['id'],'label':label(m),'deployment':m.get('deployment','local')}
             if m.get('constrained_tool_calls'):row['constrained_tool_calls']=True
@@ -176,7 +186,7 @@ def load_results(root=ROOT):
             identity=sample_identity(r)
             if identity in records and records[identity]['record']!=r:
                 raise ValueError('Conflicting sample identity: '+str(identity))
-            records[identity]={'record':r,'source':file.relative_to(root).as_posix(),'series':series_of(r)}
+            records[identity]={'record':r,'source':file.relative_to(base).as_posix(),'series':series_of(r)}
     series={}
     for item in records.values():
         r=item['record']
@@ -253,8 +263,13 @@ def cell(model,row,data):
     return f'{passed}/{len(items)} passes pass; '+', '.join(OUTCOMES.get(r['outcome'],r['outcome']) for r in items)
 
 
-def build(root=ROOT):
-    data=load_results(root); rows=fixtures(data)
+def build(root=ROOT,results=None,out=None,source_base=None):
+    """Write the fixture catalog, results tables, site data and site.
+
+    With `results`, an external results folder, only its tables (RESULTS.md) and the site (`out`,
+    default <results>/site) are written; this repository's catalog and results/ are left alone."""
+    external=results is not None
+    data=load_results(root,results); rows=fixtures(data)
     defaults=catalog()['defaults']
     lines=['# Fixture catalog','','[Model results](results/README.md) · [Methodology](docs/methodology.md)']
     lines += ['', '## Groups', '']+[f'- [{title}](#'+re.sub(r'[^a-z0-9 -]','',title.lower()).replace(' ','-')+')' for title in TITLES.values()]+['- [Defaults](#defaults)']
@@ -271,8 +286,10 @@ def build(root=ROOT):
             if r.get('source'):lines += ['', '**Reference:** '+r['source']]
             lines += ['',f'[Results](results/README.md) · [Run records](results/runs/)', '']
     lines += ['## Defaults','','**Parameters**','','| Parameter | Value |','|---|---|']+[f'| `{k}` | `{json.dumps(v)}` |' for k,v in defaults.items()]
-    (root/'FIXTURES.md').write_text('\n'.join(line.rstrip() for line in lines).rstrip()+'\n')
-    score=['# Model results','','[Fixture catalog](../FIXTURES.md) · [Methodology](../docs/methodology.md) · [Comparison site](https://robrrrrt.github.io/applied-coding-bench/)','','Each cell shows the graded outcome. With several passes it shows how many passed, then each pass in order.','','Each row is one model under one [oMLX runtime epoch](../docs/omlx-runtime.md) (R1, R2, …) and, when it is not the standard profile, one named profile. Rows from different epochs are not directly comparable until a bridge run says so; see [Runtime epochs](../docs/campaigns.md#runtime-epochs).','']
+    if not external:(root/'FIXTURES.md').write_text('\n'.join(line.rstrip() for line in lines).rstrip()+'\n')
+    docs=HARNESS if external else '../'
+    site_link='' if external else ' · [Comparison site](https://robrrrrt.github.io/applied-coding-bench/)'
+    score=['# Model results','',f'[Fixture catalog]({docs}FIXTURES.md) · [Methodology]({docs}docs/methodology.md)'+site_link,'','Each cell shows the graded outcome. With several passes it shows how many passed, then each pass in order.','','Each row is one model under one [oMLX runtime epoch]('+docs+'docs/omlx-runtime.md) (R1, R2, …) and, when it is not the standard profile, one named profile. Rows from different epochs are not directly comparable until a bridge run says so; see [Runtime epochs]('+docs+'docs/campaigns.md#runtime-epochs).','']
     for group,title in TITLES.items():
         subset=[r for r in rows if r['group']==group]
         score += ['## '+title,'', '<details><summary>Show fixtures and model results</summary>','']
@@ -283,22 +300,35 @@ def build(root=ROOT):
             score.append('')
         score+=['</details>','']
     score+=['## Run records','']+[f'- [Measurements]({s.removeprefix("results/")})' for s in data['sources']]
-    (root/'results/README.md').write_text('\n'.join(score)+'\n')
+    (results/'RESULTS.md' if external else root/'results/README.md').write_text('\n'.join(score)+'\n')
     # One canonical site data source, without raw reasoning or connection data.
     safe_records=[]
     for item in data['records']:
         r=item['record']; safe=public_export({'schema':1,'models':[],'records':{'r':r}})['records']['r'];safe['source']=item['source'];safe['series']=item['series'];safe['epoch']=epoch_of(r);safe_records.append(safe)
-    payload={'schema':1,'models':data['models'],'fixtures':rows,'groups':TITLES,'group_order':list(TITLES),'records':safe_records}
-    dump(root/'results/index.json',payload)
-    site=root/'site';site.mkdir(exist_ok=True);dump(site/'data.json',payload)
+    payload={'schema':1,'models':data['models'],'fixtures':rows,'groups':TITLES,'group_order':list(TITLES),'records':safe_records,
+             'source_base':source_base or HARNESS}
+    if not external:dump(root/'results/index.json',payload)
+    site=Path(out) if out else (results/'site' if external else root/'site');site.mkdir(parents=True,exist_ok=True);dump(site/'data.json',payload)
     for name in ('index.html','app.js','leaderboard.js','style.css'):shutil.copy2(root/'web'/name,site/name)
     (site/'.nojekyll').touch()
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--import-results',type=Path);p.add_argument('--run-id');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--import-results',type=Path);p.add_argument('--run-id')
+    p.add_argument('--results',type=Path,help='Build from an external results folder (runs/ or campaigns/ layout) instead of results/')
+    p.add_argument('--out',type=Path,help='Site folder for --results (default <results>/site)')
+    p.add_argument('--source-base',help='URL prefix for run-record links (default: this repository on GitHub)')
+    p.add_argument('--into',help='With --results and --import-results: run folder inside the results folder, e.g. campaigns/<id>/R2/runs/<run>')
+    a=p.parse_args()
     if a.import_results:
-        if not a.run_id or not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]*',a.run_id):p.error('Provide a simple --run-id')
-        dump(ROOT/'results/runs'/a.run_id/'fixture-results.json',public_export(json.loads(a.import_results.read_text())))
-    build()
+        export=public_export(json.loads(a.import_results.read_text()))
+        if a.results:
+            parts=(a.into or '').split('/')
+            if not a.into or not all(re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]*',x) for x in parts):p.error('With --results, give --into as a relative path of simple names')
+            dump(a.results.joinpath(*parts)/'fixture-results.json',export)
+        else:
+            if not a.run_id or not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]*',a.run_id):p.error('Provide a simple --run-id')
+            dump(ROOT/'results/runs'/a.run_id/'fixture-results.json',export)
+    if (a.out or a.source_base) and not a.results:p.error('--out and --source-base apply only with --results')
+    build(results=a.results.resolve() if a.results else None,out=a.out,source_base=a.source_base)
 if __name__=='__main__':main()

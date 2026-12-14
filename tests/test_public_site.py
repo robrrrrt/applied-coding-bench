@@ -23,6 +23,26 @@ class PublicSite(unittest.TestCase):
         records=[{**base,'completed':True,'outcome':'pass','grade':{'seconds':5}},{**base,'completed':True,'outcome':'fail','grade':{'seconds':20}},{**base,'completed':False,'outcome':'timeout','grade':{'seconds':1800}}]
         data={'models':[{'id':'m','deployment':'local'}],'records':[{'record':r,'series':'m'} for r in records]}
         self.assertEqual(site.times(row,data,'local'),'0:05–0:20 (m:ss; 2 completed samples, concurrency 1)');self.assertEqual(site.times(row,data,'cloud'),'Not yet measured')
+    def test_external_results_folder_with_campaigns(self):
+        r={'model_id':'m','fixture_id':'101','fixture_version':1,'pass':1,'outcome':'pass','passed':True,'completed':True,'epoch':'R2'}
+        state={'schema':1,'models':[{'id':'m','label':'Model M'}],'records':{'m/F101-v1/pass-001':r}}
+        catalog_before=(site.ROOT/'FIXTURES.md').read_text();readme_before=(site.ROOT/'results/README.md').read_text()
+        with tempfile.TemporaryDirectory() as d:
+            results=Path(d)/'res';run=results/'campaigns/c1/R2/runs/x';run.mkdir(parents=True)
+            (run/'fixture-results.json').write_text(json.dumps(state))
+            data=site.load_results(results=results)
+            self.assertEqual(data['sources'],['campaigns/c1/R2/runs/x/fixture-results.json'])
+            self.assertEqual([m['label'] for m in data['models']],['Model M · R2'])
+            site.build(results=results,out=Path(d)/'out',source_base='https://example.test/res/blob/main/')
+            payload=json.loads((Path(d)/'out/data.json').read_text())
+            self.assertEqual(payload['source_base'],'https://example.test/res/blob/main/')
+            self.assertEqual(payload['records'][0]['source'],'campaigns/c1/R2/runs/x/fixture-results.json')
+            text=(results/'RESULTS.md').read_text()
+            self.assertIn('Model M · R2',text);self.assertIn(site.HARNESS+'FIXTURES.md',text)
+            self.assertIn('(campaigns/c1/R2/runs/x/fixture-results.json)',text)
+        # This repository's catalog and results are left alone.
+        self.assertEqual((site.ROOT/'FIXTURES.md').read_text(),catalog_before)
+        self.assertEqual((site.ROOT/'results/README.md').read_text(),readme_before)
     def test_catalog_has_complete_sections_and_real_prompt_links(self):
         data=site.load_results();rows=site.fixtures(data)
         self.assertEqual(len(rows),len(site.catalog()['fixtures']))
