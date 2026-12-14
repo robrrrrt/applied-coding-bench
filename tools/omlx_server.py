@@ -10,7 +10,7 @@ import socket
 import subprocess
 import time
 
-from deployment import CHECKPOINTS, sha256, verify
+from deployment import CHECKPOINTS, environment, sha256, verify
 from fixture import ROOT, write_json
 import storage
 from inference import Endpoint
@@ -58,11 +58,13 @@ def fresh_server(checkpoint, fraction, base, cli, *, max_tokens=32768, thinking_
 
         policy["qwen4_ple_ssd_offload"] = True
     write_json(base / "model_settings.json", {"version": 3, "models": {model: policy}})
+    profile = environment()["server_profile"]
     config = {"version": "1.0", "auth": {"api_key": secret},
               "server": {"host": "127.0.0.1", "port": port},
               "scheduler": {"max_concurrent_requests": concurrency, "prefill_priority": "context",
                             "chunked_prefill": True, "concurrent_priority": "decode", "decode_fairness": True},
-              "memory": {"prefill_memory_guard": True, "memory_guard_tier": "aggressive"},
+              "memory": {"prefill_memory_guard": profile["memory.prefill_memory_guard"],
+                         "memory_guard_tier": profile["memory.memory_guard_tier"]},
               "sampling": {"max_context_window": WINDOW, "max_tokens": max_tokens,
                            "temperature": 0.6, "top_p": 0.95, "top_k": 20}}
     write_json(base / "settings.json", config)

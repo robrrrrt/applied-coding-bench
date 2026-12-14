@@ -197,6 +197,104 @@
       "repository": "robrrrrt/Qwen3.8-Flash-Next-REAP-288-oQ2h",
       "source": "Hugging Face; byte-identical to the measured files"
     },
+    "Qwen4-35B-A3B-oQ2h-mtp": {
+      "files_sha256": {
+        "config.json": "3a60d7063196db5f9dc704ebdbcc78026fec08df3c176b6ce38da126684dcc48",
+        "encoding_qwen4.py": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+        "generation_config.json": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc",
+        "model-00001-of-00006.safetensors": "d749c002f404a445dbd02fcdd0de66b3511291c625665106d76769b2c1ed881a",
+        "model-00002-of-00006.safetensors": "9c2b2d23c48f885b2bb222a4fffdb5ccd239e52582b7fd2ec815a3d6c2d545ec",
+        "model-00003-of-00006.safetensors": "fecb6a9859fbbc1d689cd2123df1390775fe17052f7173e0e7ac4504adbfe2e8",
+        "model-00004-of-00006.safetensors": "0c089c6c406cea381208f72279e81c6225832d9423eb22186a14e7ca9c711e74",
+        "model-00005-of-00006.safetensors": "78067d2df124d347ed4fe9ca3d415803dc79da92aa6fb012c7e8b46b8d72a23d",
+        "model-00006-of-00006.safetensors": "dd01adbb6818a165b43a06a6a1ff468444dcc0e9241fcb5c3e3aae0eb98306f5",
+        "model.safetensors.index.json": "95b3c4e3d8869046fa07347526aa7738d385be91e6d3fc2036c7502e2b4eae79",
+        "oq_imatrix_report.json": "f3e56f410934cfab1f89959dcc0b61ed8c310dde45c4359e68e2412eb5a5c9b6",
+        "preprocessor_config.json": "87f21cf5bc2c54d3932ae6f9c1a7a7bae4fa08f622a78b92242ff291f1aaad3b",
+        "processing_qwen4.py": "8dc71255f89c3011b1b5ff58fc273b924c758a7cc08b80655a319d41b582bef8",
+        "processor_config.json": "7d9a7834fe6f1b1510142f99002d51cef1654761976925642f08997b4dc276af",
+        "qwen4_detector.py": "c2d6667ed07497bda43030ad7e5b971d5248dd36a1e95f85fa2d80c8f42c3e05",
+        "tiktoken.model": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315",
+        "tokenization_qwen4.py": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18",
+        "tokenizer_config.json": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15",
+        "video_preprocessor_config.json": "c84e9c5e79d3d05b7cdd19362a03d9b41cc1cc1af4c41b7ddabe399c1628a85a"
+      },
+      "repository": null,
+      "source": "Local Metal oQh v1 oQ2h quantization; not published (the repository name now holds the CUDA oQh v2 build)",
+      "trusted_code": [
+        "encoding_qwen4.py",
+        "processing_qwen4.py",
+        "qwen4_detector.py",
+        "tokenization_qwen4.py"
+      ]
+    },
+    "Qwen4-35B-A3B-oQ2h-v2-mtp": {
+      "files_sha256": {
+        "config.json": "0402c96321ea9b97717b7bbc4d28b100e17e201f0342969733793ab4182f87e4",
+        "encoding_qwen4.py": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+        "generation_config.json": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc",
+        "model-00001-of-00007.safetensors": "fe6ca05ba8225b5b416ee105f4ff100519076ac07e2cb21c69d180b1cf81bab4",
+        "model-00002-of-00007.safetensors": "0811bf0ff24518873a861102d008e3fb9c79e184d53b609bced6c6a073898f7c",
+        "model-00003-of-00007.safetensors": "20e8aad7f5cdf4f79da544ca6a2253f4b77bd9ea226fb9a3e1f1589ddf18a28d",
+        "model-00004-of-00007.safetensors": "862953c86df8c8cb9ed363d2ccde7b0b5ef71c845e2c2ea49b4301d1acbe74c9",
+        "model-00005-of-00007.safetensors": "ffb82cd31f9676e90584070d4b94e2334608294d8f24b60697fc3ec58db363ab",
+        "model-00006-of-00007.safetensors": "6550c8dda78068b28787200a0fb5225811e0a89c3769e470e996af4329e589fd",
+        "model-00007-of-00007.safetensors": "2bfddc6dff908bd9f2ffc9d72d990663733c3898eb81224414c558a6a9c6c382",
+        "model.safetensors.index.json": "8ef641a9ad233ac67620ed8936a4960b7b408add8f27be425cb3c1886ec7f2b4",
+        "oq_imatrix_report.json": "c0d2c03ff755aff972cbc9189228e5c5e372db6953209a0115f246a059fc0209",
+        "preprocessor_config.json": "87f21cf5bc2c54d3932ae6f9c1a7a7bae4fa08f622a78b92242ff291f1aaad3b",
+        "processing_qwen4.py": "8dc71255f89c3011b1b5ff58fc273b924c758a7cc08b80655a319d41b582bef8",
+        "processor_config.json": "7d9a7834fe6f1b1510142f99002d51cef1654761976925642f08997b4dc276af",
+        "qwen4_detector.py": "c2d6667ed07497bda43030ad7e5b971d5248dd36a1e95f85fa2d80c8f42c3e05",
+        "tiktoken.model": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315",
+        "tokenization_qwen4.py": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18",
+        "tokenizer_config.json": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15",
+        "video_preprocessor_config.json": "c84e9c5e79d3d05b7cdd19362a03d9b41cc1cc1af4c41b7ddabe399c1628a85a"
+      },
+      "repository": "robrrrrt/Qwen4-35B-A3B-oQ2h-mtp",
+      "revision": "4f32411509fbc1b9743d00911cd31f30e8a1d228",
+      "source": "Hugging Face; weights byte-identical to the measured files",
+      "trusted_code": [
+        "encoding_qwen4.py",
+        "processing_qwen4.py",
+        "qwen4_detector.py",
+        "tokenization_qwen4.py"
+      ]
+    },
+    "Qwen4-35B-A3B-oQ3.5h-v2-mtp": {
+      "files_sha256": {
+        "config.json": "cda02d15fc1806e520c930142d2464d944d29cf80c12a24100a6ba2a76e51f62",
+        "encoding_qwen4.py": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+        "generation_config.json": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc",
+        "model-00001-of-00008.safetensors": "fe6ca05ba8225b5b416ee105f4ff100519076ac07e2cb21c69d180b1cf81bab4",
+        "model-00002-of-00008.safetensors": "0811bf0ff24518873a861102d008e3fb9c79e184d53b609bced6c6a073898f7c",
+        "model-00003-of-00008.safetensors": "73638b4b88a5f962a15f4fa0e180b912cad3b8bd26847f92e6d35788d91a6a7c",
+        "model-00004-of-00008.safetensors": "9a0fabb0f5609ff7dea47f3e57f698e68a5307c783f482d0a30b425c629ec9c2",
+        "model-00005-of-00008.safetensors": "dd4b01f6bb64f540ba89988ac6e3d99a2c70a51246a50f90d38a6d8a6676f8d8",
+        "model-00006-of-00008.safetensors": "b079e7fe343e13b9c34fd663f72c66cbfb4bc846f6ccfaacaa1b6fc922283378",
+        "model-00007-of-00008.safetensors": "114f855fd00a2970fdcfbabd1ca715dc454703f6a0aaa12670dc6203606db024",
+        "model-00008-of-00008.safetensors": "e33130c30a24aa37412fabf1f825205972df79e2abd24d0887ca4ff7d3b960d6",
+        "model.safetensors.index.json": "e08827ffdd1c327698d99ac8e078507f6a8302f979574c8a92403e38c91e696a",
+        "oq_imatrix_report.json": "3a512b8d79f3bc165ee58555cc310f49df13b14508be4715411bf81394eced03",
+        "preprocessor_config.json": "87f21cf5bc2c54d3932ae6f9c1a7a7bae4fa08f622a78b92242ff291f1aaad3b",
+        "processing_qwen4.py": "8dc71255f89c3011b1b5ff58fc273b924c758a7cc08b80655a319d41b582bef8",
+        "processor_config.json": "7d9a7834fe6f1b1510142f99002d51cef1654761976925642f08997b4dc276af",
+        "qwen4_detector.py": "c2d6667ed07497bda43030ad7e5b971d5248dd36a1e95f85fa2d80c8f42c3e05",
+        "tiktoken.model": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315",
+        "tokenization_qwen4.py": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18",
+        "tokenizer_config.json": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15",
+        "video_preprocessor_config.json": "c84e9c5e79d3d05b7cdd19362a03d9b41cc1cc1af4c41b7ddabe399c1628a85a"
+      },
+      "repository": "robrrrrt/Qwen4-35B-A3B-oQ3.5h-mtp",
+      "revision": "aea98270168961d7a7d5c451143d428ee48afd36",
+      "source": "Hugging Face; weights byte-identical to the measured files",
+      "trusted_code": [
+        "encoding_qwen4.py",
+        "processing_qwen4.py",
+        "qwen4_detector.py",
+        "tokenization_qwen4.py"
+      ]
+    },
     "Qwen4-35B-A3B-oQ5h-mtp": {
       "files_sha256": {
         "config.json": "f63f6504210d23080d9fb32daf662d2a997109c9c7860156333b62ad5bb0641c",
@@ -224,6 +322,42 @@
       },
       "repository": null,
       "source": "Local oMLX oQ5h quantization; not yet published",
+      "trusted_code": [
+        "encoding_qwen4.py",
+        "processing_qwen4.py",
+        "qwen4_detector.py",
+        "tokenization_qwen4.py"
+      ]
+    },
+    "Qwen4-35B-A3B-oQ6e-mtp": {
+      "files_sha256": {
+        "config.json": "48462953eb90ccc27275a6a61433033cc3026fa3d7139a09725e6cb2c5b1bd9b",
+        "encoding_qwen4.py": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+        "generation_config.json": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc",
+        "model-00001-of-00010.safetensors": "5c37593c1a7cf8f8bbe5007c1c120d542010ddb43848f4d313be0f0902681cd4",
+        "model-00002-of-00010.safetensors": "445673c57110b4b53024adb1ff65441b34a2263a19c572f92a0a236bf5c672ad",
+        "model-00003-of-00010.safetensors": "07cc08099447afce64e1042d2da240091eb4f6301d52911cfdf9368fcde19cf8",
+        "model-00004-of-00010.safetensors": "c9bdb941dd181d9f3f7c562f13f9eecddc64565a69647cbb32dd0db73b91eea6",
+        "model-00005-of-00010.safetensors": "33d4b46ec334eb0c6d826ad97219553e29376b7951db729fecd5c457ac4d09e3",
+        "model-00006-of-00010.safetensors": "8582c1198975707715c3b6fd51f5e8e8c3467b98fe1216bfc63da59b9bfea73c",
+        "model-00007-of-00010.safetensors": "b3c883b44da23e406a46fb339af40044d3fc0cc7c02be2aa601dc654b26bbbe1",
+        "model-00008-of-00010.safetensors": "4cede4ee049034182790367b1a84098400ce5c271a598a8bf98dfe7c68e79f2c",
+        "model-00009-of-00010.safetensors": "8422ae55b3addcf15cc29654b5e8c82b64942fe6e5b7e903dea58a870c0a9956",
+        "model-00010-of-00010.safetensors": "ca3c7f71706c81847dc8b10172746bd6fd0204a0842b91564cf8edf02b604482",
+        "model.safetensors.index.json": "1d0618a70bbbad70640475d5af06abff5c049ff7af88388f410a9512864b4ad6",
+        "oq_imatrix_report.json": "99d62dab5c9521cf09f270e34a192590ecee66bd4b479b9048ba695135081413",
+        "preprocessor_config.json": "87f21cf5bc2c54d3932ae6f9c1a7a7bae4fa08f622a78b92242ff291f1aaad3b",
+        "processing_qwen4.py": "8dc71255f89c3011b1b5ff58fc273b924c758a7cc08b80655a319d41b582bef8",
+        "processor_config.json": "7d9a7834fe6f1b1510142f99002d51cef1654761976925642f08997b4dc276af",
+        "qwen4_detector.py": "c2d6667ed07497bda43030ad7e5b971d5248dd36a1e95f85fa2d80c8f42c3e05",
+        "tiktoken.model": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315",
+        "tokenization_qwen4.py": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18",
+        "tokenizer_config.json": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15",
+        "video_preprocessor_config.json": "c84e9c5e79d3d05b7cdd19362a03d9b41cc1cc1af4c41b7ddabe399c1628a85a"
+      },
+      "repository": "robrrrrt/Qwen4-35B-A3B-oQ6e-mtp",
+      "revision": "9c6eaab3ae652df5496862a8bea9ea8f81115b1f",
+      "source": "Hugging Face; weights byte-identical to the measured files",
       "trusted_code": [
         "encoding_qwen4.py",
         "processing_qwen4.py",

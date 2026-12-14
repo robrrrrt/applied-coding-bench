@@ -18,7 +18,7 @@ Remote endpoints must use HTTPS and must not embed credentials in the URL.
 
 The `installed` and `omlx` backends must match one definition before a fixture runs:
 
-- **Server:** the `server_profile` in [environment.json](../environment/environment.json) (prefill priority `context`, chunked prefill, concurrent priority `decode`, decode fairness, aggressive memory guard with prefill guard, cache on, repetition penalty 1.0), with maximum concurrent requests equal to `--max-concurrent-requests`.
+- **Server:** the `server_profile` in [environment.json](../environment/environment.json) (prefill priority `context`, chunked prefill, concurrent priority `decode`, decode fairness, balanced memory guard with prefill guard, cache on, repetition penalty 1.0), with maximum concurrent requests equal to `--max-concurrent-requests`.
 - **Model:** context window, maximum output tokens, temperature, top-p and top-k from the fixture's policy; thinking on, with the budget set to `thinking_tokens` or disabled when the fixture has none; expert offload on only when `resident_fraction` is below 1, at that fraction; the PLE table on SSD for models that have one (see [PLE table](#ple-table)); remote code trusted only for checkpoints listed in [checkpoints.json](../environment/checkpoints.json).
 - **Constrained tool calls:** off unless the model definition sets `constrained_tool_calls: true` (see [Constrained tool calls](#constrained-tool-calls)).
 - **Everything else that changes answers or timing is off or unset,** including forced sampling, MTP, speculative decoding, draft models, KV compression, guided decoding, adapters, and extra chat-template or sampling overrides.
@@ -49,7 +49,7 @@ The bench reserves the service port, refuses to start if it is in use, and never
 
 ## Constrained tool calls
 
-`constrained_tool_calls` in a model definition (default `false`, oMLX backends only) makes oMLX constrain the model's tool calls to the declared tool schemas. Set it only for a model whose native tool-call format does not produce valid calls without it; RecursiveSI Flint is the intended case. It needs the patched oMLX ([jundot/omlx#6181](https://github.com/jundot/omlx/pull/6181)).
+`constrained_tool_calls` in a model definition (default `false`, oMLX backends only) makes oMLX constrain the model's tool calls to the declared tool schemas. Set it only for a model whose native tool-call format does not produce valid calls without it; RecursiveSI Flint is the intended case. It needs [jundot/omlx#6181](https://github.com/jundot/omlx/pull/6181), which runtime R1 carried and R2 (unpatched upstream) does not, so leave it off on R2.
 
 The value is checked like every other setting, applied on model load, recorded in each sample's deployment receipt, and shown on the leaderboard next to the model. It is a serving aid: other models get no such help, so a malformed call counts against them. Changing it needs a fresh results directory. Response fixtures send no tools, so it affects only coding fixtures.
 
