@@ -72,6 +72,20 @@ class PublicRunner(unittest.TestCase):
                 endpoint.return_value.__enter__.return_value=Endpoint(cfg["models"][0]["url"],"test","private");runner.main(args);runner.main(args)
                 self.assertEqual(respond.call_count,1)
             state=json.loads((out/'matrix.json').read_text());self.assertEqual(len(state['records']),1);self.assertEqual(next(iter(state['records'].values()))['outcome'],'fail')
+    def test_through_pass_takes_earlier_passes_first(self):
+        cfg=self.config();cfg['profile']={'name':'endpoint','unverified_controls':['thinking_tokens']}
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'c.json';p.write_text(json.dumps(cfg));out=Path(d)/'run'
+            base=['run','--config',str(p),'--id','101','--results',str(out)]
+            with patch.object(runner,'validate'),patch.object(runner,'endpoint') as endpoint,patch.object(runner,'response',return_value={'outcome':'pass','passed':True,'completed':True}) as respond:
+                endpoint.return_value.__enter__.return_value=Endpoint(cfg['models'][0]['url'],'test','private')
+                runner.main(base+['--passes','2'])
+                # A saved pass count of 2 still allows taking pass 1 alone for newly selected fixtures.
+                runner.main(['run','--config',str(p),'--id','102','--results',str(out),'--passes','2','--through-pass','1'])
+                self.assertEqual(respond.call_count,3)
+            state=json.loads((out/'matrix.json').read_text());self.assertEqual(state['passes'],2)
+            self.assertEqual(sorted(k.split('/',1)[1] for k in state['records']),['F101-v1/pass-001','F101-v1/pass-002','F102-v1/pass-001'])
+            with self.assertRaises(SystemExit):runner.main(base+['--passes','2','--through-pass','3'])
     def test_published_passes_are_not_repeated(self):
         cfg=self.config();cfg['profile']={'name':'endpoint','unverified_controls':['thinking_tokens']}
         sample={'model_id':cfg['models'][0]['id'],'fixture_id':'101','fixture_version':1,'pass':1}

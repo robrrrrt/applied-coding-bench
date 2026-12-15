@@ -83,6 +83,7 @@ Do this whenever the runtime changes and you want older rows to stay comparable.
    - One pass of N pass/fail fixtures gives a 95% range of roughly ±1/√N, about ±12 points at 68 fixtures and ±25 at 15.
    - Differences between quantizations of one model are often smaller than that, so plan several passes on the fixtures you compare.
    - Raising `--passes` later adds only the missing samples.
+   - To get one sample of every fixture and model before any second sample, run with `--passes` at the planned count and `--through-pass 1` first, then without it. New fixtures or models join the same way.
 5. **Budget machine time.** Sum the expected sample times from the [fixture catalog](../FIXTURES.md) for each model and pass. Add setup and grading. Run a short pilot to measure real times before committing.
 6. **Check capacity and storage.**
    - Each model must fit at the configured context, with the guests running, before it is scored; otherwise record its expert residency.

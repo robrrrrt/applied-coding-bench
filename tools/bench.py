@@ -577,6 +577,7 @@ def main(argv=None):
     p.add_argument('--group', nargs='+', help='Fixture groups listed in FIXTURES.md')
     p.add_argument('--model', nargs='+')
     p.add_argument('--passes', type=int, default=3, help='Passes per fixture (independent samples, default 3); raising it later adds only the missing passes')
+    p.add_argument('--through-pass', type=int, metavar='N', help='Run only passes 1 to N now (N at most --passes). The pass count stays --passes, so a later run without this flag adds the rest; use it to take one sample of every fixture before the second')
     p.add_argument('--max-concurrent-requests', dest='concurrency', metavar='N', type=int, default=4, help='Most model requests in flight, as configured in oMLX (default 4); only fixtures with identical settings run together')
     p.add_argument('--max-guests', type=int, default=1, help='Most virtual machines at once for coding fixtures (default 1; macOS allows two macOS guests); does not limit requests per guest')
     p.add_argument('--configure', choices=['revert', 'keep'], help='Change the installed oMLX settings to match the run, then restore them or leave them. Without this flag a mismatch rejects the run')
@@ -588,6 +589,8 @@ def main(argv=None):
     p.add_argument('--keep-failed-guests', action='store_true', help='Keep a failed disposable guest after saving its diagnostics')
     p.add_argument('--clear-prompt-cache', dest='clear_cache', action='store_true', help='For timing measurements only; by default the cache is left alone and its state is unknown. Empties the oMLX prompt caches (every model\'s) before each attempt, so each starts cold. Needs --max-concurrent-requests 1 and --max-guests 1')
     a = p.parse_args(argv)
+    if a.through_pass is not None and not 1 <= a.through_pass <= a.passes:
+        p.error('--through-pass must be between 1 and --passes')
     if a.max_guests < 1:
         p.error('--max-guests must be positive')
     if a.clear_cache and (a.concurrency != 1 or a.max_guests != 1):
@@ -689,7 +692,7 @@ def main(argv=None):
                     configurations.append(configuration)
                 batches = {}
                 for row in planned:
-                    for attempt in range(1, a.passes + 1):
+                    for attempt in range(1, (a.through_pass or a.passes) + 1):
                         key = f"{model['id']}/F{row['id']}-v{row['version']}/pass-{attempt:03}"
                         if key in state['records'] or (model['id'], row['id'], row['version'], attempt,
                                                        epochs[model['id']], cfg['profile']['name']) in published:
