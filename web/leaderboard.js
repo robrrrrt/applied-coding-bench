@@ -155,6 +155,32 @@ function grid(models, ids, fixtures, cell, host) {
   t.append(body); wrap.append(t); host.append(wrap);
 }
 
+// Pins of the selected runtime epoch, from environment/runtime-epochs.json in the harness.
+function epochCard(data, epoch, host) {
+  host.replaceChildren();
+  const all = data.epochs || {}, e = all[epoch];
+  if (!e) {
+    host.append(h('h3', 'Runtime epochs'), h('p', `${Object.keys(all).join(', ') || 'None recorded'}. Results from different epochs are not directly comparable until a bridge run says so; pick one runtime to see its pins.`, 'muted'));
+    return;
+  }
+  const a = (text, href) => {const n = h('a', text); n.href = href; return n;};
+  const code = text => h('code', text);
+  host.append(h('h3', `oMLX runtime ${epoch}${e.current ? ' (current)' : ''}`), h('p', e.summary, 'muted'));
+  const dl = h('dl');
+  const row = (term, ...value) => {const dd = h('dd'); dd.append(...value); dl.append(h('dt', term), dd);};
+  row('oMLX', `${e.omlx} (build ${e.build})`);
+  row('Base', a(e.base.slice(0, 8), e.base_url), ` · ${e.base_note}`);
+  row('Patches', a(e.patches.split('/').pop(), e.patches_url), ` · ${e.patches_note}`);
+  row('Backend tree', code(e.backend_tree));
+  row('Bundled Python', e.bundled_python);
+  row('Memory guard', e.memory_guard);
+  row('Host', e.host);
+  row('Reference hardware', e.hardware);
+  row('Claude Code (guests)', e.claude_code);
+  row('Pins', a('environment.json', e.pins_url), e.current ? '' : ' · as recorded when the epoch closed', ' · ', a('oMLX runtime notes', e.docs_url));
+  host.append(dl);
+}
+
 window.renderLeaderboard = function (data) {
   const root = document.querySelector('#leaderboard'); if (!root) return;
   tip = h('div', undefined, 'tooltip'); tip.hidden = true; tip.setAttribute('role', 'tooltip'); document.body.append(tip);
@@ -180,6 +206,7 @@ window.renderLeaderboard = function (data) {
       ? `${rows.slice(0, 3).map(r => `${short(r.model)} ${pct(r.score)}`).join(' · ')} — scored on ${ids.length} fixture${ids.length === 1 ? '' : 's'} (coverage differs by model).`
       : 'No results in this category yet.';
     root.querySelector('#lb-coverage').textContent = `${shared} of ${ids.length} fixtures in this view have results for all ${models.length} models.`;
+    epochCard(data, era.value, root.querySelector('#lb-epoch-card'));
     for (const id of ['#lb-bars', '#lb-scatter', '#lb-table', '#lb-grid']) root.querySelector(id).replaceChildren();
     if (rows.length) {barChart(rows, root.querySelector('#lb-bars')); scatter(rows, root.querySelector('#lb-scatter')); table(rows, byCat, root.querySelector('#lb-table'));}
     grid(rows.length ? rows.map(r => r.model) : models, ids, fixtures, cell, root.querySelector('#lb-grid'));

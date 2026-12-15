@@ -318,10 +318,34 @@ def build(root=ROOT,results=None,out=None,source_base=None):
     for item in data['records']:
         r=item['record']; safe=public_export({'schema':1,'models':[],'records':{'r':r}})['records']['r'];safe['source']=item['source'];safe['series']=item['series'];safe['epoch']=epoch_of(r);safe_records.append(safe)
     payload={'schema':1,'models':data['models'],'fixtures':rows,'groups':TITLES,'group_order':list(TITLES),'records':safe_records,
-             'source_base':source_base or HARNESS}
+             'source_base':source_base or HARNESS,'epochs':runtime_epochs()}
     site=Path(out) if out else results/'site';site.mkdir(parents=True,exist_ok=True);dump(site/'data.json',payload)
     for name in ('index.html','app.js','leaderboard.js','style.css'):shutil.copy2(root/'web'/name,site/name)
     (site/'.nojekyll').touch()
+
+
+def runtime_epochs():
+    """Pin summary per runtime epoch for the site, with links into the harness repository."""
+    spec=json.loads((ROOT/'environment/runtime-epochs.json').read_text()); repo=HARNESS.split('/blob/')[0]
+    out={}
+    for name,e in spec['epochs'].items():
+        at=repo+'/blob/'+(e['pins_commit'] if 'pins_commit' in e else 'main')+'/'
+        out[name]=dict({k:v for k,v in e.items() if k!='pins_commit'},current=name==spec['current'],
+                       pins_url=at+'environment/environment.json',patches_url=HARNESS+e['patches'],
+                       base_url='https://github.com/jundot/omlx/commit/'+e['base'],docs_url=HARNESS+'docs/omlx-runtime.md')
+    return out
+
+
+def current_epoch_mismatches():
+    """Fields of the current epoch's summary that disagree with environment/environment.json."""
+    spec=json.loads((ROOT/'environment/runtime-epochs.json').read_text()); e=spec['epochs'][spec['current']]
+    env=json.loads((ROOT/'environment/environment.json').read_text()); rt=env['reference_runtime']; src=env['omlx_source']
+    pinned={'omlx':rt['omlx']['version'],'build':rt['omlx']['build'],'base':src['base'],'backend_tree':src['backend_tree'],
+            'bundled_python':rt['omlx']['bundled_python'].removeprefix('Python '),'memory_guard':env['server_profile']['memory.memory_guard_tier'],
+            'claude_code':env['claude_code_version'],'host':f"macOS {rt['host']['macos']} ({rt['host']['build']})"}
+    out=[k for k,v in pinned.items() if e.get(k)!=v]
+    if rt['omlx'].get('epoch')!=spec['current']:out.append('current')
+    return out
 
 
 def main():

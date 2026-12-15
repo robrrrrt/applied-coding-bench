@@ -24,6 +24,12 @@ class PublicSite(unittest.TestCase):
         records=[{**base,'completed':True,'outcome':'pass','grade':{'seconds':5}},{**base,'completed':True,'outcome':'fail','grade':{'seconds':20}},{**base,'completed':False,'outcome':'timeout','grade':{'seconds':1800}}]
         data={'models':[{'id':'m','deployment':'local'}],'records':[{'record':r,'series':'m'} for r in records]}
         self.assertEqual(site.times(row,data,'local'),'0:05–0:20 (m:ss; 2 completed samples, concurrency 1)');self.assertEqual(site.times(row,data,'cloud'),'Not yet measured')
+    def test_runtime_epoch_summary_matches_current_pins(self):
+        self.assertEqual(site.current_epoch_mismatches(),[])
+        epochs=site.runtime_epochs()
+        self.assertEqual([k for k,v in epochs.items() if v['current']],[json.loads((site.ROOT/'environment/runtime-epochs.json').read_text())['current']])
+        for e in epochs.values():
+            self.assertTrue((site.ROOT/e['patches']).exists());self.assertTrue(e['pins_url'].endswith('environment/environment.json'))
     def test_external_results_folder_with_campaigns(self):
         r={'model_id':'m','fixture_id':'101','fixture_version':1,'pass':1,'outcome':'pass','passed':True,'completed':True,'epoch':'R2'}
         state={'schema':1,'models':[{'id':'m','label':'Model M'}],'records':{'m/F101-v1/pass-001':r}}
