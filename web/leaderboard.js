@@ -159,7 +159,7 @@ window.renderLeaderboard = function (data) {
   const root = document.querySelector('#leaderboard'); if (!root) return;
   tip = h('div', undefined, 'tooltip'); tip.hidden = true; tip.setAttribute('role', 'tooltip'); document.body.append(tip);
   const {fixtures, cell} = build(data);
-  const cat = root.querySelector('#lb-category'), set = root.querySelector('#lb-set'), era = root.querySelector('#lb-epoch');
+  const cat = root.querySelector('#lb-category'), era = root.querySelector('#lb-epoch');
   for (const [id, title] of Object.entries(CATEGORIES)) {const o = h('option', title); o.value = id; cat.append(o);}
   // Runtime epochs are not directly comparable, so the default view is the newest one with results.
   const epochs = [...new Set(data.models.filter(m => m.epoch && [...cell.keys()].some(k => k.startsWith(m.id + '|'))).map(m => m.epoch))]
@@ -172,19 +172,18 @@ window.renderLeaderboard = function (data) {
     const inCat = c => [...fixtures.values()].filter(f => !c || category(f) === c).map(f => f.id).sort();
     const common = ids => ids.filter(id => models.every(m => cell.has(m.id + '|' + id)));
     const any = ids => ids.filter(id => models.some(m => cell.has(m.id + '|' + id)));
-    const pick = ids => set.value === 'common' ? common(ids) : any(ids);
-    const ids = pick(inCat(cat.value));
+    const ids = any(inCat(cat.value));
     const rows = models.map(m => score(data, m, ids, cell)).filter(r => r.score != null).sort((a, b) => b.score - a.score || a.model.label.localeCompare(b.model.label));
-    const byCat = Object.fromEntries(Object.keys(CATEGORIES).map(c => {const cids = pick(inCat(c)); return [c, new Map(models.map(m => [m.id, score(data, m, cids, cell)]))];}));
-    const allIds = any(inCat(cat.value)), shared = common(inCat(cat.value)).length;
+    const byCat = Object.fromEntries(Object.keys(CATEGORIES).map(c => {const cids = any(inCat(c)); return [c, new Map(models.map(m => [m.id, score(data, m, cids, cell)]))];}));
+    const shared = common(ids).length;
     root.querySelector('#lb-summary').textContent = rows.length
-      ? `${rows.slice(0, 3).map(r => `${short(r.model)} ${pct(r.score)}`).join(' · ')} — scored on ${ids.length} fixture${ids.length === 1 ? '' : 's'}${set.value === 'common' ? ' that every model has run' : ' each model has run (coverage differs)'}.`
-      : 'No fixture has been run by every model in this category yet. Switch to all fixtures run.';
-    root.querySelector('#lb-coverage').textContent = `${shared} of ${allIds.length} fixtures in this view have results for all ${models.length} models.`;
+      ? `${rows.slice(0, 3).map(r => `${short(r.model)} ${pct(r.score)}`).join(' · ')} — scored on ${ids.length} fixture${ids.length === 1 ? '' : 's'} (coverage differs by model).`
+      : 'No results in this category yet.';
+    root.querySelector('#lb-coverage').textContent = `${shared} of ${ids.length} fixtures in this view have results for all ${models.length} models.`;
     for (const id of ['#lb-bars', '#lb-scatter', '#lb-table', '#lb-grid']) root.querySelector(id).replaceChildren();
     if (rows.length) {barChart(rows, root.querySelector('#lb-bars')); scatter(rows, root.querySelector('#lb-scatter')); table(rows, byCat, root.querySelector('#lb-table'));}
-    grid(rows.length ? rows.map(r => r.model) : models, allIds, fixtures, cell, root.querySelector('#lb-grid'));
+    grid(rows.length ? rows.map(r => r.model) : models, ids, fixtures, cell, root.querySelector('#lb-grid'));
   };
-  for (const control of [cat, set, era]) control.addEventListener('input', draw); draw();
+  for (const control of [cat, era]) control.addEventListener('input', draw); draw();
 };
 })();
