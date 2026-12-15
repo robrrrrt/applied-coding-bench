@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "current": "R2",
+  "epochs": {
+    "R2": {
+      "summary": "Unpatched upstream oMLX",
+      "omlx": "0.8.6rc2+upstream.ac1c1889",
+      "build": "4264",
+      "base": "ac1c18899a034e9c4604b9e6861c4b9aa92897b7",
+      "base_note": "upstream main, 2026-12-14, unpatched",
+      "patches": "environment/omlx-patches.patch",
+      "patches_note": "version string only",
+      "backend_tree": "0e143862ed38577e560a411952d35b1aebce8604",
+      "bundled_python": "3.11.18",
+      "memory_guard": "balanced",
+      "host": "macOS 27.2.1 (26B131)",
+      "hardware": "Apple M5 Max, 40-core GPU, 48 GB; iogpu.wired_limit_mb 45219",
+      "claude_code": "2.1.332"
+    },
+    "R1": {
+      "summary": "Patched oMLX 0.8.5",
+      "omlx": "0.8.5",
+      "build": "4088",
+      "base": "4586239d09ada1ecd5466c31b17ec37f6c1cb274",
+      "base_note": "upstream, with the R1 patch series",
+      "patches": "environment/omlx-patches-R1.patch",
+      "patches_note": "R1 patch series",
+      "backend_tree": "01d4577db0cb39b5378ced7c1ec988dd454b0d0b",
+      "bundled_python": "3.11.10",
+      "memory_guard": "aggressive",
+      "host": "macOS 27.2.1 (26B131)",
+      "hardware": "Apple M5 Max, 40-core GPU, 48 GB; iogpu.wired_limit_mb 45219",
+      "claude_code": "2.1.332",
+      "pins_commit": "37f164dbdeefe5fe23c1bf5628a2e9bfa654463f"
+    }
+  }
+}

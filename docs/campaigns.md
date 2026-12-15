@@ -25,7 +25,7 @@ Call one exact serving stack a **runtime epoch**:
 - the inference package versions and built binary hashes;
 - the Claude Code version and the guest images.
 
-Give each epoch a short name (R1, R2 and so on) and record it in [oMLX runtime](omlx-runtime.md), with a patch table that says which configurations each patch affects. Set the same name as `reference_runtime.omlx.epoch` in [environment.json](../environment/environment.json).
+Give each epoch a short name (R1, R2 and so on) and record it in [oMLX runtime](omlx-runtime.md), with a patch table that says which configurations each patch affects. Set the same name as `reference_runtime.omlx.epoch` in [environment.json](../environment/environment.json). Add the epoch's pin summary to [runtime-epochs.json](../environment/runtime-epochs.json) and make it `current`; the results site shows that summary for the selected runtime, and a test checks the current entry against environment.json. For the epoch it replaces, set `pins_commit` to the last commit with its pins.
 
 The bench records the epoch on every oMLX sample. When the app's version and build match the pinned ones it writes the pinned name; otherwise it writes `unpinned:<version> (build <n>)` and says so at the start of the run. Records from before epochs were recorded count as R1. Endpoint models record no epoch.
 
