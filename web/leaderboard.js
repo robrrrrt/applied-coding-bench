@@ -20,6 +20,8 @@ const short = m => {
   const res = m.label.match(/(\d+)\/(\d+) resident/), partial = res && +res[1] < +res[2] ? ` ${res[1]}/${res[2]}` : '';
   return [name, parts[1]].filter(Boolean).join(' ') + partial;
 };
+// Text width in chart units (SVG text is laid out at its CSS px size); canvas works while the panel is hidden.
+const textWidth = (() => {let c; return (text, px, weight = 400) => {c ||= document.createElement('canvas').getContext('2d'); c.font = `${weight} ${px}px ${getComputedStyle(document.body).fontFamily}`; return c.measureText(text).width;};})();
 const category = f => f.kind === 'response' ? 'response' : (f.group === 'review' || f.group === 'honesty') ? 'review' : 'coding';
 const counted = r => r.outcome !== 'skipped';
 const seconds = r => r.attempt?.author_seconds ?? r.grade?.seconds ?? r.machine_seconds ?? null;
@@ -61,7 +63,8 @@ function score(data, model, ids, cell) {
 }
 
 function barChart(rows, host) {
-  const W = 760, left = 270, right = 70, bar = 22, gap = 14, top = 28, H = top + rows.length * (bar + gap) + 24;
+  const left = Math.ceil(Math.max(120, ...rows.map(r => textWidth(short(r.model), 13))) + 24), right = 70, bar = 22, gap = 14, top = 28;
+  const W = left + 420 + right, H = top + rows.length * (bar + gap) + 24;
   const x = v => left + v * (W - left - right);
   const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Score by model with 95% ranges', class: 'chart'});
   for (const t of [0, .25, .5, .75, 1]) {
@@ -87,32 +90,41 @@ function barChart(rows, host) {
 function scatter(rows, host) {
   rows = rows.filter(r => r.tokens);
   if (rows.length < 2) {host.append(h('p', 'Not enough token data for this view.', 'muted')); return;}
-  const W = 760, H = 380, L = 56, R = 30, T = 20, B = 46;
+  const W = 760, H = 400, L = 56, R = 30, T = 20, B = 46;
   const lt = rows.map(r => Math.log10(r.tokens)), lo = Math.floor(Math.min(...lt) * 2) / 2, hi = Math.ceil(Math.max(...lt) * 2) / 2 || lo + .5;
   const x = v => L + (Math.log10(v) - lo) / (hi - lo || 1) * (W - L - R), y = v => T + (1 - v) * (H - T - B);
   const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Score against median output tokens per sample', class: 'chart'});
   for (const t of [0, .25, .5, .75, 1]) {svg.append(s('line', {x1: L, x2: W - R, y1: y(t), y2: y(t), class: 'grid'})); svg.append(s('text', {x: L - 8, y: y(t) + 4, 'text-anchor': 'end', class: 'tick'}, (t * 100) + '%'));}
-  for (let e = Math.ceil(lo); e <= hi; e++) for (const m of [1, 2, 5]) {const v = m * 10 ** e; if (Math.log10(v) < lo || Math.log10(v) > hi) continue; svg.append(s('text', {x: x(v), y: H - B + 18, 'text-anchor': 'middle', class: 'tick'}, compact(v)));}
+  for (let e = Math.floor(lo); e <= hi; e++) for (const m of [1, 2, 5]) {const v = m * 10 ** e; if (Math.log10(v) < lo || Math.log10(v) > hi) continue; svg.append(s('text', {x: x(v), y: H - B + 18, 'text-anchor': 'middle', class: 'tick'}, compact(v)));}
   svg.append(s('text', {x: (L + W - R) / 2, y: H - 6, 'text-anchor': 'middle', class: 'axis'}, 'Median output tokens per sample (log scale)'));
-  const placed = [];
-  for (const r of rows) {
+  // Labels sit right beside their dot (never detached, so each reads unambiguously). A dot whose label fits nowhere
+  // beside it, clear of the plot edges, other dots and earlier labels, gets a number and an entry in the key below.
+  const placed = [], keyed = [];
+  const hits = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+  const nearDot = b => rows.some(o => Math.abs(x(o.tokens) - Math.max(b.x0, Math.min(x(o.tokens), b.x1))) < 8 && Math.abs(y(o.score) - Math.max(b.y0, Math.min(y(o.score), b.y1))) < 8);
+  const fits = b => b.x0 >= L && b.x1 <= W - 2 && b.y0 >= 0 && b.y1 <= H - B && !placed.some(p => hits(b, p)) && !nearDot(b);
+  const order = [...rows].sort((a, b) => b.score - a.score || a.tokens - b.tokens);
+  for (const r of order) {
     const cx = x(r.tokens), cy = y(r.score), g = s('g', {class: 'mark'});
     g.append(s('circle', {cx, cy, r: 6, class: 'dot'}));
-    const name = short(r.model), w = name.length * 6.6 + 4;
-    const options = [];
-    for (const dy of [-10, 16, -26, 32, -42, 48, -58, 64]) for (const side of [1, -1]) options.push([side, dy]);
+    const name = short(r.model), w = textWidth(name, 12) + 2;
     const box = ([side, dy]) => ({x0: side > 0 ? cx + 10 : cx - 10 - w, x1: side > 0 ? cx + 10 + w : cx - 10, y0: cy + dy - 12, y1: cy + dy + 3});
-    const clear = b => b.x0 >= L && b.x1 <= W && b.y0 >= 0 && b.y1 <= H - B && !placed.some(p => b.x0 < p.x1 && b.x1 > p.x0 && b.y0 < p.y1 && b.y1 > p.y0)
-      && !rows.some(o => o.tokens && Math.abs(x(o.tokens) - Math.max(b.x0, Math.min(x(o.tokens), b.x1))) < 7 && Math.abs(y(o.score) - Math.max(b.y0, Math.min(y(o.score), b.y1))) < 7);
-    const choice = options.find(o => clear(box(o))) || options[0], b = box(choice);
-    placed.push(b);
-    if (Math.abs(choice[1]) > 20) g.append(s('line', {x1: cx, y1: cy, x2: choice[0] > 0 ? b.x0 : b.x1, y2: b.y1 - 4, class: 'leader'}));
-    g.append(s('text', {x: choice[0] > 0 ? b.x0 : b.x1, y: b.y1 - 3, 'text-anchor': choice[0] > 0 ? 'start' : 'end', class: 'label small'}, name));
+    const choice = [[1, 4], [-1, 4], [1, -9], [-1, -9], [1, 17], [-1, 17]].find(o => fits(box(o)));
+    if (choice) {
+      const b = box(choice); placed.push(b);
+      g.append(s('text', {x: choice[0] > 0 ? b.x0 : b.x1, y: b.y1 - 3, 'text-anchor': choice[0] > 0 ? 'start' : 'end', class: 'label small'}, name));
+    } else {
+      keyed.push(name); const n = String(keyed.length), nw = textWidth(n, 12, 650) + 2;
+      const spots = [[1, 4], [-1, 4], [1, -9], [-1, -9], [1, 17], [-1, 17]].map(([side, dy]) => ({side, b: {x0: side > 0 ? cx + 9 : cx - 9 - nw, x1: side > 0 ? cx + 9 + nw : cx - 9, y0: cy + dy - 12, y1: cy + dy + 3}}));
+      const spot = spots.find(o => fits(o.b)) || spots[0]; placed.push(spot.b);
+      g.append(s('text', {x: spot.side > 0 ? spot.b.x0 : spot.b.x1, y: spot.b.y1 - 3, 'text-anchor': spot.side > 0 ? 'start' : 'end', class: 'value small'}, n));
+    }
     g.append(s('circle', {cx, cy, r: 16, class: 'hit'}));
     tooltip(g, [r.model.label, `Score ${pct(r.score)}`, `Median ${compact(r.tokens)} output tokens per sample`, `Median time ${duration(r.seconds)}`]);
     svg.append(g);
   }
   host.append(svg);
+  if (keyed.length) {const key = h('ol', undefined, 'chart-key'); for (const name of keyed) key.append(h('li', name)); host.append(key);}
 }
 
 function table(rows, byCat, host) {
