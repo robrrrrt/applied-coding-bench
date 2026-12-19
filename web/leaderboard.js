@@ -27,17 +27,6 @@ const counted = r => r.outcome !== 'skipped';
 const seconds = r => r.attempt?.author_seconds ?? r.grade?.seconds ?? r.machine_seconds ?? null;
 const tokens = r => r.attempt?.usage?.output_tokens ?? null;
 
-let tip;
-function tooltip(target, lines) {
-  const show = e => {tip.replaceChildren(...lines.map((l, i) => h(i ? 'div' : 'strong', l))); tip.hidden = false; move(e);};
-  const move = e => {const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px';};
-  target.addEventListener('pointerenter', show); target.addEventListener('pointermove', move);
-  target.addEventListener('pointerleave', () => {tip.hidden = true;});
-  target.setAttribute('tabindex', '0'); target.setAttribute('aria-label', lines.join('. '));
-  target.addEventListener('focus', () => {const b = target.getBoundingClientRect(); show({clientX: b.right, clientY: b.top});});
-  target.addEventListener('blur', () => {tip.hidden = true;});
-}
-
 function build(data) {
   const fixtures = new Map(data.fixtures.filter(f => f.status !== 'reference').map(f => [f.id, f]));
   const cell = new Map(); // model|fixture -> counted records of the current fixture version
@@ -62,69 +51,47 @@ function score(data, model, ids, cell) {
   return {model, score: used ? sum / used : null, k, n, fixtures: used, ci: wilson(k, n), tokens: median(tok), seconds: median(sec)};
 }
 
-function barChart(rows, host) {
+// Horizontal bars, one per model in the given order. opts: value(row) in [0, max], ticks, tick label, value label, optional ci(row) -> [lo, hi].
+function hbars(rows, host, {value, max, ticks, tick, label, ci, aria}) {
   const left = Math.ceil(Math.max(120, ...rows.map(r => textWidth(short(r.model), 13))) + 24), right = 70, bar = 22, gap = 14, top = 28;
   const W = left + 420 + right, H = top + rows.length * (bar + gap) + 24;
-  const x = v => left + v * (W - left - right);
-  const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Score by model with 95% ranges', class: 'chart'});
-  for (const t of [0, .25, .5, .75, 1]) {
+  const x = v => left + v / max * (W - left - right);
+  const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': aria, class: 'chart'});
+  for (const t of ticks) {
     svg.append(s('line', {x1: x(t), x2: x(t), y1: top - 8, y2: H - 20, class: 'grid'}));
-    svg.append(s('text', {x: x(t), y: H - 4, 'text-anchor': 'middle', class: 'tick'}, (t * 100) + '%'));
+    svg.append(s('text', {x: x(t), y: H - 4, 'text-anchor': 'middle', class: 'tick'}, tick(t)));
   }
   rows.forEach((r, i) => {
-    const y = top + i * (bar + gap), g = s('g', {class: 'mark'});
-    g.append(s('text', {x: left - 12, y: y + bar / 2 + 5, 'text-anchor': 'end', class: 'label'}, short(r.model)));
-    const w = Math.max(0, x(r.score) - left);
+    const y = top + i * (bar + gap), cy = y + bar / 2, v = value(r), g = s('g');
+    g.append(s('text', {x: left - 12, y: cy + 5, 'text-anchor': 'end', class: 'label'}, short(r.model)));
+    if (v == null) {g.append(s('text', {x: left + 8, y: cy + 5, class: 'tick'}, 'no data')); svg.append(g); return;}
+    const w = Math.max(0, x(v) - left);
     g.append(s('path', {d: `M${left},${y} h${Math.max(0, w - 4)} a4,4 0 0 1 4,4 v${bar - 8} a4,4 0 0 1 -4,4 h${-Math.max(0, w - 4)} z`, class: 'bar'}));
-    const [lo, hi] = r.ci, cy = y + bar / 2;
-    g.append(s('line', {x1: x(lo), x2: x(hi), y1: cy, y2: cy, class: 'whisker'}));
-    for (const v of [lo, hi]) g.append(s('line', {x1: x(v), x2: x(v), y1: cy - 6, y2: cy + 6, class: 'whisker'}));
-    g.append(s('text', {x: x(hi) + 8, y: cy + 5, class: 'value'}, pct(r.score)));
-    g.append(s('rect', {x: 0, y: y - gap / 2, width: W, height: bar + gap, class: 'hit'}));
-    tooltip(g, [r.model.label + (r.model.constrained_tool_calls ? ' (constrained tool calls)' : ''), `Score ${pct(r.score)} (${r.k}/${r.n} samples passed)`, `95% range ${pct(lo)}–${pct(hi)}`, `${r.fixtures} fixtures`]);
+    let end = x(v);
+    if (ci) {
+      const [lo, hi] = ci(r);
+      g.append(s('line', {x1: x(lo), x2: x(hi), y1: cy, y2: cy, class: 'whisker'}));
+      for (const e of [lo, hi]) g.append(s('line', {x1: x(e), x2: x(e), y1: cy - 6, y2: cy + 6, class: 'whisker'}));
+      end = x(hi);
+    }
+    g.append(s('text', {x: end + 8, y: cy + 5, class: 'value'}, label(v)));
     svg.append(g);
   });
   host.append(svg);
 }
 
-function scatter(rows, host) {
-  rows = rows.filter(r => r.tokens);
-  if (rows.length < 2) {host.append(h('p', 'Not enough token data for this view.', 'muted')); return;}
-  const W = 760, H = 400, L = 56, R = 30, T = 20, B = 46;
-  const lt = rows.map(r => Math.log10(r.tokens)), lo = Math.floor(Math.min(...lt) * 2) / 2, hi = Math.ceil(Math.max(...lt) * 2) / 2 || lo + .5;
-  const x = v => L + (Math.log10(v) - lo) / (hi - lo || 1) * (W - L - R), y = v => T + (1 - v) * (H - T - B);
-  const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Score against median output tokens per sample', class: 'chart'});
-  for (const t of [0, .25, .5, .75, 1]) {svg.append(s('line', {x1: L, x2: W - R, y1: y(t), y2: y(t), class: 'grid'})); svg.append(s('text', {x: L - 8, y: y(t) + 4, 'text-anchor': 'end', class: 'tick'}, (t * 100) + '%'));}
-  for (let e = Math.floor(lo); e <= hi; e++) for (const m of [1, 2, 5]) {const v = m * 10 ** e; if (Math.log10(v) < lo || Math.log10(v) > hi) continue; svg.append(s('text', {x: x(v), y: H - B + 18, 'text-anchor': 'middle', class: 'tick'}, compact(v)));}
-  svg.append(s('text', {x: (L + W - R) / 2, y: H - 6, 'text-anchor': 'middle', class: 'axis'}, 'Median output tokens per sample (log scale)'));
-  // Labels sit right beside their dot (never detached, so each reads unambiguously). A dot whose label fits nowhere
-  // beside it, clear of the plot edges, other dots and earlier labels, gets a number and an entry in the key below.
-  const placed = [], keyed = [];
-  const hits = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
-  const nearDot = b => rows.some(o => Math.abs(x(o.tokens) - Math.max(b.x0, Math.min(x(o.tokens), b.x1))) < 8 && Math.abs(y(o.score) - Math.max(b.y0, Math.min(y(o.score), b.y1))) < 8);
-  const fits = b => b.x0 >= L && b.x1 <= W - 2 && b.y0 >= 0 && b.y1 <= H - B && !placed.some(p => hits(b, p)) && !nearDot(b);
-  const order = [...rows].sort((a, b) => b.score - a.score || a.tokens - b.tokens);
-  for (const r of order) {
-    const cx = x(r.tokens), cy = y(r.score), g = s('g', {class: 'mark'});
-    g.append(s('circle', {cx, cy, r: 6, class: 'dot'}));
-    const name = short(r.model), w = textWidth(name, 12) + 2;
-    const box = ([side, dy]) => ({x0: side > 0 ? cx + 10 : cx - 10 - w, x1: side > 0 ? cx + 10 + w : cx - 10, y0: cy + dy - 12, y1: cy + dy + 3});
-    const choice = [[1, 4], [-1, 4], [1, -9], [-1, -9], [1, 17], [-1, 17]].find(o => fits(box(o)));
-    if (choice) {
-      const b = box(choice); placed.push(b);
-      g.append(s('text', {x: choice[0] > 0 ? b.x0 : b.x1, y: b.y1 - 3, 'text-anchor': choice[0] > 0 ? 'start' : 'end', class: 'label small'}, name));
-    } else {
-      keyed.push(name); const n = String(keyed.length), nw = textWidth(n, 12, 650) + 2;
-      const spots = [[1, 4], [-1, 4], [1, -9], [-1, -9], [1, 17], [-1, 17]].map(([side, dy]) => ({side, b: {x0: side > 0 ? cx + 9 : cx - 9 - nw, x1: side > 0 ? cx + 9 + nw : cx - 9, y0: cy + dy - 12, y1: cy + dy + 3}}));
-      const spot = spots.find(o => fits(o.b)) || spots[0]; placed.push(spot.b);
-      g.append(s('text', {x: spot.side > 0 ? spot.b.x0 : spot.b.x1, y: spot.b.y1 - 3, 'text-anchor': spot.side > 0 ? 'start' : 'end', class: 'value small'}, n));
-    }
-    g.append(s('circle', {cx, cy, r: 16, class: 'hit'}));
-    tooltip(g, [r.model.label, `Score ${pct(r.score)}`, `Median ${compact(r.tokens)} output tokens per sample`, `Median time ${duration(r.seconds)}`]);
-    svg.append(g);
-  }
-  host.append(svg);
-  if (keyed.length) {const key = h('ol', undefined, 'chart-key'); for (const name of keyed) key.append(h('li', name)); host.append(key);}
+function scoreChart(rows, host) {
+  hbars(rows, host, {value: r => r.score, max: 1, ticks: [0, .25, .5, .75, 1], tick: t => (t * 100) + '%', label: pct, ci: r => r.ci, aria: 'Score by model with 95% ranges'});
+}
+
+function lengthChart(rows, host) {
+  if (!host) return;  // a cached index.html from before this chart existed
+  const top = Math.max(0, ...rows.map(r => r.tokens || 0));
+  if (!top) {host.append(h('p', 'No token data for this view.', 'muted')); return;}
+  const step = [1, 2, 2.5, 5].map(m => m * 10 ** Math.floor(Math.log10(top / 4))).find(st => top / st <= 5) || 10 ** Math.ceil(Math.log10(top / 4));
+  const max = Math.ceil(top / step) * step, ticks = [];
+  for (let t = 0; t <= max + 1e-9; t += step) ticks.push(t);
+  hbars(rows, host, {value: r => r.tokens, max, ticks, tick: compact, label: compact, aria: 'Median output tokens per sample by model'});
 }
 
 function table(rows, byCat, host) {
@@ -195,7 +162,6 @@ function epochCard(data, epoch, host) {
 
 window.renderLeaderboard = function (data) {
   const root = document.querySelector('#leaderboard'); if (!root) return;
-  tip = h('div', undefined, 'tooltip'); tip.hidden = true; tip.setAttribute('role', 'tooltip'); document.body.append(tip);
   const {fixtures, cell} = build(data);
   const cat = root.querySelector('#lb-category'), era = root.querySelector('#lb-epoch');
   for (const [id, title] of Object.entries(CATEGORIES)) {const o = h('option', title); o.value = id; cat.append(o);}
@@ -219,8 +185,8 @@ window.renderLeaderboard = function (data) {
       : 'No results in this category yet.';
     root.querySelector('#lb-coverage').textContent = `${shared} of ${ids.length} fixtures in this view have results for all ${models.length} models.`;
     epochCard(data, era.value, root.querySelector('#lb-epoch-card'));
-    for (const id of ['#lb-bars', '#lb-scatter', '#lb-table', '#lb-grid']) root.querySelector(id).replaceChildren();
-    if (rows.length) {barChart(rows, root.querySelector('#lb-bars')); scatter(rows, root.querySelector('#lb-scatter')); table(rows, byCat, root.querySelector('#lb-table'));}
+    for (const id of ['#lb-bars', '#lb-length', '#lb-table', '#lb-grid']) root.querySelector(id)?.replaceChildren();
+    if (rows.length) {scoreChart(rows, root.querySelector('#lb-bars')); lengthChart(rows, root.querySelector('#lb-length')); table(rows, byCat, root.querySelector('#lb-table'));}
     grid(rows.length ? rows.map(r => r.model) : models, ids, fixtures, cell, root.querySelector('#lb-grid'));
   };
   for (const control of [cat, era]) control.addEventListener('input', draw); draw();
