@@ -1,0 +1,8 @@
+{
+  "id": "203",
+  "version": 1,
+  "source": "[8110df0f](https://github.com/jundot/omlx/commit/8110df0f235b7c5e12b7b111dc011b79538d7d05)",
+  "coverage": "Parse labels containing ordinary, narrow and nonbreaking spaces without losing their numeric value.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

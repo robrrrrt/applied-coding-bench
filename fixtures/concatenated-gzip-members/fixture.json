@@ -1,0 +1,8 @@
+{
+  "id": "421",
+  "version": 1,
+  "source": "[zlib](https://zlib.net/manual.html)",
+  "coverage": "Recover both records with a member boundary inside an input chunk.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

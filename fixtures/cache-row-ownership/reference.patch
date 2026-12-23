@@ -1,0 +1,7 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,2 +1,3 @@
++from copy import deepcopy
+ def extract_row(batch,index):
+-    return dict(batch[index])
++    return deepcopy(batch[index])

@@ -1,0 +1,19 @@
+--- a/solution.py
++++ b/solution.py
+@@ -5,6 +5,14 @@
+         while not task.done():
+             done,_=await asyncio.wait({task},timeout=interval)
+             if not done:yield ' '
+-        yield json.dumps(task.result())
++        try:result=task.result()
++        except Exception as error:
++            handler=next((handlers[c] for c in type(error).__mro__ if c in handlers),None)
++            if handler is None:raise
++            result=handler(error)
++        yield json.dumps(result)
+     finally:
+-        if not task.done():task.cancel()
++        if not task.done():
++            task.cancel()
++            try:await task
++            except asyncio.CancelledError:pass

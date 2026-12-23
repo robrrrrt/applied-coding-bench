@@ -1,0 +1,13 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,6 +1,6 @@
+ import os
+ def drain_counter(fd):
+-    try:
+-        os.eventfd_read(fd)
+-        return 1
+-    except BlockingIOError:return 0
++    total=0
++    while True:
++        try:total+=os.eventfd_read(fd)
++        except BlockingIOError:return total

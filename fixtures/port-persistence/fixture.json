@@ -1,0 +1,8 @@
+{
+  "id": "224",
+  "version": 1,
+  "source": "[ac607b75](https://github.com/jundot/omlx/commit/ac607b755017e7a96ffcb056732193b3803db31b)",
+  "coverage": "Change the configured port and verify the restarted service listens on it.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

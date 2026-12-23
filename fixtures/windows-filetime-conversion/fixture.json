@@ -1,0 +1,8 @@
+{
+  "id": "409",
+  "version": 1,
+  "source": "[Microsoft](https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times)",
+  "coverage": "Compare exact timestamps on either side of the Unix epoch, including a 100 ns remainder.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

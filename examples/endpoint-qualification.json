@@ -1,0 +1,15 @@
+{
+  "model": "model-id",
+  "endpoint": "https://api.example.com",
+  "evidence": "Replace with measured deployment evidence; this is not a qualification.",
+  "enforced": {
+    "context_tokens": 131072,
+    "effort": "high",
+    "max_output_tokens": 65536,
+    "temperature": 0.6,
+    "thinking_mode": "adaptive",
+    "thinking_tokens": 32768,
+    "top_k": 20,
+    "top_p": 0.95
+  }
+}

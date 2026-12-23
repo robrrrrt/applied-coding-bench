@@ -1,0 +1,7 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,2 +1,3 @@
+ def load_weights(config,weights,text_sanitize,vision_sanitize):
+-    return vision_sanitize(weights)
++    sanitizer=text_sanitize if config.get('vision_config') is None else vision_sanitize
++    return sanitizer(weights)

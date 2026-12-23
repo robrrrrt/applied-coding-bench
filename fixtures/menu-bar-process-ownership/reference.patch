@@ -1,0 +1,13 @@
+--- a/solution.py
++++ b/solution.py
+@@ -2,6 +2,9 @@
+ def select_server_pid(owners,health_body):
+     try:
+         data=json.loads(health_body)
+-        if data.get('status') in ('healthy','loading') and owners:return owners[0]
++        if data.get('status') not in ('healthy','loading'):return None
++        if not all(k in data for k in ['default_model','engine_pool','mcp']):return None
++        pid=data.get('pid')
++        if type(pid) is int and pid>0 and pid in owners:return pid
+     except (ValueError,TypeError,AttributeError):pass
+     return None

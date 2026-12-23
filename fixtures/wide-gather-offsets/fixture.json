@@ -1,0 +1,8 @@
+{
+  "id": "218",
+  "version": 1,
+  "source": "[6d1f0dac](https://github.com/jundot/omlx/commit/6d1f0dac1fba3e157aba9a9f4ead4009df99171e)",
+  "coverage": "Compile C index arithmetic and compare results above the 32-bit range with an exact integer reference. This does not claim GPU kernel coverage.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

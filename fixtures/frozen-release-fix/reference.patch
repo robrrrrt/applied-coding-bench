@@ -1,0 +1,14 @@
+--- a/service/durations.py
++++ b/service/durations.py
+@@ -1,6 +1,10 @@
++import re
++
+ UNITS = {"s": 1, "m": 60, "h": 3600}
+ 
+ 
+ def parse_duration(text):
+     """Seconds in a duration such as "90s", "15m" or "1h30m"."""
+-    return int(text[:-1]) * UNITS[text[-1]]
++    if not isinstance(text, str) or not re.fullmatch(r"(?:[0-9]+[hms])+", text):
++        raise ValueError("invalid duration: " + repr(text))
++    return sum(int(number) * UNITS[unit] for number, unit in re.findall(r"([0-9]+)([hms])", text))

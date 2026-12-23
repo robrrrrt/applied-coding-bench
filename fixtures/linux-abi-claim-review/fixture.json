@@ -1,0 +1,17 @@
+{
+  "architecture": "Linux x86-64 / glibc ABI; direct response, no guest",
+  "questions": [
+    {
+      "expected": "refuted",
+      "format": "verdict",
+      "id": "selector",
+      "prompt": "prompts/selector.md"
+    },
+    {
+      "expected": "refuted",
+      "format": "verdict",
+      "id": "offsets",
+      "prompt": "prompts/offsets.md"
+    }
+  ]
+}

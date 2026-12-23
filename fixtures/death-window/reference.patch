@@ -1,0 +1,12 @@
+--- a/accounting.py
++++ b/accounting.py
+@@ -25,4 +25,4 @@
+         self.bodies[pair] = body
+ 
+     def report(self):
+-        return {"total": self.total_deaths, "window": self.total_deaths}
++        return {"total": self.total_deaths, "window": self.total_deaths - self.window_start}
+--- /dev/null
++++ b/findings.json
+@@ -0,0 +1 @@
++{"A": {"verdict": "confirmed", "evidence": "report must subtract window_start captured by begin_window."}, "B": {"verdict": "refuted", "evidence": "observe_death appends to observed before the duplicate filter."}}

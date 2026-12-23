@@ -1,0 +1,9 @@
+--- a/solution.py
++++ b/solution.py
+@@ -14,5 +14,5 @@
+     def stop(self):
+         if self.server:self.server.shutdown();self.server.server_close();self.thread.join();self.server=None
+     def change_port(self,port):
+-        data=json.loads(self.path.read_text());data['port']=port;self.path.write_text(json.dumps(data))
++        data=json.loads(self.path.read_text());data['port']=port;self.path.write_text(json.dumps(data));self.config=data
+         if self.server:self.stop();return self.start()

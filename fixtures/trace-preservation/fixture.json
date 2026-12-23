@@ -1,0 +1,8 @@
+{
+  "id": "209",
+  "version": 1,
+  "source": "[5b27f94f](https://github.com/jundot/omlx/commit/5b27f94fb9ecc44ef55d7314a8ac4bf04943b484)",
+  "coverage": "Merge partial outputs and recover the benchmark trace from the final record.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

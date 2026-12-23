@@ -1,0 +1,12 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,7 +1,7 @@
+-import subprocess,tempfile
++import subprocess
+ from pathlib import Path
+ def mount_image(dmg):
+-    mount=Path(tempfile.mkdtemp(prefix='update-mount-'))
++    mount=Path(dmg).parent/'mount';mount.mkdir(parents=True,exist_ok=True)
+     subprocess.run(['/usr/sbin/diskutil','image','attach','--readOnly','--nobrowse','--mountPoint',str(mount),str(dmg)],check=True,capture_output=True)
+     return mount
+ def eject_image(mountpoint):

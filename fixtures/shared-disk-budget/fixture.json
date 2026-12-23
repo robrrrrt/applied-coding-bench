@@ -1,0 +1,8 @@
+{
+  "id": "212",
+  "version": 1,
+  "source": "[04e6e8e0](https://github.com/jundot/omlx/commit/04e6e8e0162617bb48218a8e69740d96b428d767)",
+  "coverage": "Interleave writes for two models and check total cache usage against the single configured limit.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

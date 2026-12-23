@@ -1,0 +1,8 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,3 +1,4 @@
+ def usage(tokenizer,reasoning,prompt_tokens,completion_tokens):
+-    count=len(tokenizer.encode(reasoning)) if reasoning else 0
++    text=(reasoning or '').strip()
++    count=min(completion_tokens,len(tokenizer.encode(text,add_special_tokens=False))) if text else 0
+     return {'prompt':prompt_tokens,'completion':completion_tokens,'total':prompt_tokens+completion_tokens,'reasoning':count}

@@ -1,0 +1,10 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,2 +1,6 @@
++import posixpath
+ def config_paths(environment,home):
+-    return [environment.get('XDG_CONFIG_HOME',home+'/.config')]+environment.get('XDG_CONFIG_DIRS','/etc/xdg').split(':')
++    user=environment.get('XDG_CONFIG_HOME','')
++    if not posixpath.isabs(user):user=posixpath.join(home,'.config')
++    shared=environment.get('XDG_CONFIG_DIRS') or '/etc/xdg'
++    return [user]+[p for p in shared.split(':') if posixpath.isabs(p)]

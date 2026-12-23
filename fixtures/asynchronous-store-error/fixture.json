@@ -1,0 +1,8 @@
+{
+  "id": "213",
+  "version": 1,
+  "source": "[0abf6073](https://github.com/jundot/omlx/commit/0abf6073bb27521ce66f3339f69def248402a97b)",
+  "coverage": "Inject a failed background store and observe the error at the scheduler boundary.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

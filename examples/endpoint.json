@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "profile": {
+    "name": "standard"
+  },
+  "environment": {
+    "tart": "tart",
+    "linux_base": "acb-linux",
+    "darwin_base": "acb-darwin",
+    "qualification": "../qualification",
+    "lock": "../environment.local.json",
+    "omlx_source": "../fixture-source"
+  },
+  "models": [
+    {
+      "id": "my-model",
+      "label": "My model",
+      "deployment": "cloud",
+      "backend": "endpoint",
+      "url": "https://api.example.com",
+      "model": "model-id",
+      "api_key_env": "BENCH_API_KEY",
+      "auth": "x-api-key",
+      "qualification": "../endpoint-qualification.json"
+    }
+  ]
+}

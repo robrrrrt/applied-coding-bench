@@ -1,0 +1,6 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,2 +1,2 @@
+ def save_parent(connection,id,name):
+-    connection.execute('INSERT OR REPLACE INTO parent(id,name) VALUES(?,?)',(id,name))
++    connection.execute('INSERT INTO parent(id,name) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name',(id,name))

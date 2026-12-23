@@ -1,0 +1,18 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,9 +1,9 @@
+ class RenameIndex:
+-    def __init__(self,initial):self.files=dict(initial);self.pending=None
++    def __init__(self,initial):self.files=dict(initial);self.pending={}
+     def feed(self,events):
+         for kind,cookie,path,identity in events:
+-            if kind=='from':self.pending=self.files.pop(path,None)
+-            else:
+-                self.files[path]=self.pending if self.pending is not None else identity
+-                self.pending=None
+-    def flush(self):self.pending=None
++            if kind=='from':
++                old=self.files.pop(path,None)
++                if old is not None:self.pending[cookie]=old
++            else:self.files[path]=self.pending.pop(cookie,identity)
++    def flush(self):self.pending.clear()

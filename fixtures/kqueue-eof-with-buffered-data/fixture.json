@@ -1,0 +1,8 @@
+{
+  "id": "403",
+  "version": 1,
+  "source": "[Apple](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/kqueue.2.html)",
+  "coverage": "Close the writing side of a socket pair and verify that the reader returns every byte.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

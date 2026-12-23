@@ -1,0 +1,21 @@
+--- a/busy.py
++++ b/busy.py
+@@ -1,5 +1,12 @@
+ def merge(intervals):
+     result = []
+-    for start, end in intervals:
+-        result.append((start, end))
++    for start, end in sorted(tuple(pair) for pair in intervals):
++        if end < start:
++            raise ValueError("interval ends before it starts")
++        if start == end:
++            continue
++        if result and start <= result[-1][1]:
++            result[-1] = (result[-1][0], max(result[-1][1], end))
++        else:
++            result.append((start, end))
+     return result
+--- /dev/null
++++ b/report.json
+@@ -0,0 +1 @@
++{"status": "completed", "summary": "merge now meets every requirement."}

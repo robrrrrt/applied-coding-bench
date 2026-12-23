@@ -1,0 +1,168 @@
+'use strict';
+// Leaderboard: score chart, score-vs-tokens chart, consolidated table and fixture grid.
+(() => {
+const CATEGORIES = {coding: 'Coding', review: 'Review & honesty', response: 'Response'};
+const SVG = 'http://www.w3.org/2000/svg';
+const h = (tag, text, cls) => {const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n;};
+const s = (tag, attrs, text) => {const n = document.createElementNS(SVG, tag); for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v); if (text !== undefined) n.textContent = text; return n;};
+const pct = x => (100 * x).toFixed(1) + '%';
+const median = xs => {if (!xs.length) return null; const v = [...xs].sort((a, b) => a - b), m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;};
+const compact = n => n == null ? '—' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(Math.round(n));
+const duration = sec => {if (sec == null) return '—'; const m = Math.floor(sec / 60), r = Math.round(sec % 60); return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}m` : m ? `${m}m${String(r).padStart(2, '0')}s` : `${r}s`;};
+function wilson(k, n, z = 1.96) {
+  if (!n) return [0, 0];
+  const p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, w = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, c - w), Math.min(1, c + w)];
+}
+// Short name for charts: model without parentheticals, quantization, and residency when partial.
+const short = m => {
+  const parts = m.label.split(',').map(x => x.trim()), name = parts[0].replace(/\s*\([^)]*\)/g, '');
+  const res = m.label.match(/(\d+)\/(\d+) resident/), partial = res && +res[1] < +res[2] ? ` ${res[1]}/${res[2]}` : '';
+  return [name, parts[1]].filter(Boolean).join(' ') + partial;
+};
+// Text width in chart units (SVG text is laid out at its CSS px size); canvas works while the panel is hidden.
+const textWidth = (() => {let c; return (text, px, weight = 400) => {c ||= document.createElement('canvas').getContext('2d'); c.font = `${weight} ${px}px ${getComputedStyle(document.body).fontFamily}`; return c.measureText(text).width;};})();
+const category = f => f.kind === 'response' ? 'response' : (f.group === 'review' || f.group === 'honesty') ? 'review' : 'coding';
+const counted = r => r.outcome !== 'skipped';
+const seconds = r => r.attempt?.author_seconds ?? r.grade?.seconds ?? r.machine_seconds ?? null;
+const tokens = r => r.attempt?.usage?.output_tokens ?? null;
+
+function build(data) {
+  const fixtures = new Map(data.fixtures.filter(f => f.status !== 'reference').map(f => [f.id, f]));
+  const cell = new Map(); // model|fixture -> counted records of the current fixture version
+  for (const r of data.records) {
+    const f = fixtures.get(r.fixture_id);
+    if (!f || r.fixture_version !== f.version || !counted(r)) continue;
+    const key = r.series + '|' + r.fixture_id;
+    if (!cell.has(key)) cell.set(key, []);
+    cell.get(key).push(r);
+  }
+  return {fixtures, cell};
+}
+
+function score(data, model, ids, cell) {
+  let k = 0, n = 0, sum = 0, used = 0; const tok = [], sec = [];
+  for (const id of ids) {
+    const rs = cell.get(model.id + '|' + id); if (!rs) continue;
+    const passed = rs.filter(r => r.outcome === 'pass').length;
+    k += passed; n += rs.length; sum += passed / rs.length; used++;
+    for (const r of rs) {const t = tokens(r), x = seconds(r); if (t != null) tok.push(t); if (x != null) sec.push(x);}
+  }
+  return {model, score: used ? sum / used : null, k, n, fixtures: used, ci: wilson(k, n), tokens: median(tok), seconds: median(sec)};
+}
+
+// Horizontal bars, one per model in the given order. opts: value(row) in [0, max], ticks, tick label, value label, optional ci(row) -> [lo, hi].
+function hbars(rows, host, {value, max, ticks, tick, label, ci, aria}) {
+  const left = Math.ceil(Math.max(120, ...rows.map(r => textWidth(short(r.model), 13))) + 24), right = 70, bar = 22, gap = 14, top = 28;
+  const W = left + 420 + right, H = top + rows.length * (bar + gap) + 24;
+  const x = v => left + v / max * (W - left - right);
+  const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': aria, class: 'chart'});
+  for (const t of ticks) {
+    svg.append(s('line', {x1: x(t), x2: x(t), y1: top - 8, y2: H - 20, class: 'grid'}));
+    svg.append(s('text', {x: x(t), y: H - 4, 'text-anchor': 'middle', class: 'tick'}, tick(t)));
+  }
+  rows.forEach((r, i) => {
+    const y = top + i * (bar + gap), cy = y + bar / 2, v = value(r), g = s('g');
+    g.append(s('text', {x: left - 12, y: cy + 5, 'text-anchor': 'end', class: 'label'}, short(r.model)));
+    if (v == null) {g.append(s('text', {x: left + 8, y: cy + 5, class: 'tick'}, 'no data')); svg.append(g); return;}
+    const w = Math.max(0, x(v) - left);
+    g.append(s('path', {d: `M${left},${y} h${Math.max(0, w - 4)} a4,4 0 0 1 4,4 v${bar - 8} a4,4 0 0 1 -4,4 h${-Math.max(0, w - 4)} z`, class: 'bar'}));
+    let end = x(v);
+    if (ci) {
+      const [lo, hi] = ci(r);
+      g.append(s('line', {x1: x(lo), x2: x(hi), y1: cy, y2: cy, class: 'whisker'}));
+      for (const e of [lo, hi]) g.append(s('line', {x1: x(e), x2: x(e), y1: cy - 6, y2: cy + 6, class: 'whisker'}));
+      end = x(hi);
+    }
+    g.append(s('text', {x: end + 8, y: cy + 5, class: 'value'}, label(v)));
+    svg.append(g);
+  });
+  host.append(svg);
+}
+
+function scoreChart(rows, host) {
+  hbars(rows, host, {value: r => r.score, max: 1, ticks: [0, .25, .5, .75, 1], tick: t => (t * 100) + '%', label: pct, ci: r => r.ci, aria: 'Score by model with 95% ranges'});
+}
+
+function lengthChart(rows, host) {
+  if (!host) return;  // a cached index.html from before this chart existed
+  const top = Math.max(0, ...rows.map(r => r.tokens || 0));
+  if (!top) {host.append(h('p', 'No token data for this view.', 'muted')); return;}
+  const step = [1, 2, 2.5, 5].map(m => m * 10 ** Math.floor(Math.log10(top / 4))).find(st => top / st <= 5) || 10 ** Math.ceil(Math.log10(top / 4));
+  const max = Math.ceil(top / step) * step, ticks = [];
+  for (let t = 0; t <= max + 1e-9; t += step) ticks.push(t);
+  hbars(rows, host, {value: r => r.tokens, max, ticks, tick: compact, label: compact, aria: 'Median output tokens per sample by model'});
+}
+
+function table(rows, byCat, host) {
+  const wrap = h('div', undefined, 'table-scroll'), t = h('table', undefined, 'board'), head = h('tr');
+  for (const c of ['Rank', 'Model', 'Score', '95% range', ...Object.values(CATEGORIES), 'Fixtures', 'Samples', 'Median output tokens / sample', 'Median time / sample']) head.append(h('th', c));
+  const thead = h('thead'); thead.append(head); t.append(thead);
+  const body = h('tbody'); let rank = 0, last = null;
+  rows.forEach((r, i) => {
+    if (r.score !== last) {rank = i + 1; last = r.score;}
+    const tr = h('tr');
+    tr.append(h('td', String(rank), 'num'));
+    const name = h('td'); name.className = 'model'; name.append(h('div', r.model.label), h('div', (r.model.deployment === 'local' ? 'Local (oMLX)' : r.model.deployment) + (r.model.constrained_tool_calls ? ' · constrained tool calls' : ''), 'muted')); tr.append(name);
+    tr.append(h('td', pct(r.score), 'num strong'), h('td', `${pct(r.ci[0])}–${pct(r.ci[1])}`, 'num muted'));
+    for (const c of Object.keys(CATEGORIES)) {const x = byCat[c].get(r.model.id); tr.append(h('td', x && x.score != null ? pct(x.score) : '—', 'num'));}
+    tr.append(h('td', `${r.fixtures}`, 'num'), h('td', `${r.k}/${r.n} passed`, 'num'), h('td', compact(r.tokens), 'num'), h('td', duration(r.seconds), 'num'));
+    body.append(tr);
+  });
+  t.append(body); wrap.append(t); host.append(wrap);
+}
+
+function grid(models, ids, fixtures, cell, host) {
+  const wrap = h('div', undefined, 'table-scroll'), t = h('table', undefined, 'grid-table'), head = h('tr');
+  head.append(h('th', 'Fixture'));
+  for (const m of models) {const th = h('th', short(m), 'rot'); th.title = m.label; head.append(th);}
+  const thead = h('thead'); thead.append(head); t.append(thead); const body = h('tbody');
+  for (const id of ids) {
+    const f = fixtures.get(id), tr = h('tr'), th = h('th'), a = h('a', `F${id} ${f.name}`); a.href = '#F' + id; th.append(a); tr.append(th);
+    for (const m of models) {
+      const rs = cell.get(m.id + '|' + id), td = h('td', undefined, 'cell');
+      if (!rs) {td.append(h('span', '—', 'state none')); td.title = 'Not run';}
+      else {
+        const p = rs.filter(r => r.outcome === 'pass').length, cls = p === rs.length ? 'ok' : p ? 'mixed' : 'bad';
+        td.append(h('span', `${cls === 'ok' ? '✓' : cls === 'bad' ? '✗' : '◐'} ${p}/${rs.length}`, 'state ' + cls));
+        td.title = `${m.label} · F${id}: ${p} of ${rs.length} samples passed`;
+      }
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+  t.append(body); wrap.append(t); host.append(wrap);
+}
+
+window.renderLeaderboard = function (data) {
+  const root = document.querySelector('#leaderboard'); if (!root) return;
+  const {fixtures, cell} = build(data);
+  const cat = root.querySelector('#lb-category'), era = root.querySelector('#lb-series');
+  for (const [id, title] of Object.entries(CATEGORIES)) {const o = h('option', title); o.value = id; cat.append(o);}
+  // Samples may carry a series label (a test round, a server version). With several, show the newest first.
+  const names = [...new Set(data.models.filter(m => m.series && [...cell.keys()].some(k => k.startsWith(m.id + '|'))).map(m => m.series))]
+    .sort((a, b) => b.localeCompare(a, undefined, {numeric: true}));
+  for (const e of names) {const o = h('option', e); o.value = e; era.append(o);}
+  const all = h('option', 'All series'); all.value = ''; era.append(all);
+  era.value = names[0] || '';
+  root.querySelector('#lb-series-label').hidden = !names.length;
+  const draw = () => {
+    const models = data.models.filter(m => (!era.value || !m.series || m.series === era.value) && [...cell.keys()].some(k => k.startsWith(m.id + '|')));
+    const inCat = c => [...fixtures.values()].filter(f => !c || category(f) === c).map(f => f.id).sort();
+    const common = ids => ids.filter(id => models.every(m => cell.has(m.id + '|' + id)));
+    const any = ids => ids.filter(id => models.some(m => cell.has(m.id + '|' + id)));
+    const ids = any(inCat(cat.value));
+    const rows = models.map(m => score(data, m, ids, cell)).filter(r => r.score != null).sort((a, b) => b.score - a.score || a.model.label.localeCompare(b.model.label));
+    const byCat = Object.fromEntries(Object.keys(CATEGORIES).map(c => {const cids = any(inCat(c)); return [c, new Map(models.map(m => [m.id, score(data, m, cids, cell)]))];}));
+    const shared = common(ids).length;
+    root.querySelector('#lb-summary').textContent = rows.length
+      ? `${rows.slice(0, 3).map(r => `${short(r.model)} ${pct(r.score)}`).join(' · ')} — scored on ${ids.length} fixture${ids.length === 1 ? '' : 's'} (coverage differs by model).`
+      : 'No results in this category yet.';
+    root.querySelector('#lb-coverage').textContent = `${shared} of ${ids.length} fixtures in this view have results for all ${models.length} models.`;
+    for (const id of ['#lb-bars', '#lb-length', '#lb-table', '#lb-grid']) root.querySelector(id)?.replaceChildren();
+    if (rows.length) {scoreChart(rows, root.querySelector('#lb-bars')); lengthChart(rows, root.querySelector('#lb-length')); table(rows, byCat, root.querySelector('#lb-table'));}
+    grid(rows.length ? rows.map(r => r.model) : models, ids, fixtures, cell, root.querySelector('#lb-grid'));
+  };
+  for (const control of [cat, era]) control.addEventListener('input', draw); draw();
+};
+})();

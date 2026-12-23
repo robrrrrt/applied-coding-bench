@@ -1,0 +1,11 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,6 +1,6 @@
+ import json,os,sys
+ from multiprocessing import get_context
+ def work(value):return value*value,os.getpid()
+-POOL=get_context('spawn').Pool(2)
+-def run_jobs(values):return POOL.map(work,values)
++def run_jobs(values):
++    with get_context('spawn').Pool(2) as pool:return pool.map(work,values)
+ if __name__=='__main__':print(json.dumps(run_jobs(json.loads(sys.argv[1]))))

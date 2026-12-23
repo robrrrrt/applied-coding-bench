@@ -1,0 +1,12 @@
+--- a/solution.py
++++ b/solution.py
+@@ -4,7 +4,8 @@
+     p=Path(path); data=json.loads(p.read_text()) if p.exists() else {'models':{}}
+     saved=data['models'].setdefault(model,{})
+     for key,value in patch.items():
+-        if value is not None: saved[key]=value
++        if value is None:saved.pop(key,None)
++        else:saved[key]=value
+     p.write_text(json.dumps(data))
+ def effective(path, model, defaults):
+     data=json.loads(Path(path).read_text())

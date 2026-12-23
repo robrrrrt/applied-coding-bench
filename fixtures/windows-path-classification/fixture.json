@@ -1,0 +1,8 @@
+{
+  "id": "407",
+  "version": 1,
+  "source": "[Microsoft](https://learn.microsoft.com/en-us/dotnet/standard/io/file-path-formats)",
+  "coverage": "Distinguish drive-relative paths, rooted paths and UNC shares from input strings.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

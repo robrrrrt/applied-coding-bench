@@ -1,0 +1,8 @@
+{
+  "id": "422",
+  "version": 1,
+  "source": "[SQLite](https://www.sqlite.org/lang_conflict.html)",
+  "coverage": "Update an existing parent while preserving its ID and dependent rows.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

@@ -1,0 +1,17 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,4 +1,12 @@
+ from pathlib import Path
+ def validate(build,donor,directory):
+-    if build.get('implementation')!=donor.get('implementation'):raise ValueError('different implementation')
+-    if not list(Path(directory).rglob('_ext*.so')):raise ValueError('missing extensions')
++    fields=('implementation','cache_tag','version','extension_suffix')
++    for d in [build,donor]:
++        if not isinstance(d,dict) or any(not d.get(f) for f in fields):raise ValueError('incomplete descriptor')
++        if d['implementation']!='cpython':raise ValueError('not CPython')
++        if not isinstance(d['version'],list) or len(d['version'])!=2 or any(type(x) is not int for x in d['version']):raise ValueError('invalid version')
++        if not isinstance(d['cache_tag'],str) or not isinstance(d['extension_suffix'],str):raise ValueError('invalid ABI metadata')
++    if any(build[f]!=donor[f] for f in fields):raise ValueError('ABI mismatch')
++    p=Path(directory);extensions=list(p.rglob('_ext*.so'))
++    if not p.is_dir() or not extensions:raise ValueError('missing extensions')
++    if any(e.name!='_ext'+donor['extension_suffix'] for e in extensions):raise ValueError('staged ABI mismatch')

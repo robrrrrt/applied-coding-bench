@@ -1,0 +1,8 @@
+{
+  "id": "222",
+  "version": 1,
+  "source": "[b6f64a86](https://github.com/jundot/omlx/commit/b6f64a86b0f18d0055c625c1a3f67916d3240447)",
+  "coverage": "Check recorded CPython version, ABI tags and extension suffixes across a package tree. This does not load a foreign-ABI binary.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

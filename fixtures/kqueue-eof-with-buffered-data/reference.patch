@@ -1,0 +1,17 @@
+--- a/solution.py
++++ b/solution.py
+@@ -12,8 +12,10 @@
+                 if remain<=0:raise TimeoutError()
+                 events=queue.control(None,1,remain)
+                 if not events:raise TimeoutError()
+-                if events[0].flags&select.KQ_EV_EOF:return b''.join(out)
+-                data=sock.recv(4096)
+-                if not data:return b''.join(out)
+-                out.append(data)
++                while True:
++                    if time.monotonic()>=deadline:raise TimeoutError()
++                    try:data=sock.recv(4096)
++                    except BlockingIOError:break
++                    if not data:return b''.join(out)
++                    out.append(data)
+     finally:sock.settimeout(old)

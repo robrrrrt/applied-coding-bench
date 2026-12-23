@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "profile": {
+    "name": "standard"
+  },
+  "environment": {
+    "tart": "tart",
+    "linux_base": "acb-linux",
+    "darwin_base": "acb-darwin",
+    "qualification": "../qualification",
+    "lock": "../environment.local.json",
+    "omlx_source": "../fixture-source"
+  },
+  "models": [
+    {
+      "id": "my-local-model",
+      "label": "My local model",
+      "deployment": "local",
+      "backend": "installed",
+      "url": "http://127.0.0.1:8000",
+      "model": "my-model-name",
+      "api_key_env": "OMLX_API_KEY",
+      "auth": "bearer",
+      "app": "/Applications/oMLX.app",
+      "base_path": "~/.omlx",
+      "resident_fraction": 1
+    }
+  ]
+}

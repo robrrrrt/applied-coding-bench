@@ -1,0 +1,15 @@
+--- a/solution.py
++++ b/solution.py
+@@ -3,7 +3,9 @@
+     def __init__(self):self.running=False;self.model=None;self.bench=None
+     def apply(self,payload):
+         try:
+-            d=json.loads(payload)
+-            if type(d['running']) is not bool or not isinstance(d['current_model'],str) or not isinstance(d['current_bench_id'],str):return False
+-            self.running=d['running'];self.model=d['current_model'];self.bench=d['current_bench_id'];return True
++            d=json.loads(payload);running=d['running'];model=d['current_model'];bench=d['current_bench_id']
++            if type(running) is not bool:return False
++            if running and (not isinstance(model,str) or not model or not isinstance(bench,str) or not bench):return False
++            if not running and (model is not None or bench is not None):return False
++            self.running=running;self.model=model;self.bench=bench;return True
+         except (ValueError,KeyError,TypeError):return False

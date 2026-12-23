@@ -1,0 +1,15 @@
+--- a/solution.py
++++ b/solution.py
+@@ -1,8 +1,9 @@
+-import re
+ class Parser:
+     def __init__(self): self.parts = []
+     def feed(self, chunk): self.parts.append(chunk)
+     def finish(self):
+         text = ''.join(self.parts)
+-        reasoning = ''.join(re.findall(r'<think>(.*?)</think>', text, re.S))
+-        return reasoning, re.sub(r'<think>.*?</think>', '', text, flags=re.S)
++        if not text.startswith('<think>'): return '', text
++        end = text.find('</think>', 7)
++        if end < 0: return text[7:], ''
++        return text[7:end], text[end+8:]

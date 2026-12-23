@@ -1,0 +1,8 @@
+{
+  "id": "405",
+  "version": 1,
+  "source": "[Apple](https://developer.apple.com/documentation/CoreFoundation/CFString)",
+  "coverage": "Restore a selection in text with an emoji and combining mark, then check the selected substring.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}

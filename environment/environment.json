@@ -1,0 +1,97 @@
+{
+  "claude_code_version": "2.1.332",
+  "guests": {
+    "acb-darwin": {
+      "claude_version": "2.1.332",
+      "files_sha256": {
+        "config.json": "4e2d37482bcbafcf2b4db07afd46435b5265ace52b2931f8c05be1a788a2f346",
+        "disk.img": "05d26c5a9aed725d9b30ec526f421c5b731006bc785f477ecf85aaa82733eccc",
+        "nvram.bin": "7820fc099eeb002cdc5a2d13380bd99c34cd33f003ddf85cba24f3a25acef6d6"
+      },
+      "memory_mib": 4096,
+      "script_sha256": "5503702fb164996397517a64187d5fbfa7283d44a967f7382462399d56318b84",
+      "toolchain": {
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+        "build": "26B123",
+        "claude": "2.1.332 (Claude Code)",
+        "claude_sha256": "5b8214f8f082f3187420b27b4063b9b4f4d9412cd66ea436d6d1966ad582700f",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+        "git": "git version 2.54.0 (Apple Git-157)",
+        "kernel": "Darwin 27.2.0 arm64",
+        "macos": "27.2",
+        "openssh": "OpenSSH_10.5p1, LibreSSL 3.3.6",
+        "pillow": "11.3.0",
+        "python": "3.15.2",
+        "sdk": "27.2",
+        "xcode": "Xcode 27.2\nBuild version 27B52"
+      },
+      "upstream_image": "ghcr.io/cirruslabs/macos-golden-gate-xcode@sha256:d7641b1d985fd53fbac071c663bf249007b9b387e16b7d576144588acb1d93f9",
+      "vcpus": 4
+    },
+    "acb-linux": {
+      "claude_version": "2.1.332",
+      "files_sha256": {
+        "config.json": "8f7a2c602b8d4072b28812c9b4d2083803836cf5e09e71b0e0dd7dcf2abeaa36",
+        "disk.img": "ab4ff2bbb7e50ee7816a56fbf7b3a9274bc10d6e57e8bf172cb0b2e6856a1139",
+        "nvram.bin": "0cb7ffc613a8f6a5fb3fbfdb260990eb0db99bb70de589748e5ad51637de781f"
+      },
+      "memory_mib": 4096,
+      "script_sha256": "5503702fb164996397517a64187d5fbfa7283d44a967f7382462399d56318b84",
+      "toolchain": {
+        "bash": "GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)",
+        "claude": "2.1.332 (Claude Code)",
+        "claude_sha256": "50c305fcb8912851ce774429131d94ed6f84edbe3d8d0ed7a59dade5d893acc0",
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "dotnet_runtimes": "Microsoft.AspNetCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]\nMicrosoft.NETCore.App 8.0.34 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]",
+        "dotnet_sdk": "8.0.134",
+        "git": "git version 2.43.0",
+        "kernel": "Linux 7.0.0-44-generic aarch64",
+        "libc": "glibc 2.39",
+        "openssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024",
+        "os_release": "Ubuntu 24.04.5 LTS",
+        "packages": {
+          "build-essential": "12.10ubuntu1",
+          "ca-certificates": "20261130ubuntu0.24.04.1",
+          "curl": "8.5.0-2ubuntu10.16",
+          "dotnet-runtime-8.0": "8.0.34-0ubuntu1~24.04.1",
+          "dotnet-sdk-8.0": "8.0.134-0ubuntu1~24.04.1",
+          "gcc-13": "13.3.0-6ubuntu2~24.04.1",
+          "git": "1:2.43.0-1ubuntu7.5",
+          "libc6": "2.39-0ubuntu8.9",
+          "libc6-dev": "2.39-0ubuntu8.9",
+          "openssh-server": "1:9.6p1-3ubuntu13.20",
+          "python3-venv": "3.12.3-0ubuntu2.1"
+        },
+        "pillow": "11.3.0",
+        "python": "3.12.3"
+      },
+      "upstream_image": "ghcr.io/cirruslabs/ubuntu@sha256:9e9d40768b0ebc54a2f63077bfd248c69c9f9bf0246539aa3d8668f5d0b35723",
+      "vcpus": 4
+    }
+  },
+  "schema": 1,
+  "server_profile": {
+    "cache.enabled": true,
+    "memory.memory_guard_tier": "balanced",
+    "memory.prefill_memory_guard": true,
+    "sampling.repetition_penalty": 1.0,
+    "scheduler.chunked_prefill": true,
+    "scheduler.concurrent_priority": "decode",
+    "scheduler.decode_fairness": true,
+    "scheduler.prefill_priority": "context"
+  },
+  "upstream_images": {
+    "darwin": "ghcr.io/cirruslabs/macos-golden-gate-xcode@sha256:d7641b1d985fd53fbac071c663bf249007b9b387e16b7d576144588acb1d93f9",
+    "linux": "ghcr.io/cirruslabs/ubuntu@sha256:9e9d40768b0ebc54a2f63077bfd248c69c9f9bf0246539aa3d8668f5d0b35723"
+  },
+  "virtualization": {
+    "softnet": "softnet 0.26.0-816f07a",
+    "softnet_sha256": "2ea5572268f814317bc3944d1352032f1f4dafe00bfe453eefc64e9dc32627a3",
+    "tart": "2.42.0",
+    "tart_sha256": "ba1d1607084fc6b83405de399d5866b5373e95fc9a432e796773efddb649ffcb"
+  },
+  "virtualization_source": {
+    "tap": "openai/tools",
+    "tap_git_head": "ef75479218a9a59fa306dfeffefc8c9a8bff6d9a"
+  }
+}

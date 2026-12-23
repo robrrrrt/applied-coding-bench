@@ -1,0 +1,8 @@
+{
+  "id": "219",
+  "version": 1,
+  "source": "[14bf2e5c](https://github.com/jundot/omlx/commit/14bf2e5ce826f6e839debc409208a5e0a3cba215)",
+  "coverage": "Deliver a post-cancel poll with empty current IDs and check that the running row clears.",
+  "implementation": "Independently authored small repository reproducing the failure mechanism; not a checkout of the upstream application.",
+  "validation": "Starter and reference must qualify in every declared pinned guest before admission."
+}
