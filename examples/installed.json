@@ -23,7 +23,8 @@
       "auth": "bearer",
       "app": "/Applications/oMLX.app",
       "base_path": "~/.omlx",
-      "resident_fraction": 1
+      "resident_fraction": 1,
+      "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 0, "source": "the model card's recommended sampling"}
     }
   ]
 }

@@ -62,6 +62,31 @@ def resolve(base, value):
     return str((base / Path(value).expanduser()).resolve())
 
 
+def check_sampling(sampling):
+    """A model's own sampling: the values its publisher recommends, and where they are published."""
+    if not isinstance(sampling, dict) or not set(sampling) & set(SAMPLING_CONTROLS) or set(sampling) - {*SAMPLING_CONTROLS, 'source'}:
+        raise ValueError('Model sampling sets any of temperature, top_p and top_k, with a source')
+    if not isinstance(sampling.get('source'), str) or not sampling['source'].strip():
+        raise ValueError('Model sampling needs a source: where the publisher recommends these values')
+    number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if 'temperature' in sampling and not (number(sampling['temperature']) and sampling['temperature'] >= 0):
+        raise ValueError('Model sampling temperature must be 0 or more')
+    if 'top_p' in sampling and not (number(sampling['top_p']) and 0 < sampling['top_p'] <= 1):
+        raise ValueError('Model sampling top_p must be above 0 and at most 1')
+    if 'top_k' in sampling and not (isinstance(sampling['top_k'], int) and not isinstance(sampling['top_k'], bool) and sampling['top_k'] >= 0):
+        raise ValueError('Model sampling top_k must be a whole number, 0 (off) or more')
+
+
+def model_policy(model, policy, profile):
+    """A fixture's policy as one model runs it: the model's declared sampling replaces the catalog
+    default, unless the named profile sets that control itself. The record keeps where it came from."""
+    sampling = model.get('sampling')
+    if not sampling:
+        return policy
+    applied = {k: sampling[k] for k in SAMPLING_CONTROLS if k in sampling and k not in profile.get('overrides', {})}
+    return {**policy, **applied, 'sampling_source': sampling['source']} if applied else policy
+
+
 def load_config(path):
     cfg = json.loads(path.read_text()); base = path.resolve().parent
     if cfg.get('schema') != 1:
@@ -120,6 +145,8 @@ def load_config(path):
             m['base_path'] = resolve(base, m.get('base_path', '~/.omlx'))
             if set(overrides) - set(OMLX_PROFILE_CONTROLS):
                 raise ValueError('Installed oMLX profiles may change only sampling (temperature, top_p, top_k) and deadlines (author_seconds, transport_timeout_seconds); use an endpoint for other controls')
+        if 'sampling' in m:
+            check_sampling(m['sampling'])
         if m.get('qualification'):
             m['qualification'] = resolve(base, m['qualification'])
     env = cfg.setdefault('environment', {})
@@ -213,7 +240,7 @@ def validate(cfg, rows, planned=None, concurrency=4, configure=None):
             if m.get('api_key_env') and not os.environ.get(m['api_key_env']):
                 errors.append(m['id'] + ': credential environment variable is unset')
             try:
-                check_installed(m, [r['policy'] for r in planned or [] if r['status'] != 'blocked'], concurrency, configure,
+                check_installed(m, [model_policy(m, r['policy'], cfg['profile']) for r in planned or [] if r['status'] != 'blocked'], concurrency, configure,
                                 cfg['profile'].get('memory_guard'))
             except (OSError, KeyError, ValueError) as exc:
                 errors.append(m['id'] + ': ' + str(exc))
@@ -597,6 +624,9 @@ def main(argv=None):
             current = {f['id']: f for f in planned}; old = {f['id']: f for f in saved['fixtures']}
             if a.mode == 'run' and any(not same_fixture(old[k], v) for k, v in current.items() if k in old):
                 raise ValueError('Changed fixture or concurrent request limit needs a fresh result directory')
+            was = {m['id']: m.get('sampling') for m in saved['models']}
+            if a.mode == 'run' and any(m['id'] in was and was[m['id']] != m.get('sampling') for m in cfg['models']):
+                raise ValueError('Changed model sampling needs a fresh results directory')
             state = saved
             # Only a run adopts new fixture definitions; a report keeps what was recorded.
             state['fixtures'] = list((old | current if a.mode == 'run' else current | old).values())
@@ -654,7 +684,7 @@ def main(argv=None):
                         memory_guard=cfg['profile'].get('memory_guard'))
                     configurations.append(configuration)
                 batches = {}
-                for row in planned:
+                for row in ({**r, 'policy': model_policy(model, r['policy'], cfg['profile'])} for r in planned):
                     for attempt in range(1, a.passes + 1):
                         key = f"{model['id']}/F{row['id']}-v{row['version']}/pass-{attempt:03}"
                         if key in state['records'] or (model['id'], row['id'], row['version'], attempt,

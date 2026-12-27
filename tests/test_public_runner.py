@@ -12,6 +12,22 @@ from inference import Endpoint,apply_policy
 
 class PublicRunner(unittest.TestCase):
     def config(self):return {'schema':1,'profile':{'name':'standard'},'environment':{},'models':[{'id':'m','label':'Model','backend':'endpoint','deployment':'local','url':'http://127.0.0.1:9000','model':'test'}]}
+    def test_model_sampling_replaces_catalog_default_but_not_a_profile_override(self):
+        cfg=self.config();model=cfg['models'][0];row=catalog.select(['101'])[0]
+        base=runner.effective(row,cfg,'on',1);self.assertIs(runner.model_policy(model,base,cfg['profile']),base)
+        model['sampling']={'temperature':1.0,'top_k':0,'source':'model card'}
+        pol=runner.model_policy(model,base,cfg['profile'])
+        self.assertEqual((pol['temperature'],pol['top_p'],pol['top_k'],pol['sampling_source']),(1.0,base['top_p'],0,'model card'))
+        self.assertEqual(base['temperature'],0.6)
+        cfg['profile']={'name':'cool','overrides':{'temperature':0.2}}
+        pol=runner.model_policy(model,runner.effective(row,cfg,'on',1),cfg['profile'])
+        self.assertEqual((pol['temperature'],pol['top_k']),(0.2,0))
+    def test_model_sampling_needs_known_controls_and_a_source(self):
+        for bad in ({'temperature':1.0},{'source':'card'},{'temperature':1.0,'source':''},{'temperature':-1,'source':'card'},
+                    {'top_p':0,'source':'card'},{'top_k':1.5,'source':'card'},{'seed':1,'temperature':1.0,'source':'card'},'card'):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):runner.check_sampling(bad)
+        runner.check_sampling({'temperature':1.0,'top_p':0.95,'top_k':0,'source':'card'})
     def test_required_offline_wins_over_profile_and_cli(self):
         cfg=self.config();cfg['profile']={'name':'custom','overrides':{'internet':'on'}}
         for row in catalog.select(groups=['abi-response']):self.assertEqual(runner.effective(row,cfg,'on',2)['internet'],'off')

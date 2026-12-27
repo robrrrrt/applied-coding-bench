@@ -18,7 +18,7 @@ Remote endpoints must use HTTPS and must not embed credentials in the URL.
 The `installed` and `omlx` backends must match one definition before a fixture runs:
 
 - **Server:** the `server_profile` in [environment.json](../environment/environment.json) (prefill priority `context`, chunked prefill, concurrent priority `decode`, decode fairness, balanced memory guard with prefill guard, cache on, repetition penalty 1.0), with maximum concurrent requests equal to `--max-concurrent-requests`.
-- **Model:** context window, maximum output tokens, temperature, top-p and top-k from the fixture's policy; thinking on, with the budget set to `thinking_tokens` or disabled when the fixture has none; expert offload on only when `resident_fraction` is below 1, at that fraction; the PLE table on SSD for models that have one (see [PLE table](#ple-table)); remote code trusted only for a model whose definition sets `"trust_remote_code": true`.
+- **Model:** context window and maximum output tokens from the fixture's policy; temperature, top-p and top-k from the model's own [sampling](#model-sampling), else the fixture's policy; thinking on, with the budget set to `thinking_tokens` or disabled when the fixture has none; expert offload on only when `resident_fraction` is below 1, at that fraction; the PLE table on SSD for models that have one (see [PLE table](#ple-table)); remote code trusted only for a model whose definition sets `"trust_remote_code": true`.
 - **Constrained tool calls:** off unless the model definition sets `constrained_tool_calls: true` (see [Constrained tool calls](#constrained-tool-calls)).
 - **Everything else that changes answers or timing is off or unset,** including forced sampling, MTP, speculative decoding, draft models, KV compression, guided decoding, adapters, and extra chat-template or sampling overrides.
 
@@ -39,6 +39,23 @@ Settings are read and written through oMLX's admin API with the server's API key
 The run needs the server to itself. Before each batch the bench checks `/api/status` and refuses to start while other requests are active or waiting, and records the server's activity around each sample. Pause other clients, such as background coding agents. The app bundle is fingerprinted into the run record. Start the server from the oMLX app before a run; you can follow the run on its admin dashboard.
 
 The bench cannot observe the thinking budget inside a running app, so it counts the returned thinking text and marks a hit as inferred. See [methodology](methodology.md#controls).
+
+## Model sampling
+
+A model runs at the sampling its publisher recommends. Declare it in the model definition, with where it is published:
+
+```json
+"sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 0,
+             "source": "https://huggingface.co/<publisher>/<model>#usage"}
+```
+
+- Any of `temperature`, `top_p` and `top_k` may be given; `top_k` 0 means off. `source` is required.
+- A control the model does not declare keeps the catalog default (temperature 0.6, top-p 0.95, top-k 20), as does a model with no `sampling` at all. Use that only when the publisher recommends nothing.
+- A named profile that overrides a sampling control wins over the model's value, so a profile can still compare models at one fixed sampling.
+- Each record's policy holds the values the sample ran at and, when they came from the model definition, `sampling_source`.
+- Changing a model's `sampling` needs a fresh results directory.
+
+The bench does not read sampling from a checkpoint or a model card itself: publishers put it in different places, so the run definition states it and says where it came from.
 
 ## Constrained tool calls
 
