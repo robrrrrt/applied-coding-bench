@@ -66,9 +66,10 @@ def apply_policy(data, policy):
         output["effort"] = policy["effort"]
     if output: data["output_config"] = output
     else: data.pop("output_config", None)
-    for key, default in (("temperature", .6), ("top_p", .95), ("top_k", 20)):
+    for key, default in (("temperature", 1.0), ("top_p", .95), ("top_k", 0)):
         value = policy.get(key, default)
-        if value is None: data.pop(key, None)
+        # top_k 0 means off: send no top_k, since servers differ on whether 0 is accepted.
+        if value is None or (key == "top_k" and value == 0): data.pop(key, None)
         else: data[key] = value
     data["max_tokens"] = min(policy["max_output_tokens"], int(data.get("max_tokens", policy["max_output_tokens"])))
     return data

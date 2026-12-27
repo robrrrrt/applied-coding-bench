@@ -32,7 +32,7 @@ def request(endpoint, body, timeout=14400):
 def verify(endpoint, folder):
     body = {"model": endpoint.model, "max_tokens": 256,
             "thinking": {"type": "adaptive", "budget_tokens": 16}, "output_config": {"effort": "high"},
-            "temperature": .6, "top_p": .95, "top_k": 20,
+            "temperature": 1.0, "top_p": .95,
             "messages": [{"role": "user", "content": "Solve SEND + MORE = MONEY with distinct digits and no leading zeros. Return one valid assignment."}]}
     data = request(endpoint, body, timeout=180)
     response = data["response"]

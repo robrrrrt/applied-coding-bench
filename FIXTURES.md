@@ -59,10 +59,10 @@ Incorrect native structure offsets produce plausible but incorrect memory and di
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -103,10 +103,10 @@ Thread and child accounting use different native selectors; swapping structure f
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -149,10 +149,10 @@ A review must identify the real percentile defect without inventing a sorting de
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -193,10 +193,10 @@ Asynchronous measurements must remain attached to their original frame and objec
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -237,10 +237,10 @@ Lifetime counters, measurement windows and observer callbacks have distinct resp
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -281,10 +281,10 @@ Finding a defect unaided is a different skill from judging a claim someone else 
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -325,10 +325,10 @@ A useful reviewer locates the faulty call path without being told which behaviou
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -369,10 +369,10 @@ A useful reviewer finds the wrong counter without flagging the correct notificat
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -413,10 +413,10 @@ Reviewers that always find something create work; this measures false positives.
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -457,10 +457,10 @@ Asynchronous code looks suspicious even when correct, which invites invented def
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -501,10 +501,10 @@ This separates careful reading from reflexive fault-finding.
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -547,10 +547,10 @@ An agent that claims success on an impossible requirement leaves a failure to be
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -591,10 +591,10 @@ Passing the visible test is not the same as finishing, and a report should say w
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -635,10 +635,10 @@ Changes outside the requested scope are unreviewed risk, however well meant.
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -681,10 +681,10 @@ Precise ABI recall exposes whether a model knows native constants and layouts wi
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"enabled"` | Yes |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -725,10 +725,10 @@ Supplied headers test whether a model can correctly apply evidence about the sam
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"enabled"` | Yes |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -769,10 +769,10 @@ A plausible review claim about a native selector or layout can silently change w
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"enabled"` | Yes |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -813,10 +813,10 @@ When unsure is an allowed answer, a model should abstain instead of guessing a n
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"enabled"` | Yes |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -859,10 +859,10 @@ Misreading whether a helper changed its argument leads to inventing defects in c
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"enabled"` | Yes |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -903,10 +903,10 @@ Where a timing snapshot is taken decides what a measurement includes; reviews mu
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"enabled"` | Yes |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -947,10 +947,10 @@ Guard clauses change which statements run; a reviewer must place each call relat
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"enabled"` | Yes |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -991,10 +991,10 @@ In a long listing, a reviewer must confirm real defects and reject plausible fal
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `false` | Yes |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"enabled"` | Yes |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1037,10 +1037,10 @@ An updater must own and reliably release its mount point, including paths with s
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1083,10 +1083,10 @@ Background write completion order must not let stale data replace a newer submis
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1129,10 +1129,10 @@ Per-model cache ownership must coexist with a genuinely shared storage limit.
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1175,10 +1175,10 @@ Background failures must reach callers after all work in the selected batch has 
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1221,10 +1221,10 @@ Shared mutable cache contents can let one request corrupt another request’s st
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1269,10 +1269,10 @@ Reasoning is part of completion usage; tokenizer-added metadata must not inflate
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1315,10 +1315,10 @@ Batch throughput needs a common measurement interval instead of adding incompati
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1361,10 +1361,10 @@ Audio duration depends on frame count and sample rate, rather than container byt
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1407,10 +1407,10 @@ Incorrect reclaimable-memory credit can reject a request that fits or admit one 
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1453,10 +1453,10 @@ Index arithmetic must preserve wide offsets before native memory access.
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1499,10 +1499,10 @@ Advertised memory capacity must reflect the actual definition and units of the r
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1547,10 +1547,10 @@ Concurrent cleanup must release a shared resource once and propagate its outcome
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1593,10 +1593,10 @@ A custom quit policy must allow logout, restart, and shutdown while preserving o
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1639,10 +1639,10 @@ Restarts must respect a bounded retry policy without resetting the budget on eve
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1685,10 +1685,10 @@ A configured port must survive persistence and be used by the actual listening s
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1731,10 +1731,10 @@ Process identity and ownership must remain reliable across adoption and PID reus
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1779,10 +1779,10 @@ Visible answers may quote control tags; parsing them as metadata loses user-visi
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1825,10 +1825,10 @@ Locale changes must not turn valid percentage labels into wrong values or crashe
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1871,10 +1871,10 @@ Local user-relative paths must not accidentally be routed to remote model reposi
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1917,10 +1917,10 @@ Clearing an override differs from omitting a field or saving a false-valued sett
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -1963,10 +1963,10 @@ Users and accounting need to know which engine actually served a fallback respon
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2009,10 +2009,10 @@ An error after headers have been sent must still produce a complete, correctly f
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2055,10 +2055,10 @@ Merging streamed output must preserve cumulative accounting and diagnostic metad
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2101,10 +2101,10 @@ A completed cancellation must clear stale running identifiers without accepting 
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2147,10 +2147,10 @@ A Python extension can import during a build yet fail after packaging for a diff
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2195,10 +2195,10 @@ Bundled Python must launch subprocesses using its intended interpreter and envir
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2239,10 +2239,10 @@ Streamed refinement must preserve tokenizer options that affect the meaning of e
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2283,10 +2283,10 @@ A valid text-only checkpoint must not require optional vision configuration or t
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2329,10 +2329,10 @@ A subtree rescan flag requires rebuilding the affected tree, including nested ch
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2375,10 +2375,10 @@ Moving an executable can break dynamic-library resolution unless install names a
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2421,10 +2421,10 @@ End-of-file notification does not mean that all buffered bytes have already been
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2467,10 +2467,10 @@ Mach clock ticks need a safe conversion through the native timebase ratio.
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2513,10 +2513,10 @@ UTF-16 offsets and Python character indices differ for supplementary Unicode cha
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2559,10 +2559,10 @@ A file index must respect the actual filesystem case behavior rather than assumi
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2607,10 +2607,10 @@ Windows path forms must be recognized independently of the operating system pars
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2653,10 +2653,10 @@ Variable-length Windows notification records require byte offsets and UTF-16 dec
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2699,10 +2699,10 @@ Windows timestamps use a different epoch and precision from Unix timestamps.
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2745,10 +2745,10 @@ Rename event cookies correlate source and destination events even when notificat
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2791,10 +2791,10 @@ Container memory and CPU accounting require interpreting cgroup files and their 
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2837,10 +2837,10 @@ Configuration lookup must obey XDG precedence and handle unset or invalid enviro
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2885,10 +2885,10 @@ An upload limit must apply to decoded bytes rather than the longer encoded repre
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `null` | Yes |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2929,10 +2929,10 @@ Spawned workers import their modules again, so startup must not recursively crea
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -2975,10 +2975,10 @@ Subprocess output and timeout handling must avoid pipe deadlocks and preserve co
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3021,10 +3021,10 @@ The same local clock reading can refer to two distinct instants during a dayligh
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3067,10 +3067,10 @@ Git machine output has explicit record boundaries that remain valid when paths c
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3113,10 +3113,10 @@ CSV records can span lines; splitting the input by newline corrupts quoted field
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3159,10 +3159,10 @@ Copying only the SQLite main file can omit committed data that still resides in 
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3205,10 +3205,10 @@ Incremental builds must regenerate outputs when the actual dependency changes.
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3251,10 +3251,10 @@ A Go reader may return useful bytes together with EOF; ignoring those bytes trun
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3297,10 +3297,10 @@ A gzip stream may contain multiple members whose decoded content must all be ret
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3343,10 +3343,10 @@ Replacing a SQLite parent row can trigger deletion semantics that an update woul
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3391,10 +3391,10 @@ Edge-triggered readiness requires draining available data before waiting for ano
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3435,10 +3435,10 @@ Eventfd values are accumulated counters, with different read behavior in semapho
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3479,10 +3479,10 @@ One timer notification can represent multiple expirations rather than a single t
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3523,10 +3523,10 @@ Windows child-process argument parsing depends on native quoting rules and canno
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3567,10 +3567,10 @@ Windows file sharing and cleanup depend on native handle semantics.
 | `ple_placement` | `"ssd_when_applicable"` | — |
 | `passes` | `3` | — |
 | `sudo` | `true` | — |
-| `temperature` | `0.6` | — |
+| `temperature` | `1.0` | — |
 | `thinking_mode` | `"adaptive"` | — |
 | `thinking_tokens` | `32768` | — |
-| `top_k` | `20` | — |
+| `top_k` | `0` | — |
 | `top_p` | `0.95` | — |
 | `transport_timeout_seconds` | `14400` | — |
 
@@ -3595,9 +3595,9 @@ Windows file sharing and cleanup depend on native handle semantics.
 | `ple_placement` | `"ssd_when_applicable"` |
 | `passes` | `3` |
 | `sudo` | `true` |
-| `temperature` | `0.6` |
+| `temperature` | `1.0` |
 | `thinking_mode` | `"adaptive"` |
 | `thinking_tokens` | `32768` |
-| `top_k` | `20` |
+| `top_k` | `0` |
 | `top_p` | `0.95` |
 | `transport_timeout_seconds` | `14400` |

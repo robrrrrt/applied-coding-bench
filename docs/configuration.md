@@ -50,7 +50,7 @@ A model runs at the sampling its publisher recommends. Declare it in the model d
 ```
 
 - Any of `temperature`, `top_p` and `top_k` may be given; `top_k` 0 means off. `source` is required.
-- A control the model does not declare keeps the catalog default (temperature 0.6, top-p 0.95, top-k 20), as does a model with no `sampling` at all. Use that only when the publisher recommends nothing.
+- A control the model does not declare keeps the catalog default (temperature 1.0, top-p 0.95, top-k off), as does a model with no `sampling` at all. Use that only when the publisher recommends nothing.
 - A named profile that overrides a sampling control wins over the model's value, so a profile can still compare models at one fixed sampling.
 - Each record's policy holds the values the sample ran at and, when they came from the model definition, `sampling_source`.
 - Changing a model's `sampling` needs a fresh results directory.

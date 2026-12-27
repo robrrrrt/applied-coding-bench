@@ -77,9 +77,9 @@ class ConfigurationTest(unittest.TestCase):
 
     def test_default_rejects_a_difference_and_changes_nothing(self):
         server, model = matching()
-        admin = FakeAdmin({**server, "scheduler.prefill_priority": "speed"}, {**model, "temperature": 1.0})
+        admin = FakeAdmin({**server, "scheduler.prefill_priority": "speed"}, {**model, "temperature": 0.3})
         configuration = server_config.Configuration(None, 1, 4, admin=admin)
-        with self.assertRaisesRegex(server_config.Mismatch, "temperature is 1.0, needs 0.6") as caught:
+        with self.assertRaisesRegex(server_config.Mismatch, "temperature is 0.3, needs 1.0") as caught:
             configuration.apply(policy())
         self.assertIn("prefill_priority", str(caught.exception))
         self.assertEqual(admin.calls, [])
@@ -98,7 +98,7 @@ class ConfigurationTest(unittest.TestCase):
     def test_revert_restores_original_values_across_batches(self):
         server, model = matching()
         original_server = {**server, "scheduler.max_concurrent_requests": 8}
-        original_model = {**model, "temperature": 1.0}
+        original_model = {**model, "temperature": 0.3}
         for mode, restored in (("revert", True), ("keep", False)):
             admin = FakeAdmin(original_server, original_model)
             with tempfile.TemporaryDirectory() as folder:
@@ -107,9 +107,9 @@ class ConfigurationTest(unittest.TestCase):
                 configuration.apply(policy("001"))  # A second batch with a different output limit.
                 configuration.restore()
                 saved = json.loads((Path(folder) / "previous.json").read_text())["previous"]
-            self.assertEqual(saved["model"]["temperature"], 1.0)
+            self.assertEqual(saved["model"]["temperature"], 0.3)
             self.assertEqual(admin.values == original_server, restored)
-            self.assertEqual(admin.settings.get("temperature") == 1.0, restored)
+            self.assertEqual(admin.settings.get("temperature") == 0.3, restored)
             self.assertEqual(admin.settings.get("max_tokens") == original_model["max_tokens"], restored)
 
 

@@ -27,7 +27,7 @@ A repeated-line signal flags replies that end in a loop. It is a diagnostic and 
 
 ## Passes
 
-A pass is one independent sample of a fixture. Three passes per fixture is the default. Passes are not seeded, so each is drawn at the model's own sampling (the values its publisher recommends, stated in the run definition), or at the catalog default (temperature 0.6) when it declares none. The scorecard shows how many passes passed and each pass's outcome. Wrong answers are never retried to obtain a pass. Saved patches and replies can be regraded without new generation; each grade identifies the exact patch or reply and the grader.
+A pass is one independent sample of a fixture. Three passes per fixture is the default. Passes are not seeded, so each is drawn at the model's own sampling (the values its publisher recommends, stated in the run definition), or at the catalog default (temperature 1.0, top-p 0.95, top-k off) when it declares none. The scorecard shows how many passes passed and each pass's outcome. Wrong answers are never retried to obtain a pass. Saved patches and replies can be regraded without new generation; each grade identifies the exact patch or reply and the grader.
 
 ## Controls
 
