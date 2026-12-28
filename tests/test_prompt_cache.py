@@ -36,3 +36,20 @@ class ConstrainedToolCalls(unittest.TestCase):
         off = server_config.expected_model(pol, 1, {})
         self.assertNotIn('constrained_tool_calls', server_config.differences(off, {}))
         self.assertIn('constrained_tool_calls', server_config.differences(off, {'constrained_tool_calls': True}))
+
+
+class DraftModel(unittest.TestCase):
+    def test_model_definition_turns_the_drafter_on_and_default_keeps_it_off(self):
+        import server_config
+        pol = {'context_tokens': 1, 'max_output_tokens': 2, 'temperature': 1.0, 'top_p': 1, 'top_k': 20, 'thinking_tokens': None}
+        off = server_config.expected_model(pol, 1, {})
+        self.assertIs(off['dflash_enabled'], False)
+        self.assertNotIn('dflash_draft_model', off)
+        self.assertIn('dflash_enabled', server_config.differences(off, {'dflash_enabled': True}))
+        want = server_config.expected_model(pol, 1, {}, draft_model='/models/draft')
+        self.assertIs(want['dflash_enabled'], True)
+        found = server_config.differences(want, {'dflash_enabled': False, 'dflash_draft_model': None})
+        self.assertIn('dflash_enabled', found)
+        self.assertIn('dflash_draft_model', found)
+        self.assertEqual({}, {k: v for k, v in server_config.differences(
+            want, {'dflash_enabled': True, 'dflash_draft_model': '/models/draft'}).items() if k.startswith('dflash')})

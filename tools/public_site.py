@@ -133,7 +133,8 @@ def public_export(state):
     result={k:copy.deepcopy(state[k]) for k in ('schema','passes','internet_flag','fixtures') if k in state}
     result['models']=[]
     for m in state['models']:
-        row={k:copy.deepcopy(m[k]) for k in ('id','label','deployment','resident','experts','ple','constrained_tool_calls') if k in m}
+        row={k:copy.deepcopy(m[k]) for k in ('id','label','deployment','resident','experts','ple','constrained_tool_calls','draft_model') if k in m}
+        if 'draft_model' in row:row['draft_model']=Path(row['draft_model']).name  # never a local path
         row['label']=label(m)
         result['models'].append(row)
     result['records']={}
@@ -205,6 +206,7 @@ def load_results(root=ROOT,results=None):
         for m in state['models']:
             row={'id':m['id'],'label':label(m),'deployment':m.get('deployment','local')}
             if m.get('constrained_tool_calls'):row['constrained_tool_calls']=True
+            if m.get('draft_model'):row['draft_model']=Path(m['draft_model']).name
             if m['id'] in models and row!=models[m['id']]:raise ValueError('Model ID describes different configurations: '+m['id'])
             models[m['id']]=row
         for key,r in state['records'].items():

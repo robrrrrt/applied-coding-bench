@@ -50,12 +50,14 @@ def expected_server(concurrency, memory_guard=None):
     return want
 
 
-def expected_model(policy, fraction, entry, constrained_tool_calls=False, trust_remote_code=False):
+def expected_model(policy, fraction, entry, constrained_tool_calls=False, trust_remote_code=False, draft_model=None):
     """Required settings for one model under one fixture policy. `entry` is oMLX's model listing.
 
     `constrained_tool_calls` comes from the model definition: on only for models whose native
     tool-call format needs it to produce valid calls. `trust_remote_code` also comes from the model
-    definition: on only for a checkpoint that needs its own Python and that the user trusts."""
+    definition: on only for a checkpoint that needs its own Python and that the user trusts.
+    `draft_model`, also from the model definition, is the path of a block drafter (oMLX's DFlash)
+    to serve the model with; without it the drafter stays off."""
     want = {key: False for key in OFF}
     want.update({key: None for key in UNSET})
     want.update(max_context_window=policy["context_tokens"], max_tokens=policy["max_output_tokens"],
@@ -71,6 +73,9 @@ def expected_model(policy, fraction, entry, constrained_tool_calls=False, trust_
     if entry.get("qwen4_ple_ssd_offload_supported"):
         want["qwen4_ple_ssd_offload"] = True
     want["trust_remote_code"] = bool(trust_remote_code)
+    if draft_model:
+        want["dflash_enabled"] = True
+        want["dflash_draft_model"] = draft_model
     return want
 
 
@@ -146,7 +151,8 @@ class Configuration:
     """
 
     def __init__(self, endpoint, fraction, concurrency, mode=None, record=None, admin=None, constrained_tool_calls=False,
-                 memory_guard=None, trust_remote_code=False):
+                 memory_guard=None, trust_remote_code=False, draft_model=None):
+        self.draft_model = draft_model
         self.admin = admin or Admin(endpoint)
         self.memory_guard = memory_guard
         self.fraction, self.concurrency, self.mode, self.record = fraction, concurrency, mode, record
@@ -157,7 +163,7 @@ class Configuration:
     def check(self, policy):
         entry = self.admin.entry()
         server = differences(expected_server(self.concurrency, self.memory_guard), self.admin.server())
-        model = differences(expected_model(policy, self.fraction, entry, self.constrained_tool_calls, self.trust_remote_code), entry.get("settings") or {})
+        model = differences(expected_model(policy, self.fraction, entry, self.constrained_tool_calls, self.trust_remote_code, self.draft_model), entry.get("settings") or {})
         return {"server": server, "model": model}
 
     @staticmethod

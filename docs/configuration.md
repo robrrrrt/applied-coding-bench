@@ -63,6 +63,12 @@ The bench does not read sampling from a checkpoint or a model card itself: publi
 
 The value is checked like every other setting, applied on model load, recorded in each sample's deployment receipt, and shown on the leaderboard next to the model. It is a serving aid: other models get no such help, so a malformed call counts against them. Changing it does not need a new results folder: samples already recorded keep their own receipt and are not run again. Response fixtures send no tools, so it affects only coding fixtures.
 
+## Draft model
+
+`draft_model` in a model definition (a path, oMLX installed backend only) serves the model with a block drafter: oMLX's DFlash is turned on with that draft model. Without it the drafter is required to be off, like the other speculative features. Use it for a model whose publisher ships a drafter for it.
+
+The value is checked like every other setting, applied on model load, and recorded by folder name in each sample's deployment receipt and in the public export. A drafter changes speed, and with sampling it changes which tokens are drawn, so a run with a drafter is its own row: give it its own model ID and results folder.
+
 ## PLE table
 
 Some Qwen models add per-layer embeddings (PLE): a large hashed n-gram embedding table that feeds extra token context into the model. oMLX calls the setting `qwen4_ple_ssd_offload`; the bench calls the fixture parameter `ple_placement`. They are the same table.

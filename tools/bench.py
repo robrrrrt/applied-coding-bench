@@ -137,6 +137,10 @@ def load_config(path):
             raise ValueError('trust_remote_code must be true or false')
         if m.get('trust_remote_code') and m['backend'] == 'endpoint':
             raise ValueError('trust_remote_code applies only to the installed oMLX backend')
+        if 'draft_model' in m and (type(m['draft_model']) is not str or not m['draft_model']):
+            raise ValueError('draft_model must be the path of a draft model')
+        if m.get('draft_model') and m['backend'] != 'installed':
+            raise ValueError('draft_model applies only to the installed oMLX backend')
         if m['backend'] == 'endpoint':
             Endpoint(m['url'], m['model'], '', allow_remote=True, auth=m.get('auth', 'bearer'))
         else:
@@ -215,6 +219,7 @@ def check_installed(model, policies, concurrency, configure, memory_guard=None):
     configuration = server_config.Configuration(model_endpoint(model), model.get('resident_fraction', 1), concurrency,
                                                 constrained_tool_calls=model.get('constrained_tool_calls', False),
                                                 trust_remote_code=model.get('trust_remote_code', False),
+                                                draft_model=model.get('draft_model'),
                                                 memory_guard=memory_guard)
     batches = {batch_key(p): p for p in policies}
     found = [(p, configuration.check(p)) for p in (batches.values() or [catalog.catalog()['defaults']])]
@@ -493,7 +498,9 @@ def deployment_receipt(model):
                 'server_profile': deployment.environment()['server_profile'],
                 'resident_fraction': model.get('resident_fraction', 1),
                 'constrained_tool_calls': model.get('constrained_tool_calls', False),
-                'trust_remote_code': model.get('trust_remote_code', False)}
+                'trust_remote_code': model.get('trust_remote_code', False),
+                # Only when declared, so receipts of models without a drafter do not change.
+                **({'draft_model': Path(model['draft_model']).name} if model.get('draft_model') else {})}
     return {'model': model['model'], 'revision': model.get('revision'),
             'qualification_sha256': sha(model['qualification']) if model.get('qualification') else None}
 
@@ -681,6 +688,7 @@ def main(argv=None):
                         record=a.results / f"previous-settings-{model['id']}-{time.time_ns()}.json",
                         constrained_tool_calls=model.get('constrained_tool_calls', False),
                         trust_remote_code=model.get('trust_remote_code', False),
+                        draft_model=model.get('draft_model'),
                         memory_guard=cfg['profile'].get('memory_guard'))
                     configurations.append(configuration)
                 batches = {}
